@@ -20,17 +20,17 @@ import { chatAdvisorService } from '../services/ai/chatAdvisorService.js';
 export default function AiPlannerPage() {
   const { lang, t, isRtl } = useLanguage();
 
-  const initialChatMessage = {
+  const createWelcomeMessage = () => ({
     id: 'welcome',
     sender: 'bot',
     text: lang === 'ar'
       ? 'يا هلا بيك في الغردقة! أنا "هيرا" (Hara) مستشارك وصديقك السياحي الذكي 🌊\n\nأخبرني:\n• كم ميزانيتك؟ (مثلاً: 1500 ج، 10,000 ج، أو 50 دولار)\n• من معك وكم عدد الأيام؟ (أصحاب، عائلة مع أطفال، أو شهر عسل مع عروستك)\n• ما الذي تبحث عنه؟ (إقامة، مطعم سمك ع البحر، شاطئ رملي، رحلة غوص في الجفتون، أو سفاري بيتش باجي)\n\nوسأقوم بحساب كل تفصيلة في الميزانية وتصميم خطتك الكاملة مع ترشيح الأماكن الحقيقية بالصور والأسعار وروابط الحجز من دليلي الحصري فقط!'
       : 'Welcome to Hurghada! I am "Hara", your intelligent local travel concierge 🌊\n\nTell me:\n• Your budget (e.g. 1500 EGP, 10,000 EGP, or $50)\n• Who is with you & how many days? (friends, family with kids, or honeymoon)\n• What are you looking for? (stay, seafood on the beach, sandy beach, diving trip to Giftun, or desert quad safari)\n\nI will calculate the exact financial math and design your vacation with real places, prices, and instant booking links!',
     places: [],
-    timestamp: new Date()
-  };
+    timestamp: Date.now()
+  });
 
-  const [chatMessages, setChatMessages] = useState([initialChatMessage]);
+  const [chatMessages, setChatMessages] = useState(() => [createWelcomeMessage()]);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
   const chatContainerRef = useRef(null);
@@ -110,7 +110,7 @@ export default function AiPlannerPage() {
       };
 
       setChatMessages(prev => [...prev, botMsg]);
-    } catch (err) {
+    } catch {
       setChatMessages(prev => [
         ...prev,
         {
@@ -120,7 +120,7 @@ export default function AiPlannerPage() {
             ? 'عذراً يا غالي، حدث خطأ بسيط أثناء فحص قاعدة البيانات. من فضلك أعد كتابة ميزانيتك وطلبك وسأخدمك بعيوني!'
             : 'Sorry, a temporary issue occurred. Please retype your budget and request!',
           places: [],
-          timestamp: new Date()
+          timestamp: Date.now()
         }
       ]);
     } finally {
@@ -129,7 +129,7 @@ export default function AiPlannerPage() {
   };
 
   const handleClearChat = () => {
-    setChatMessages([initialChatMessage]);
+    setChatMessages([createWelcomeMessage()]);
   };
 
   return (

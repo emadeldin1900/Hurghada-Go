@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Compass, 
   MapPin, 
@@ -139,12 +140,12 @@ export default function HeroSection({ lang = 'en' }) {
             </div>
           </div>
 
-          <button 
-            type="button"
+          <Link
+            to="/ai-planner"
             className="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer shadow-2xs"
           >
             {t.claimBtn}
-          </button>
+          </Link>
         </div>
       </div>
     </div>

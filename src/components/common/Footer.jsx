@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Waves, Mail, MapPin, ArrowUp, PhoneCall, CalendarCheck, LifeBuoy, Store, HelpCircle } from 'lucide-react';
+import { Waves, MapPin, ArrowUp, PhoneCall, CalendarCheck, LifeBuoy, Store, HelpCircle } from 'lucide-react';
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from '../SocialIcons';
 import { useLanguage } from '../../context/LanguageContext';
 import { Link } from 'react-router-dom';
@@ -17,10 +17,7 @@ export default function Footer() {
     <footer className="bg-[#032733] text-white pt-10 sm:pt-16 lg:pt-20 pb-24 lg:pb-10 border-t border-white/10 select-none overflow-hidden w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         
-        {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/15">
-          
-          {/* Brand & Contacts (Col 1-4) */}
           <div className="lg:col-span-4 space-y-6">
             <Link to="/" className="flex items-center gap-3 group inline-flex">
               <div className="w-10 h-10 rounded-full bg-[#f0644b] flex items-center justify-center text-white shadow-md">
@@ -92,7 +89,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Explore Links (Col 5-6) */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="text-[#29b8b2] text-xs font-extrabold uppercase tracking-wider">
               {lang === 'ar' ? 'استكشف الفئات' : 'Categories'}
@@ -107,7 +103,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Destinations (Col 7-8) */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-[#29b8b2] text-xs font-extrabold uppercase tracking-wider">
               {lang === 'ar' ? 'أبرز مناطق الغردقة' : 'Top Areas'}
@@ -122,7 +117,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Emergency & Support (Col 9-12) */}
           <div className="lg:col-span-3 space-y-4 bg-white/5 p-5 rounded-2xl border border-white/10">
             <div className="flex items-center gap-2 text-rose-300">
               <PhoneCall className="w-4 h-4" />

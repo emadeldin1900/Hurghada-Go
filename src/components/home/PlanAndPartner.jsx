@@ -18,8 +18,6 @@ export default function PlanAndPartner() {
   return (
     <section className="bg-white py-10 sm:py-16 lg:py-20 px-3.5 sm:px-8 lg:px-16 overflow-hidden w-full max-w-full">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-stretch">
-        
-        {/* Business Owner Promo (Col 1-7) */}
         <div className="lg:col-span-7 bg-[#032733] rounded-2xl sm:rounded-[32px] p-6 sm:p-12 text-white flex flex-col justify-between space-y-6 sm:space-y-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#f0644b]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -55,7 +53,6 @@ export default function PlanAndPartner() {
           </div>
         </div>
 
-        {/* Newsletter Signup (Col 8-12) */}
         <div className="lg:col-span-5 bg-[#FAF8F5] border border-slate-200/80 rounded-2xl sm:rounded-[32px] p-6 sm:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
           <div className="space-y-3">
             <div className="w-12 h-12 rounded-2xl bg-[#ddf4f1] text-[#07384a] flex items-center justify-center shadow-2xs">

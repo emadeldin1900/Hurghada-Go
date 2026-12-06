@@ -102,7 +102,6 @@ export default function BottomNav() {
             >
               {({ isActive }) => (
                 <>
-                  {/* Active highlight pill background */}
                   {isActive && (
                     <span 
                       className={`absolute inset-0 rounded-full transition-all duration-300 ${
@@ -113,7 +112,6 @@ export default function BottomNav() {
                     />
                   )}
 
-                  {/* Icon container */}
                   <div className="relative z-10 flex flex-col items-center">
                     <div className="relative">
                       <Icon
@@ -124,20 +122,17 @@ export default function BottomNav() {
                         }`}
                       />
 
-                      {/* Favorites Notification Badge */}
                       {item.badge && (
                         <span className="absolute -top-1 -end-2 min-w-4 h-4 px-1 rounded-full bg-[#f0644b] text-white text-[9px] font-extrabold flex items-center justify-center shadow-xs animate-pulse">
                           {item.badge}
                         </span>
                       )}
 
-                      {/* AI Sparkle pulse */}
                       {item.highlight && !isActive && (
                         <span className="absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full bg-[#f0644b] animate-ping" />
                       )}
                     </div>
 
-                    {/* Compact Label */}
                     <span
                       className={`text-[10px] tracking-tight mt-0.5 transition-all duration-200 ${
                         isActive
@@ -149,7 +144,6 @@ export default function BottomNav() {
                     </span>
                   </div>
 
-                  {/* Active Dot indicator */}
                   {isActive && !item.highlight && (
                     <span className="absolute -bottom-0.5 w-1 h-1 rounded-full bg-cyan-300 shadow-[0_0_6px_rgba(103,232,249,0.8)]" />
                   )}

@@ -22,6 +22,7 @@ import { useAuth } from '../context/AuthContext';
 import { PLACES_DATA } from '../data/placesData';
 import { bookingsService } from '../services/firebase/placesService';
 import SupportModal from '../components/common/SupportModal';
+import { getTodayIsoDate, validateBookingInput } from '../utils/security';
 
 export default function PlaceDetailsPage() {
   const { id } = useParams();
@@ -31,26 +32,39 @@ export default function PlaceDetailsPage() {
 
   const place = PLACES_DATA.find((p) => p.id === id) || PLACES_DATA[0];
 
-  const [activeImage, setActiveImage] = useState(place?.image || '');
+  const [selectedImage, setSelectedImage] = useState({ placeId: place?.id, url: place?.image || '' });
   const [checkIn, setCheckIn] = useState('');
   const [guests, setGuests] = useState(2);
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [bookingError, setBookingError] = useState('');
   const [bookingLoading, setBookingLoading] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
 
+  const activeImage = selectedImage.placeId === place?.id ? selectedImage.url : (place?.image || '');
+  const minDate = getTodayIsoDate();
+
   useEffect(() => {
-    if (place) {
-      setActiveImage(place.image);
-      window.scrollTo(0, 0);
-    }
-  }, [place, id]);
+    window.scrollTo(0, 0);
+  }, [id]);
 
   const favorited = isFavorite(place.id);
 
   const handleBooking = async (e) => {
     e.preventDefault();
-    if (!checkIn) {
-      alert(lang === 'ar' ? 'يرجى اختيار التاريخ أولاً' : 'Please select a date first');
+    setBookingError('');
+
+    const check = validateBookingInput({
+      date: checkIn,
+      guests,
+      priceValue: place.priceValue
+    });
+
+    if (!check.valid) {
+      if (check.reason === 'past-date') {
+        setBookingError(lang === 'ar' ? 'لا يمكن اختيار تاريخ في الماضي.' : 'Please choose today or a future date.');
+      } else {
+        setBookingError(lang === 'ar' ? 'يرجى التحقق من التاريخ وعدد الأفراد.' : 'Please verify the selected date and guest count.');
+      }
       return;
     }
 
@@ -59,13 +73,15 @@ export default function PlaceDetailsPage() {
       await bookingsService.createBooking({
         placeId: place.id,
         placeName: place.name,
-        date: checkIn,
-        guests,
-        totalPrice: place.priceValue ? place.priceValue * guests : 1500,
+        date: check.sanitized.date,
+        guests: check.sanitized.guests,
+        totalPrice: check.sanitized.totalPrice,
         currency: place.currency || 'EGP',
         userId: user?.uid || 'guest'
       });
       setBookingSuccess(true);
+    } catch (err) {
+      setBookingError(err.message || (lang === 'ar' ? 'تعذر إتمام الحجز حالياً.' : 'Unable to complete booking right now.'));
     } finally {
       setBookingLoading(false);
     }
@@ -97,10 +113,7 @@ export default function PlaceDetailsPage() {
         </button>
       </div>
 
-      {/* Main Grid: Details (Col 1-8) & Booking Sidebar (Col 9-12) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-        
-        {/* Left Column: Place Content */}
         <div className="lg:col-span-8 space-y-6 sm:space-y-8">
           
           {/* Main Media Gallery Section */}
@@ -141,7 +154,7 @@ export default function PlaceDetailsPage() {
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setActiveImage(imgUrl)}
+                      onClick={() => setSelectedImage({ placeId: place.id, url: imgUrl })}
                       className={`relative h-20 sm:h-28 rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all cursor-pointer group ${
                         isSelected 
                           ? 'border-[#f0644b] ring-2 ring-[#f0644b]/30 scale-[1.02]' 
@@ -326,7 +339,12 @@ export default function PlaceDetailsPage() {
               </div>
             ) : (
               <form onSubmit={handleBooking} className="space-y-4">
-                {/* Date Picker */}
+                {bookingError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                    {bookingError}
+                  </div>
+                )}
+
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#032733] flex items-center gap-1.5">
                     <CalendarDays className="w-4 h-4 text-[#f0644b]" />
@@ -335,6 +353,7 @@ export default function PlaceDetailsPage() {
                   <input
                     type="date"
                     required
+                    min={minDate}
                     value={checkIn}
                     onChange={(e) => setCheckIn(e.target.value)}
                     className="w-full bg-[#f5efe5] text-[#032733] font-medium text-sm p-3 rounded-xl border-none focus:ring-2 focus:ring-[#f0644b]/30"

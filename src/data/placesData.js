@@ -1,5 +1,4 @@
-// Hurghada Go - Curated Places, Categories and Real Hurghada Venues
-// Verified Real Data with High-Resolution Cloudinary Photography & Contact Information
+// Hurghada Go - Curated Places, Categories & Local Venue Directory
 
 export const CATEGORIES_DATA = [
   {
@@ -42,8 +41,8 @@ export const CATEGORIES_DATA = [
     id: 'diving',
     nameEn: 'Dive & snorkel',
     nameAr: 'غوص وسنوركلينج',
-    countEn: '6 experiences',
-    countAr: '6 تجارب غوص',
+    countEn: '4 experiences',
+    countAr: '4 تجارب غوص',
     image: 'https://res.cloudinary.com/tzdc08eh/image/upload/v1793312951/Scuba_Diving1.jpg',
     slug: 'diving'
   },
@@ -51,8 +50,8 @@ export const CATEGORIES_DATA = [
     id: 'safari',
     nameEn: 'Desert adventures',
     nameAr: 'مغامرات السفاري',
-    countEn: '6 tours',
-    countAr: '6 جولات سفاري',
+    countEn: '5 tours',
+    countAr: '5 جولات سفاري',
     image: 'https://res.cloudinary.com/tzdc08eh/image/upload/v1793312942/Quad_Bike_Safari2.jpg',
     slug: 'safari'
   },
@@ -98,7 +97,7 @@ export const PLACES_DATA = [
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790616633/Bitonto_Ristorane_1.jpg",
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790616633/Bitonto_Ristorane_2.jpg"
     ],
-    "description": "a cozy Italian restaurant in Hurghada, Egypt, known for its authentic wood-fired pizzas and relaxed, welcoming atmosphere",
+    "description": "A cozy Italian restaurant in Hurghada, Egypt, known for its authentic wood-fired pizzas and relaxed, welcoming atmosphere.",
     "descriptionAr": "مطعم إيطالي أنيق ودافئ في الغردقة، يشتهر بتقديم البيتزا الإيطالية الأصيلة المخبوزة على الحطب والباستا الطازجة في أجواء راقية ومريحة.",
     "featured": true,
     "tags": [
@@ -260,7 +259,7 @@ export const PLACES_DATA = [
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790616905/Wok_Wok.jpg",
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790616903/Wok_Wok_3.jpg"
     ],
-    "description": "a popular casual dining restaurant in Hurghada known for its diverse Asian and international menu, friendly atmosphere, and scenic or vibrant settings",
+    "description": "A popular casual dining restaurant in Hurghada known for its diverse Asian and international menu, friendly atmosphere, and vibrant setting.",
     "descriptionAr": "مطعم كاجوال شهير في الغردقة معروف بقائمته الآسيوية والعالمية المتنوعة وأطباق الووك والنودلز الطازجة وأجوائه الودية النابضة بالحياة.",
     "featured": false,
     "tags": [
@@ -500,7 +499,7 @@ export const PLACES_DATA = [
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790617330/Las_Vegas_1.jpg",
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790617329/Las_Vegas_2.jpg"
     ],
-    "description": "a scenic, family-friendly waterfront location offering outdoor seating, live music, and screens for major sports events like football matches",
+    "description": "A scenic, family-friendly waterfront location offering outdoor seating, live music, and screens for major sports events like football matches.",
     "descriptionAr": "موقع عائلي خلاب على الواجهة البحرية يقدم جلسات خارجية وموسيقى حية وشاشات عملاقة لنقل أهم المباريات والفعاليات الرياضية مع مأكولات ومشروبات متنوعة.",
     "featured": false,
     "tags": [
@@ -620,7 +619,7 @@ export const PLACES_DATA = [
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790617474/Sea_Shell1.jpg",
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1790617472/Sea_Shell2.jpg"
     ],
-    "description": "a popular beachfront dining spot located directly on the water.",
+    "description": "A popular beachfront dining spot located directly on the water.",
     "descriptionAr": "أحد أشهر مواقع تناول الطعام الشاطئية الواقعة مباشرة على حافة الماء في طريق الفلفلة، يقدم وجبات بحرية ومأكولات طازجة مع نسمات البحر المنعشة.",
     "featured": false,
     "tags": [
@@ -1511,7 +1510,7 @@ export const PLACES_DATA = [
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1793312883/Blue_Beach_2.jpg",
       "https://res.cloudinary.com/tzdc08eh/image/upload/v1793312879/Blue_Beach_1.jpg"
     ],
-    "description": "Blue Beach Club is a modern private beach and pool club on Sheraton Road in central Hurghada. The venue combines a sandy beachfront with a swimming pool, sunbeds, restaurant, bar and VIP lounge. Recent 2026 reviews also mention music, pool parties, evening events, spa services, food and drinks, and a lively atmosphere",
+    "description": "Blue Beach Club is a modern private beach and pool club on Sheraton Road in central Hurghada. The venue combines a sandy beachfront with a swimming pool, sunbeds, restaurant, bar and VIP lounge, with lively music, pool parties, evening events, and spa services.",
     "descriptionAr": "نادي شاطئي ومسبح عصري على طريق الشيراتون، يجمع بين الواجهة الشاطئية وحمام السباحة والبار ولاونج الـ VIP مع حفلات موسيقية وأجواء مفعمة بالحيوية.",
     "featured": false,
     "tags": [

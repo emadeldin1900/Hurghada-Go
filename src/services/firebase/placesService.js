@@ -1,6 +1,7 @@
 import { collection, getDocs, addDoc, query, where } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from './firebase';
 import { PLACES_DATA, CATEGORIES_DATA } from '../../data/placesData';
+import { safeJsonParse, validateBookingInput } from '../../utils/security';
 
 export const placesService = {
   async getAllPlaces() {
@@ -11,7 +12,7 @@ export const placesService = {
           return snap.docs.map(d => ({ id: d.id, ...d.data() }));
         }
       } catch (e) {
-        console.warn('Firestore fetch failed, using local places:', e);
+        console.warn('Firestore fetch failed, falling back to local dataset:', e);
       }
     }
     return PLACES_DATA;
@@ -38,27 +39,30 @@ export const placesService = {
 
   async searchPlaces({ query: qText = '', category = 'all', destination = '', minRating = 0 }) {
     const list = await placesService.getAllPlaces();
-    return list.filter(place => {
-      const matchQuery = !qText || 
-        place.name.toLowerCase().includes(qText.toLowerCase()) ||
-        place.nameAr.includes(qText) ||
-        place.description.toLowerCase().includes(qText.toLowerCase()) ||
-        place.descriptionAr.includes(qText) ||
-        (place.area && place.area.toLowerCase().includes(qText.toLowerCase())) ||
-        (place.areaAr && place.areaAr.includes(qText)) ||
-        (place.subCategory && place.subCategory.toLowerCase().includes(qText.toLowerCase())) ||
-        place.tags?.some(t => t.toLowerCase().includes(qText.toLowerCase()));
+    const qLower = qText.toLowerCase();
+    const destLower = destination.toLowerCase();
+    const targetCat = category.toLowerCase();
 
-      const targetCat = category.toLowerCase();
-      const matchCat = targetCat === 'all' || 
+    return list.filter(place => {
+      const matchQuery = !qText ||
+        place.name.toLowerCase().includes(qLower) ||
+        place.nameAr.includes(qText) ||
+        place.description.toLowerCase().includes(qLower) ||
+        place.descriptionAr.includes(qText) ||
+        (place.area && place.area.toLowerCase().includes(qLower)) ||
+        (place.areaAr && place.areaAr.includes(qText)) ||
+        (place.subCategory && place.subCategory.toLowerCase().includes(qLower)) ||
+        place.tags?.some(t => t.toLowerCase().includes(qLower));
+
+      const matchCat = targetCat === 'all' ||
         place.category?.toLowerCase() === targetCat ||
         (targetCat === 'hotels' && place.category === 'chalets') ||
         (targetCat === 'activities' && ['diving', 'safari', 'islands'].includes(place.category?.toLowerCase()));
 
-      const matchDest = !destination || 
-        place.location.toLowerCase().includes(destination.toLowerCase()) ||
+      const matchDest = !destination ||
+        place.location.toLowerCase().includes(destLower) ||
         place.locationAr.includes(destination) ||
-        (place.area && place.area.toLowerCase().includes(destination.toLowerCase())) ||
+        (place.area && place.area.toLowerCase().includes(destLower)) ||
         (place.areaAr && place.areaAr.includes(destination));
 
       const matchRating = place.rating >= minRating;
@@ -90,17 +94,34 @@ export const bookingsService = {
       }
     }
     const key = this.getStorageKey(userId);
-    const data = localStorage.getItem(key);
-    return data ? JSON.parse(data) : [];
+    const parsed = safeJsonParse(localStorage.getItem(key), []);
+    return Array.isArray(parsed) ? parsed : [];
   },
 
   async createBooking(bookingData) {
+    const place = PLACES_DATA.find(p => p.id === bookingData.placeId);
+    const validation = validateBookingInput({
+      date: bookingData.date,
+      guests: bookingData.guests,
+      priceValue: place?.priceValue ?? bookingData.unitPrice
+    });
+
+    if (!validation.valid) {
+      throw new Error(`Invalid booking request (${validation.reason})`);
+    }
+
     const userId = bookingData.userId || 'guest';
     const newBooking = {
-      id: 'BK-' + Math.random().toString(36).substr(2, 8).toUpperCase(),
+      id: 'BK-' + Math.random().toString(36).slice(2, 10).toUpperCase(),
       createdAt: new Date().toISOString(),
       status: 'confirmed',
-      ...bookingData
+      placeId: bookingData.placeId,
+      placeName: place?.name || bookingData.placeName,
+      date: validation.sanitized.date,
+      guests: validation.sanitized.guests,
+      totalPrice: validation.sanitized.totalPrice,
+      currency: place?.currency || bookingData.currency || 'EGP',
+      userId
     };
 
     if (isFirebaseConfigured && db) {

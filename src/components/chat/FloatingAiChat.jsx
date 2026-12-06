@@ -1,26 +1,22 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Sparkles, 
-  MessageCircle, 
-  X, 
-  Send, 
-  MapPin, 
-  Star, 
-  Tag, 
-  RefreshCw, 
-  ArrowRight, 
-  Bot, 
-  User, 
-  Wallet, 
-  Maximize2, 
+import {
+  Sparkles,
+  X,
+  Send,
+  MapPin,
+  Star,
+  RefreshCw,
+  ArrowRight,
+  User,
+  Wallet,
+  Maximize2,
   Minimize2,
   Trash2,
   CheckCircle2
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { chatAdvisorService } from '../../services/ai/chatAdvisorService.js';
-import { geminiService } from '../../services/ai/geminiService.js';
 
 export default function FloatingAiChat() {
   const { lang, isRtl } = useLanguage();
@@ -28,24 +24,19 @@ export default function FloatingAiChat() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [hasGemini, setHasGemini] = useState(false);
 
-  const initialMessage = {
+  const createInitialMessage = () => ({
     id: 'welcome',
     sender: 'bot',
     text: lang === 'ar'
       ? 'أهلاً بك! أنا هيرا (Hara) مرشدك السياحي الذكي في الغردقة 🌊\n\nاكتب لي ميزانيتك (مثلاً: معايا 1500 جنيه) ومن معك وما الذي تحتاجه (مثلاً: مطعم سمك ع البحر، فندق عائلي بأكوا بارك، كافيه هادي، شاطئ رملي، رحلة غوص أو سفاري)، وسأرشح لك أفضل الأماكن المطابقة من دليلي الحصري فقط!'
       : 'Hello! I am Hara, your smart Hurghada concierge 🌊\n\nTell me your budget (e.g. 1500 EGP or $50), who is with you, and what you need (e.g. seafood on the beach, family resort with aqua park, quiet cafe, sandy beach, diving or safari), and I will recommend the perfect verified places for you!',
     places: [],
-    timestamp: new Date()
-  };
+    timestamp: Date.now()
+  });
 
-  const [messages, setMessages] = useState([initialMessage]);
+  const [messages, setMessages] = useState(() => [createInitialMessage()]);
   const messagesContainerRef = useRef(null);
-
-  useEffect(() => {
-    setHasGemini(geminiService.hasApiKey());
-  }, [isOpen]);
 
   const scrollToBottom = () => {
     if (messagesContainerRef.current) {
@@ -58,7 +49,6 @@ export default function FloatingAiChat() {
 
   useEffect(() => {
     if (isOpen && messages.length > 1) {
-      // Small timeout to allow DOM to finish rendering content before internal scroll
       setTimeout(() => scrollToBottom(), 50);
     }
   }, [messages.length, loading, isOpen]);
@@ -124,7 +114,7 @@ export default function FloatingAiChat() {
       };
 
       setMessages(prev => [...prev, botMsg]);
-    } catch (err) {
+    } catch {
       setMessages(prev => [
         ...prev,
         {
@@ -134,7 +124,7 @@ export default function FloatingAiChat() {
             ? 'عذراً، حدث خطأ أثناء فحص الأماكن. يرجى كتابة ميزانيتك ونوع المكان مرة أخرى!'
             : 'Sorry, something went wrong. Please try specifying your budget and place type again!',
           places: [],
-          timestamp: new Date()
+          timestamp: Date.now()
         }
       ]);
     } finally {
@@ -143,7 +133,7 @@ export default function FloatingAiChat() {
   };
 
   const handleClear = () => {
-    setMessages([initialMessage]);
+    setMessages([createInitialMessage()]);
   };
 
   return (

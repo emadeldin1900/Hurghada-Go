@@ -1,6 +1,7 @@
-// Hara AI - Red Sea Concierge & Smart Recommendation Engine
-// Powered by Google Gemini AI & Curated Real Hurghada Directory
 import { geminiService } from './geminiService';
+import { createRateLimiter } from '../../utils/security';
+
+const planRateLimiter = createRateLimiter({ maxRequests: 10, windowMs: 60_000 });
 
 export const HARA_PRESETS = [
   {
@@ -150,35 +151,31 @@ export const haraAI = {
   },
 
   async generatePlan({ prompt = '', presetId = null, durationDays = 3, style = 'balanced', lang = 'ar' }) {
-    // 1. If explicit static preset chosen and no custom prompt
     if (presetId && !prompt) {
       const match = HARA_PRESETS.find(p => p.id === presetId);
       if (match) return match;
     }
 
-    // 2. Try Google Gemini API if configured
-    if (geminiService.hasApiKey()) {
+    if (geminiService.hasApiKey() && planRateLimiter.check().allowed) {
       try {
-        console.log('Generating itinerary with Google Gemini AI...');
         const geminiPlan = await geminiService.generateItinerary({
           prompt: prompt || `${durationDays} days ${style} holiday in Hurghada`,
           durationDays,
           style,
           lang
         });
-        if (geminiPlan && geminiPlan.days && geminiPlan.days.length > 0) {
+        if (geminiPlan && Array.isArray(geminiPlan.days) && geminiPlan.days.length > 0) {
           return {
             ...geminiPlan,
             source: 'gemini'
           };
         }
       } catch (err) {
-        console.warn('Gemini live generation notice (using smart fallback):', err.message);
+        console.warn('Gemini plan fallback notice:', err.message);
       }
     }
 
-    // 3. Smart Heuristic Local Fallback
-    await new Promise(r => setTimeout(r, 600));
+    await new Promise(r => setTimeout(r, 400));
 
     const lower = (prompt || '').toLowerCase();
     if (lower.includes('kid') || lower.includes('طفل') || lower.includes('عائل') || style === 'family') {
@@ -191,7 +188,6 @@ export const haraAI = {
       return HARA_PRESETS[2];
     }
 
-    // Dynamic tailored fallback plan using real places from the dataset
     return {
       id: 'custom-' + Date.now(),
       source: 'local-smart',

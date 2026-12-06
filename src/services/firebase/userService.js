@@ -1,5 +1,6 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from './firebase';
+import { safeJsonParse } from '../../utils/security';
 
 export const userService = {
   getStorageKey(userId, key) {
@@ -21,15 +22,14 @@ export const userService = {
       }
     }
 
-    // Local storage scoped fallback
     const favKey = this.getStorageKey(userId, 'favorites');
     const planKey = this.getStorageKey(userId, 'plan');
-    const savedFav = localStorage.getItem(favKey);
-    const savedPlan = localStorage.getItem(planKey);
+    const savedFav = safeJsonParse(localStorage.getItem(favKey), []);
+    const savedPlan = safeJsonParse(localStorage.getItem(planKey), null);
 
     return {
-      favorites: savedFav ? JSON.parse(savedFav) : [],
-      activePlan: savedPlan ? JSON.parse(savedPlan) : null,
+      favorites: Array.isArray(savedFav) ? savedFav : [],
+      activePlan: savedPlan,
     };
   },
 
@@ -39,17 +39,15 @@ export const userService = {
       return;
     }
 
-    // Always update user-specific localStorage cache
     const key = this.getStorageKey(userId, 'favorites');
     localStorage.setItem(key, JSON.stringify(favorites));
 
-    // Sync with Firestore if configured
     if (isFirebaseConfigured && db) {
       try {
         const userRef = doc(db, 'users', userId);
-        await setDoc(userRef, { 
-          favorites, 
-          updatedAt: new Date().toISOString() 
+        await setDoc(userRef, {
+          favorites,
+          updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (e) {
         console.warn('Firestore saveFavorites notice:', e);
@@ -69,9 +67,9 @@ export const userService = {
     if (isFirebaseConfigured && db) {
       try {
         const userRef = doc(db, 'users', userId);
-        await setDoc(userRef, { 
-          activePlan, 
-          updatedAt: new Date().toISOString() 
+        await setDoc(userRef, {
+          activePlan,
+          updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (e) {
         console.warn('Firestore savePlan notice:', e);

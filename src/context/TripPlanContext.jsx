@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { HARA_PRESETS } from '../services/ai/haraAI';
 import { useAuth } from './AuthContext';
 import { userService } from '../services/firebase/userService';
+import { safeJsonParse } from '../utils/security';
 
 const TripPlanContext = createContext();
 
@@ -13,7 +14,7 @@ export function TripPlanProvider({ children }) {
   const [activePlan, setActivePlanState] = useState(HARA_PRESETS[0]);
   const isLoadedRef = useRef(false);
 
-  // When user logs in, logs out, or switches accounts: Load their specific data
+  // Sync user favorites and active itinerary when auth state changes
   useEffect(() => {
     let isCurrent = true;
 
@@ -22,21 +23,16 @@ export function TripPlanProvider({ children }) {
       if (userId) {
         const data = await userService.getUserData(userId);
         if (isCurrent) {
-          setFavorites(data?.favorites || []);
-          if (data?.activePlan) {
-            setActivePlanState(data.activePlan);
-          } else {
-            setActivePlanState(HARA_PRESETS[0]);
-          }
+          setFavorites(Array.isArray(data?.favorites) ? data.favorites : []);
+          setActivePlanState(data?.activePlan || HARA_PRESETS[0]);
           isLoadedRef.current = true;
         }
       } else {
-        // Guest mode - use guest storage
-        const saved = localStorage.getItem('gohurghada_favorites_guest');
+        const saved = safeJsonParse(localStorage.getItem('gohurghada_favorites_guest'), []);
+        const guestPlan = safeJsonParse(localStorage.getItem('gohurghada_plan_guest'), null);
         if (isCurrent) {
-          setFavorites(saved ? JSON.parse(saved) : []);
-          const guestPlan = localStorage.getItem('gohurghada_plan_guest');
-          setActivePlanState(guestPlan ? JSON.parse(guestPlan) : HARA_PRESETS[0]);
+          setFavorites(Array.isArray(saved) ? saved : []);
+          setActivePlanState(guestPlan || HARA_PRESETS[0]);
           isLoadedRef.current = true;
         }
       }
@@ -51,8 +47,8 @@ export function TripPlanProvider({ children }) {
 
   const toggleFavorite = (placeId) => {
     setFavorites((prev) => {
-      const next = prev.includes(placeId) 
-        ? prev.filter((id) => id !== placeId) 
+      const next = prev.includes(placeId)
+        ? prev.filter((id) => id !== placeId)
         : [...prev, placeId];
 
       userService.saveFavorites(userId, next);

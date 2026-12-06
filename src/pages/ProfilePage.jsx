@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Mail, 
-  Calendar, 
-  Heart, 
-  CheckCircle2, 
+import {
+  Mail,
+  Calendar,
+  Heart,
+  CheckCircle2,
   LogOut,
   LifeBuoy,
   PhoneCall,
-  HelpCircle,
   ExternalLink
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -102,7 +101,11 @@ export default function ProfilePage() {
           </span>
         </div>
 
-        {bookings.length === 0 ? (
+        {loading ? (
+          <div className="bg-white rounded-3xl p-10 text-center border border-slate-200/80 text-sm text-[#5d737a]">
+            {lang === 'ar' ? 'جاري تحميل الحجوزات...' : 'Loading reservations...'}
+          </div>
+        ) : bookings.length === 0 ? (
           <div className="bg-white rounded-3xl p-10 text-center space-y-4 border border-slate-200/80">
             <Calendar className="w-12 h-12 text-slate-300 mx-auto" />
             <h3 className="text-lg font-bold text-[#032733]">

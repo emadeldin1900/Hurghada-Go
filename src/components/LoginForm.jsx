@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { 
-  Mail, 
-  Lock, 
-  Eye, 
-  EyeOff, 
-  ArrowRight, 
-  ArrowLeft, 
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  ArrowLeft,
   Sparkles,
   User,
   ShieldCheck,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { GoogleIcon, AppleIcon } from './SocialIcons';
 import { useAuth } from '../context/AuthContext';
+import { isValidEmail, validatePasswordStrength } from '../utils/security';
 
 const CONTENT = {
   en: {
@@ -27,7 +28,7 @@ const CONTENT = {
     nameLabel: 'Full name',
     namePlaceholder: 'Ahmed El-Sayed',
     emailLabel: 'Email address',
-    emailPlaceholder: 'someone@example.com',
+    emailPlaceholder: 'name@domain.com',
     passwordLabel: 'Password',
     show: 'Show',
     hide: 'Hide',
@@ -44,7 +45,7 @@ const CONTENT = {
     createAccount: 'Create an account',
     signInHere: 'Sign in here',
     privacyNotice: 'Your details stay private. By continuing, you agree to our Terms and Privacy Policy.',
-    copyright: '© 2025 Go Hurghada',
+    copyright: '© 2026 Go Hurghada',
     backToHome: 'Back to website'
   },
   ar: {
@@ -58,7 +59,7 @@ const CONTENT = {
     nameLabel: 'الاسم الكامل',
     namePlaceholder: 'أحمد السيد',
     emailLabel: 'البريد الإلكتروني',
-    emailPlaceholder: 'someone@example.com',
+    emailPlaceholder: 'name@domain.com',
     passwordLabel: 'كلمة المرور',
     show: 'إظهار',
     hide: 'إخفاء',
@@ -75,14 +76,14 @@ const CONTENT = {
     createAccount: 'إنشاء حساب جديد',
     signInHere: 'تسجيل الدخول هنا',
     privacyNotice: 'بياناتك الشخصية بأمان تام. بمتابعتك، فإنك توافق على الشروط وسياسة الخصوصية.',
-    copyright: '© 2025 جو غردقة',
+    copyright: '© 2026 جو غردقة',
     backToHome: 'العودة للموقع الرئيسي'
   }
 };
 
 export default function LoginForm({ lang = 'en', onLangChange }) {
   const navigate = useNavigate();
-  const { signIn, signUp, signInGoogle } = useAuth();
+  const { signIn, signUp, signInGoogle, resetPassword } = useAuth();
 
   const [isSignUp, setIsSignUp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -90,21 +91,39 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  
+
   const [appleNotice, setAppleNotice] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
   const isRtl = lang === 'ar';
   const t = CONTENT[lang] || CONTENT.en;
 
-  // Handle Email Sign In / Sign Up
   const handleSubmitEmail = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+    setSuccessMsg('');
     setAppleNotice(false);
 
+    if (!isValidEmail(email)) {
+      setError(lang === 'ar' ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.');
+      return;
+    }
+
+    if (isSignUp) {
+      const check = validatePasswordStrength(password);
+      if (!check.valid) {
+        setError(
+          check.code === 'too-short'
+            ? (lang === 'ar' ? 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.' : 'Password must be at least 8 characters long.')
+            : (lang === 'ar' ? 'يجب أن تحتوي كلمة المرور على حروف وأرقام.' : 'Password must include both letters and numbers.')
+        );
+        return;
+      }
+    }
+
+    setLoading(true);
     try {
       if (isSignUp) {
         await signUp(email, password, name);
@@ -114,13 +133,15 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
       navigate('/');
     } catch (err) {
       if (err.code === 'auth/operation-not-allowed') {
-        setError(lang === 'ar' 
-          ? 'المصادقة بالبريد غير مفعلة في Firebase Console. يرجى تفعيل Email/Password في تبويب Sign-in method.' 
+        setError(lang === 'ar'
+          ? 'المصادقة بالبريد غير مفعلة في إعدادات Firebase.'
           : 'Email/Password sign-in is not enabled in Firebase Console.');
       } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
         setError(lang === 'ar' ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.' : 'Invalid email or password.');
       } else if (err.code === 'auth/email-already-in-use') {
         setError(lang === 'ar' ? 'البريد الإلكتروني مسجل بالفعل.' : 'Email is already registered.');
+      } else if (err.code === 'auth/too-many-requests') {
+        setError(lang === 'ar' ? 'تم حظر المحاولات مؤقتاً بسبب التكرار. حاول لاحقاً.' : 'Too many attempts. Please try again later.');
       } else {
         setError(err.message || 'Authentication failed');
       }
@@ -129,10 +150,35 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
     }
   };
 
-  // Handle Google Sign In
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    if (!isValidEmail(email)) {
+      setError(lang === 'ar' ? 'اكتب بريدك الإلكتروني أولاً لاستلام رابط الاستعادة.' : 'Enter your email address first to receive a reset link.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await resetPassword(email);
+      setSuccessMsg(
+        lang === 'ar'
+          ? 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.'
+          : 'Password reset link has been sent to your email.'
+      );
+    } catch (err) {
+      setError(err.message || (lang === 'ar' ? 'تعذر إرسال رابط الاستعادة.' : 'Could not send password reset email.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     setLoading(true);
     setError('');
+    setSuccessMsg('');
     setAppleNotice(false);
     try {
       await signInGoogle();
@@ -150,8 +196,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
 
   return (
     <div className="w-full h-full min-h-screen bg-[#FAF8F5] flex flex-col justify-between p-6 sm:p-10 lg:p-12 text-slate-800">
-      
-      {/* Top Header */}
       <header className="w-full flex items-center justify-between gap-4">
         <Link
           to="/"
@@ -187,9 +231,7 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
         </div>
       </header>
 
-      {/* Main Form Center */}
       <div className="w-full max-w-[420px] mx-auto my-auto py-8">
-        
         <div className="flex justify-center mb-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FCEEEA] text-[#DE543F] text-[11px] font-bold tracking-widest uppercase">
             <Sparkles className="w-3 h-3 text-[#DE543F]" />
@@ -212,13 +254,17 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           </div>
         )}
 
-        {/* EMAIL / PASSWORD FORM */}
+        {successMsg && (
+          <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium text-center">
+            {successMsg}
+          </div>
+        )}
+
         <form onSubmit={handleSubmitEmail} className="space-y-4">
-          
           {isSignUp && (
             <div>
-              <label 
-                htmlFor="name" 
+              <label
+                htmlFor="name"
                 className="block text-xs font-semibold text-slate-700 mb-1.5"
               >
                 {t.nameLabel}
@@ -231,6 +277,7 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
                   id="name"
                   type="text"
                   required
+                  maxLength={80}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.namePlaceholder}
@@ -243,8 +290,8 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           )}
 
           <div>
-            <label 
-              htmlFor="email" 
+            <label
+              htmlFor="email"
               className="block text-xs font-semibold text-slate-700 mb-1.5"
             >
               {t.emailLabel}
@@ -268,8 +315,8 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           </div>
 
           <div>
-            <label 
-              htmlFor="password" 
+            <label
+              htmlFor="password"
               className="block text-xs font-semibold text-slate-700 mb-1.5"
             >
               {t.passwordLabel}
@@ -282,6 +329,7 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 required
+                minLength={isSignUp ? 8 : 1}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
@@ -321,16 +369,13 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
                 <span className="text-slate-600 font-medium">{t.rememberMe}</span>
               </label>
 
-              <a 
-                href="#forgot-password" 
-                className="text-teal-700 hover:text-teal-900 font-medium transition hover:underline"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert(lang === 'ar' ? 'تم إرسال رابط استعادة كلمة المرور إلى بريدك' : 'Password reset link sent to your email');
-                }}
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="text-teal-700 hover:text-teal-900 font-medium transition hover:underline cursor-pointer"
               >
                 {t.forgotPassword}
-              </a>
+              </button>
             </div>
           )}
 
@@ -350,7 +395,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           </button>
         </form>
 
-        {/* OAuth Providers Section */}
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-slate-200" />
@@ -363,7 +407,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
         </div>
 
         <div className="grid grid-cols-2 gap-3 mb-6">
-          {/* Google Button */}
           <button
             type="button"
             onClick={handleGoogleSignIn}
@@ -373,7 +416,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
             <span>{t.google}</span>
           </button>
 
-          {/* Apple Button (Icon only) */}
           <button
             type="button"
             onClick={() => {
@@ -389,7 +431,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           </button>
         </div>
 
-        {/* Apple Coming Soon Notice Banner */}
         {appleNotice && (
           <div className="mb-4 p-2.5 bg-slate-100 border border-slate-200/80 rounded-xl text-slate-600 text-xs text-center font-medium transition-all flex items-center justify-center gap-2">
             <AppleIcon className="w-3.5 h-3.5 fill-current text-slate-700" />
@@ -399,9 +440,13 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
 
         <div className="text-center text-xs text-slate-500 mb-6">
           <span>{isSignUp ? t.alreadyHaveAccount : t.newToBrand} </span>
-          <button 
+          <button
             type="button"
-            onClick={() => setIsSignUp(!isSignUp)}
+            onClick={() => {
+              setIsSignUp(!isSignUp);
+              setError('');
+              setSuccessMsg('');
+            }}
             className="text-teal-700 hover:text-teal-900 font-bold hover:underline transition cursor-pointer"
           >
             {isSignUp ? t.signInHere : t.createAccount}
@@ -414,7 +459,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
         </div>
       </div>
 
-      {/* Bottom Footer */}
       <footer className="w-full flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-200/60">
         <span>{t.copyright}</span>
         <span className="flex items-center gap-1 text-[11px]">
@@ -422,7 +466,6 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
           <span>{t.secureAccess}</span>
         </span>
       </footer>
-
     </div>
   );
 }

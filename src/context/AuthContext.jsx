@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { authService } from '../services/firebase/authService';
+import { sanitizeText } from '../utils/security';
 
 const AuthContext = createContext();
 
@@ -8,25 +9,24 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function initUser() {
-      try {
-        const current = await authService.getCurrentUser();
-        setUser(current);
-      } finally {
-        setLoading(false);
-      }
-    }
-    initUser();
+    const unsubscribe = authService.subscribeAuthState((currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
+    return () => {
+      if (typeof unsubscribe === 'function') unsubscribe();
+    };
   }, []);
 
   const signIn = async (email, password) => {
-    const loggedUser = await authService.signInWithEmail(email, password);
+    const loggedUser = await authService.signInWithEmail(email.trim(), password);
     setUser(loggedUser);
     return loggedUser;
   };
 
   const signUp = async (email, password, name) => {
-    const newUser = await authService.signUpWithEmail(email, password, name);
+    const cleanName = sanitizeText(name, 80);
+    const newUser = await authService.signUpWithEmail(email.trim(), password, cleanName);
     setUser(newUser);
     return newUser;
   };
@@ -37,8 +37,12 @@ export function AuthProvider({ children }) {
     return loggedUser;
   };
 
-  const sendPhoneOTP = async (phoneNumber, forceMock = false) => {
-    return await authService.sendPhoneOTP(phoneNumber, forceMock);
+  const resetPassword = async (email) => {
+    return await authService.sendPasswordReset(email.trim());
+  };
+
+  const sendPhoneOTP = async (phoneNumber) => {
+    return await authService.sendPhoneOTP(phoneNumber);
   };
 
   const verifyPhoneOTP = async (confirmationResult, otpCode, phoneNumber) => {
@@ -53,15 +57,16 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      loading, 
-      signIn, 
-      signUp, 
-      signInGoogle, 
-      sendPhoneOTP, 
-      verifyPhoneOTP, 
-      logout 
+    <AuthContext.Provider value={{
+      user,
+      loading,
+      signIn,
+      signUp,
+      signInGoogle,
+      resetPassword,
+      sendPhoneOTP,
+      verifyPhoneOTP,
+      logout
     }}>
       {children}
     </AuthContext.Provider>

@@ -6,11 +6,11 @@ import { TripPlanProvider } from './context/TripPlanContext';
 import { seedFirestoreIfEmpty } from './services/firebase/seedFirestore';
 
 import MainLayout from './layouts/MainLayout';
+import ProtectedRoute from './components/common/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import PlaceDetailsPage from './pages/PlaceDetailsPage';
 import AiPlannerPage from './pages/AiPlannerPage';
-import AiChatPage from './pages/AiChatPage';
 import SavedPlacesPage from './pages/SavedPlacesPage';
 import ProfilePage from './pages/ProfilePage';
 import AuthPage from './pages/AuthPage';
@@ -26,7 +26,6 @@ export default function App() {
         <TripPlanProvider>
           <BrowserRouter>
             <Routes>
-              {/* Main Site with Header & Footer */}
               <Route path="/" element={<MainLayout />}>
                 <Route index element={<HomePage />} />
                 <Route path="explore" element={<ExplorePage />} />
@@ -35,13 +34,17 @@ export default function App() {
                 <Route path="chat" element={<AiPlannerPage />} />
                 <Route path="ai-chat" element={<AiPlannerPage />} />
                 <Route path="saved" element={<SavedPlacesPage />} />
-                <Route path="profile" element={<ProfilePage />} />
+                <Route
+                  path="profile"
+                  element={
+                    <ProtectedRoute>
+                      <ProfilePage />
+                    </ProtectedRoute>
+                  }
+                />
               </Route>
 
-              {/* Dedicated Authentication Flow */}
               <Route path="/auth" element={<AuthPage />} />
-
-              {/* Catch-all redirect */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>

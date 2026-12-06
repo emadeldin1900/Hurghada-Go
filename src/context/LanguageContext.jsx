@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const LanguageContext = createContext();
 
-export const DICTIONARY = {
+const DICTIONARY = {
   en: {
     brandName: 'Go Hurghada',
     brandTagline: 'YOUR GUIDE TO THE RED SEA',
@@ -61,7 +61,7 @@ export const DICTIONARY = {
     footerContactTitle: 'Contact & Location',
     footerQuickLinks: 'Quick Links',
     footerLegalTitle: 'Privacy & Terms',
-    footerCopyright: '© 2025 Go Hurghada. All rights reserved.',
+    footerCopyright: '© 2026 Go Hurghada. All rights reserved.',
     backToTop: 'Back to top'
   },
   ar: {
@@ -122,7 +122,7 @@ export const DICTIONARY = {
     footerContactTitle: 'التواصل والموقع',
     footerQuickLinks: 'روابط سريعة',
     footerLegalTitle: 'الخصوصية والشروط',
-    footerCopyright: '© 2025 جو غردقة. جميع الحقوق محفوظة.',
+    footerCopyright: '© 2026 جو غردقة. جميع الحقوق محفوظة.',
     backToTop: 'إلى الأعلى'
   }
 };

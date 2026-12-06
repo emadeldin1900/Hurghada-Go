@@ -1,30 +1,35 @@
-import { 
-  signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword, 
-  updateProfile, 
-  signInWithPopup, 
-  signOut as fbSignOut, 
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signInWithPopup,
+  signOut as fbSignOut,
   sendPasswordResetEmail,
   onAuthStateChanged,
   RecaptchaVerifier,
   signInWithPhoneNumber
 } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured } from './firebase';
+import { safeJsonParse, sanitizeText } from '../../utils/security';
 
 const STORAGE_KEY = 'gohurghada_user';
+
+function formatUserProfile(user, fallbackName = '') {
+  return {
+    uid: user.uid,
+    email: user.email,
+    phoneNumber: user.phoneNumber,
+    displayName: user.displayName || fallbackName || user.phoneNumber || user.email?.split('@')[0],
+    photoURL: user.photoURL,
+  };
+}
 
 export const authService = {
   subscribeAuthState(callback) {
     if (isFirebaseConfigured && auth) {
       return onAuthStateChanged(auth, (user) => {
         if (user) {
-          const userObj = {
-            uid: user.uid,
-            email: user.email,
-            phoneNumber: user.phoneNumber,
-            displayName: user.displayName || user.phoneNumber || user.email?.split('@')[0],
-            photoURL: user.photoURL,
-          };
+          const userObj = formatUserProfile(user);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
           callback(userObj);
         } else {
@@ -34,114 +39,55 @@ export const authService = {
       });
     }
 
-    const saved = localStorage.getItem(STORAGE_KEY);
-    callback(saved ? JSON.parse(saved) : null);
+    const saved = safeJsonParse(localStorage.getItem(STORAGE_KEY), null);
+    callback(saved);
     return () => {};
   },
 
   async getCurrentUser() {
     if (isFirebaseConfigured && auth?.currentUser) {
-      const u = auth.currentUser;
-      return {
-        uid: u.uid,
-        email: u.email,
-        phoneNumber: u.phoneNumber,
-        displayName: u.displayName || u.phoneNumber || u.email?.split('@')[0],
-        photoURL: u.photoURL,
-      };
+      return formatUserProfile(auth.currentUser);
     }
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : null;
+    return safeJsonParse(localStorage.getItem(STORAGE_KEY), null);
   },
 
   async signInWithEmail(email, password) {
-    if (isFirebaseConfigured && auth) {
-      const cred = await signInWithEmailAndPassword(auth, email, password);
-      const userObj = {
-        uid: cred.user.uid,
-        email: cred.user.email,
-        phoneNumber: cred.user.phoneNumber,
-        displayName: cred.user.displayName || cred.user.email?.split('@')[0],
-        photoURL: cred.user.photoURL,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
-      return userObj;
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Authentication service is not configured.');
     }
 
-    // Mock mode
-    await new Promise(r => setTimeout(r, 400));
-    const user = {
-      uid: 'user_' + Date.now(),
-      email,
-      phoneNumber: null,
-      displayName: email.split('@')[0],
-      photoURL: null,
-      createdAt: new Date().toISOString()
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    return user;
+    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+    const userObj = formatUserProfile(cred.user);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    return userObj;
   },
 
   async signUpWithEmail(email, password, name = '') {
-    if (isFirebaseConfigured && auth) {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
-      if (name) {
-        await updateProfile(cred.user, { displayName: name });
-      }
-      const userObj = {
-        uid: cred.user.uid,
-        email: cred.user.email,
-        phoneNumber: cred.user.phoneNumber,
-        displayName: name || cred.user.email?.split('@')[0],
-        photoURL: cred.user.photoURL,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
-      return userObj;
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Authentication service is not configured.');
     }
 
-    // Mock mode
-    await new Promise(r => setTimeout(r, 400));
-    const user = {
-      uid: 'user_' + Date.now(),
-      email,
-      phoneNumber: null,
-      displayName: name || email.split('@')[0],
-      photoURL: null,
-      createdAt: new Date().toISOString()
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    return user;
+    const cleanName = sanitizeText(name, 80);
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    if (cleanName) {
+      await updateProfile(cred.user, { displayName: cleanName });
+    }
+    const userObj = formatUserProfile(cred.user, cleanName);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    return userObj;
   },
 
   async signInWithGoogle() {
-    if (isFirebaseConfigured && auth && googleProvider) {
-      const cred = await signInWithPopup(auth, googleProvider);
-      const userObj = {
-        uid: cred.user.uid,
-        email: cred.user.email,
-        phoneNumber: cred.user.phoneNumber,
-        displayName: cred.user.displayName,
-        photoURL: cred.user.photoURL,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
-      return userObj;
+    if (!isFirebaseConfigured || !auth || !googleProvider) {
+      throw new Error('Google Sign-In is not configured.');
     }
 
-    // Mock mode
-    await new Promise(r => setTimeout(r, 400));
-    const user = {
-      uid: 'google_' + Date.now(),
-      email: 'traveler@gmail.com',
-      phoneNumber: null,
-      displayName: 'Red Sea Traveler',
-      photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop',
-      createdAt: new Date().toISOString()
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    return user;
+    const cred = await signInWithPopup(auth, googleProvider);
+    const userObj = formatUserProfile(cred.user);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    return userObj;
   },
 
-  // Setup Recaptcha for Phone verification
   setupRecaptcha(containerId = 'recaptcha-container') {
     if (!isFirebaseConfigured || !auth) return null;
 
@@ -154,9 +100,6 @@ export const authService = {
 
     window.recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
       size: 'invisible',
-      callback: () => {
-        // reCAPTCHA solved
-      }
     });
 
     return window.recaptchaVerifier;
@@ -173,77 +116,55 @@ export const authService = {
     }
   },
 
-  // Send SMS with OTP Code
-  async sendPhoneOTP(phoneNumber, forceMock = false) {
-    // Format to E.164 if missing plus
-    const formattedPhone = phoneNumber.startsWith('+') ? phoneNumber : `+${phoneNumber}`;
-
-    if (!forceMock && isFirebaseConfigured && auth) {
-      try {
-        const appVerifier = this.setupRecaptcha('recaptcha-container');
-        const confirmationResult = await signInWithPhoneNumber(auth, formattedPhone, appVerifier);
-        return {
-          success: true,
-          confirmationResult,
-          phoneNumber: formattedPhone
-        };
-      } catch (err) {
-        console.warn('Firebase Phone auth error:', err);
-        this.resetRecaptcha();
-        throw err;
-      }
+  async sendPhoneOTP(phoneNumber) {
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Phone authentication requires Firebase configuration.');
     }
 
-    // Mock mode for local testing
-    await new Promise(r => setTimeout(r, 600));
-    return {
-      success: true,
-      isMock: true,
-      phoneNumber: formattedPhone,
-      mockOtp: '123456'
-    };
+    const cleaned = phoneNumber.replace(/[^\d+]/g, '');
+    const formattedPhone = cleaned.startsWith('+') ? cleaned : `+${cleaned}`;
+
+    try {
+      const appVerifier = this.setupRecaptcha('recaptcha-container');
+      if (!appVerifier) {
+        throw new Error('reCAPTCHA container not ready.');
+      }
+      const confirmationResult = await signInWithPhoneNumber(auth, formattedPhone, appVerifier);
+      return {
+        success: true,
+        confirmationResult,
+        phoneNumber: formattedPhone
+      };
+    } catch (err) {
+      console.warn('Firebase Phone auth error:', err);
+      this.resetRecaptcha();
+      throw err;
+    }
   },
 
-  // Confirm OTP Code
   async verifyPhoneOTP(confirmationResult, otpCode, phoneNumber = '') {
-    if (confirmationResult && typeof confirmationResult.confirm === 'function') {
-      const cred = await confirmationResult.confirm(otpCode);
-      const userObj = {
-        uid: cred.user.uid,
-        email: cred.user.email,
-        phoneNumber: cred.user.phoneNumber || phoneNumber,
-        displayName: cred.user.displayName || cred.user.phoneNumber || 'Mobile Traveler',
-        photoURL: null,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
-      return userObj;
+    if (!confirmationResult || typeof confirmationResult.confirm !== 'function') {
+      throw new Error('Invalid OTP verification session.');
     }
 
-    // Mock validation
-    await new Promise(r => setTimeout(r, 400));
-    if (otpCode && otpCode.length >= 4) {
-      const userObj = {
-        uid: 'phone_' + Date.now(),
-        email: null,
-        phoneNumber,
-        displayName: phoneNumber || 'Mobile Traveler',
-        photoURL: null,
-        createdAt: new Date().toISOString()
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
-      return userObj;
-    }
-
-    throw new Error('Invalid verification code');
+    const cred = await confirmationResult.confirm(String(otpCode).trim());
+    const userObj = {
+      uid: cred.user.uid,
+      email: cred.user.email,
+      phoneNumber: cred.user.phoneNumber || phoneNumber,
+      displayName: cred.user.displayName || cred.user.phoneNumber || 'Mobile Traveler',
+      photoURL: null,
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    return userObj;
   },
 
   async sendPasswordReset(email) {
-    if (isFirebaseConfigured && auth) {
-      await sendPasswordResetEmail(auth, email);
-      return { success: true, email };
+    if (!isFirebaseConfigured || !auth) {
+      throw new Error('Password reset requires Firebase configuration.');
     }
-    await new Promise(r => setTimeout(r, 300));
-    return { success: true, email };
+    await sendPasswordResetEmail(auth, email.trim());
+    return { success: true, email: email.trim() };
   },
 
   async signOut() {
