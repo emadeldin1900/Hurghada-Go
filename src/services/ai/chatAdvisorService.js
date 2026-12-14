@@ -105,7 +105,8 @@ export function detectCategory(query = '') {
   return null;
 }
 
-export function matchPlacesLocally(query = '', lang = 'ar') {
+export function matchPlacesLocally(query = '', lang = 'ar', placesList = null) {
+  const catalog = Array.isArray(placesList) && placesList.length > 0 ? placesList : PLACES_DATA;
   const norm = normalizeText(query);
   const budgetInfo = extractBudget(query);
   const detectedCategory = detectCategory(query);
@@ -115,7 +116,7 @@ export function matchPlacesLocally(query = '', lang = 'ar') {
       ? `أهلاً بك يا صديقي! 🌊\n\nللأسف لا يتوفر لدينا حالياً في دليلنا المعتمد مكان إقامة (فندق أو شاليه) بهذه الميزانية (${budgetInfo.raw})؛ حيث تبدأ أسعار الشاليهات من 1,500 ج.م والفنادق الفاخرة من 2,600 ج.م لليلة.\n\nونعدك بالعمل على إضافة خيارات اقتصادية تناسب هذا الطلب في التحديثات القادمة بإذن الله! ✨\n\nوفي الوقت الحالي، يمكنك استغلال هذه الميزانية للاستمتاع بأجمل شواطئ وكافيهات الغردقة المرشحة بالأسفل:`
       : `Hello! 🌊\n\nUnfortunately, we currently do not have stays matching this budget (${budgetInfo.raw}). Stays start from 1,500 EGP/night.\n\nIn the meantime, consider these beaches & cafes within your budget:`;
 
-    const altPlaces = PLACES_DATA.filter(p => p.category === 'beaches' || p.category === 'restaurants').slice(0, 3);
+    const altPlaces = catalog.filter(p => p.category === 'beaches' || p.category === 'restaurants').slice(0, 3);
     return {
       message: apology,
       places: altPlaces,
@@ -125,7 +126,7 @@ export function matchPlacesLocally(query = '', lang = 'ar') {
     };
   }
 
-  const scored = PLACES_DATA.map(place => {
+  const scored = catalog.map(place => {
     let score = 0;
     const reasons = [];
 
@@ -225,7 +226,8 @@ export function matchPlacesLocally(query = '', lang = 'ar') {
 }
 
 export const chatAdvisorService = {
-  async askAdvisor({ query = '', history = [], lang = 'ar' }) {
+  async askAdvisor({ query = '', history = [], lang = 'ar', placesList = null }) {
+    const catalog = Array.isArray(placesList) && placesList.length > 0 ? placesList : PLACES_DATA;
     const cleanQuery = sanitizeText(query, 500);
     if (!cleanQuery) {
       return {
@@ -253,7 +255,7 @@ export const chatAdvisorService = {
 
     if (geminiService.hasApiKey()) {
       try {
-        const placesSummary = PLACES_DATA.map(p => ({
+        const placesSummary = catalog.map(p => ({
           id: p.id,
           name: p.name,
           nameAr: p.nameAr,
@@ -267,7 +269,7 @@ export const chatAdvisorService = {
         const systemPrompt = `You are "Hara" (هيرا), the local travel concierge for Hurghada Go (الغردقة جو).
 Speak naturally with warm Egyptian hospitality and tailor recommendations to who is traveling (friends, couples/honeymoon, families with kids, solo/remote work).
 
-VERIFIED HURGHADA DIRECTORY (${PLACES_DATA.length} PLACES):
+VERIFIED HURGHADA DIRECTORY (${catalog.length} PLACES):
 ${JSON.stringify(placesSummary)}
 
 GUIDELINES:
@@ -328,7 +330,7 @@ OUTPUT FORMAT (valid JSON only):
           const parsed = parseGeminiJson(rawText);
           if (parsed?.message) {
             const resolvedPlaces = (Array.isArray(parsed.placeIds) ? parsed.placeIds : [])
-              .map(id => PLACES_DATA.find(p => p.id === id))
+              .map(id => catalog.find(p => p.id === id))
               .filter(Boolean);
 
             return {
@@ -343,6 +345,6 @@ OUTPUT FORMAT (valid JSON only):
       }
     }
 
-    return matchPlacesLocally(cleanQuery, lang);
+    return matchPlacesLocally(cleanQuery, lang, catalog);
   }
 };

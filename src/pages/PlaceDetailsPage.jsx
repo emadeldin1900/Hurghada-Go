@@ -1,25 +1,25 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  Star, 
-  MapPin, 
-  Heart, 
-  CalendarDays, 
-  Users, 
-  CheckCircle2, 
-  ArrowLeft, 
+import {
+  Star,
+  MapPin,
+  Heart,
+  CalendarDays,
+  Users,
+  CheckCircle2,
+  ArrowLeft,
   ShieldCheck,
   Phone,
   Clock,
   Mail,
   HelpCircle,
   ExternalLink,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTripPlan } from '../context/TripPlanContext';
 import { useAuth } from '../context/AuthContext';
-import { PLACES_DATA } from '../data/placesData';
+import { useSiteData } from '../context/SiteDataContext';
 import { bookingsService } from '../services/firebase/placesService';
 import SupportModal from '../components/common/SupportModal';
 import { getTodayIsoDate, validateBookingInput } from '../utils/security';
@@ -29,8 +29,10 @@ export default function PlaceDetailsPage() {
   const { lang, isRtl } = useLanguage();
   const { isFavorite, toggleFavorite } = useTripPlan();
   const { user } = useAuth();
+  const { places, settings } = useSiteData();
 
-  const place = PLACES_DATA.find((p) => p.id === id) || PLACES_DATA[0];
+  const place = places.find((p) => p.id === id) || null;
+  const contact = settings?.contact || {};
 
   const [selectedImage, setSelectedImage] = useState({ placeId: place?.id, url: place?.image || '' });
   const [checkIn, setCheckIn] = useState('');
@@ -40,14 +42,36 @@ export default function PlaceDetailsPage() {
   const [bookingLoading, setBookingLoading] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
 
-  const activeImage = selectedImage.placeId === place?.id ? selectedImage.url : (place?.image || '');
-  const minDate = getTodayIsoDate();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
+  if (!place) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 text-center space-y-4">
+        <h1 className="text-2xl font-extrabold text-[#032733]">
+          {lang === 'ar' ? 'المكان غير موجود' : 'Place not found'}
+        </h1>
+        <p className="text-sm text-[#5d737a]">
+          {lang === 'ar'
+            ? 'قد يكون تم حذف هذا المكان أو تغيير الرابط.'
+            : 'This destination may have been removed or its link changed.'}
+        </p>
+        <Link
+          to="/explore"
+          className="px-6 py-2.5 rounded-full bg-[#f0644b] text-white text-xs font-bold"
+        >
+          {lang === 'ar' ? 'تصفح كل الأماكن' : 'Browse all places'}
+        </Link>
+      </div>
+    );
+  }
+
+  const activeImage = selectedImage.placeId === place.id ? selectedImage.url : (place.image || '');
+  const minDate = getTodayIsoDate();
   const favorited = isFavorite(place.id);
+  const bookingsEmail = contact.bookingsEmail || 'bookings@hurghadago.com';
+  const supportEmail = contact.supportEmail || 'support@hurghadago.com';
 
   const handleBooking = async (e) => {
     e.preventDefault();
@@ -56,7 +80,7 @@ export default function PlaceDetailsPage() {
     const check = validateBookingInput({
       date: checkIn,
       guests,
-      priceValue: place.priceValue
+      priceValue: place.priceValue,
     });
 
     if (!check.valid) {
@@ -70,15 +94,22 @@ export default function PlaceDetailsPage() {
 
     setBookingLoading(true);
     try {
-      await bookingsService.createBooking({
-        placeId: place.id,
-        placeName: place.name,
-        date: check.sanitized.date,
-        guests: check.sanitized.guests,
-        totalPrice: check.sanitized.totalPrice,
-        currency: place.currency || 'EGP',
-        userId: user?.uid || 'guest'
-      });
+      await bookingsService.createBooking(
+        {
+          placeId: place.id,
+          placeName: place.name,
+          placeNameAr: place.nameAr,
+          customerName: user?.displayName || '',
+          customerEmail: user?.email || '',
+          customerPhone: user?.phoneNumber || '',
+          date: check.sanitized.date,
+          guests: check.sanitized.guests,
+          totalPrice: check.sanitized.totalPrice,
+          currency: place.currency || 'EGP',
+          userId: user?.uid || 'guest',
+        },
+        place
+      );
       setBookingSuccess(true);
     } catch (err) {
       setBookingError(err.message || (lang === 'ar' ? 'تعذر إتمام الحجز حالياً.' : 'Unable to complete booking right now.'));
@@ -118,7 +149,6 @@ export default function PlaceDetailsPage() {
           
           {/* Main Media Gallery Section */}
           <div className="space-y-3">
-            {/* Primary Hero Image */}
             <div className="relative h-64 sm:h-[420px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg bg-slate-100">
               <img
                 src={activeImage || place.image}
@@ -138,14 +168,12 @@ export default function PlaceDetailsPage() {
                 </button>
               </div>
 
-              {/* Tag / Category Badge */}
               <div className="absolute bottom-3.5 start-3.5 sm:bottom-4 sm:start-4 bg-[#032733]/85 backdrop-blur-md text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/20 shadow-md flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#29b8b2]" />
                 <span>{lang === 'ar' ? place.tagAr : place.tagEn}</span>
               </div>
             </div>
 
-            {/* Thumbnail Gallery Strip (Real Photos) */}
             {place.images && place.images.length > 1 && (
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 {place.images.map((imgUrl, idx) => {
@@ -156,14 +184,14 @@ export default function PlaceDetailsPage() {
                       type="button"
                       onClick={() => setSelectedImage({ placeId: place.id, url: imgUrl })}
                       className={`relative h-20 sm:h-28 rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all cursor-pointer group ${
-                        isSelected 
-                          ? 'border-[#f0644b] ring-2 ring-[#f0644b]/30 scale-[1.02]' 
+                        isSelected
+                          ? 'border-[#f0644b] ring-2 ring-[#f0644b]/30 scale-[1.02]'
                           : 'border-transparent opacity-75 hover:opacity-100 hover:border-slate-300'
                       }`}
                     >
-                      <img 
-                        src={imgUrl} 
-                        alt={`${place.name} - photo ${idx + 1}`} 
+                      <img
+                        src={imgUrl}
+                        alt={`${place.name} - photo ${idx + 1}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       {isSelected && (
@@ -210,12 +238,11 @@ export default function PlaceDetailsPage() {
               {lang === 'ar' ? place.descriptionAr : place.description}
             </p>
 
-            {/* Tags Badges */}
             {place.tags && place.tags.length > 0 && (
               <div className="pt-2 flex flex-wrap gap-2">
                 {place.tags.map((t, i) => (
-                  <span 
-                    key={i} 
+                  <span
+                    key={i}
                     className="px-3 py-1 rounded-full bg-[#f5efe5] text-[#07384a] text-xs font-semibold"
                   >
                     #{t}
@@ -248,7 +275,6 @@ export default function PlaceDetailsPage() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-              {/* Phone */}
               <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
@@ -257,8 +283,8 @@ export default function PlaceDetailsPage() {
                   <span className="text-[11px] text-slate-500 font-bold block">
                     {lang === 'ar' ? 'رقم الهاتف المباشر' : 'Direct Phone / WhatsApp'}
                   </span>
-                  <a 
-                    href={`tel:${cleanPhone}`} 
+                  <a
+                    href={`tel:${cleanPhone}`}
                     className="font-mono font-bold text-[#032733] hover:text-[#f0644b] hover:underline"
                   >
                     {place.phone || '+20 65 340 0000'}
@@ -266,7 +292,6 @@ export default function PlaceDetailsPage() {
                 </div>
               </div>
 
-              {/* Opening Hours */}
               <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4" />
@@ -281,7 +306,6 @@ export default function PlaceDetailsPage() {
                 </div>
               </div>
 
-              {/* Address */}
               <div className="md:col-span-2 p-3.5 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" />
@@ -304,7 +328,6 @@ export default function PlaceDetailsPage() {
         <div className="lg:col-span-4 sticky top-24 space-y-5">
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-6">
             
-            {/* Price Header */}
             <div className="flex items-baseline justify-between pb-4 border-b border-slate-100">
               <div>
                 <span className="text-xl sm:text-2xl font-extrabold text-[#032733] block">
@@ -326,9 +349,9 @@ export default function PlaceDetailsPage() {
                   {lang === 'ar' ? 'تم تأكيد طلب حجزك بنجاح!' : 'Booking Request Confirmed!'}
                 </h4>
                 <p className="text-xs text-emerald-800 leading-relaxed">
-                  {lang === 'ar' 
-                    ? `تم حفظ حجزك لـ ${place.nameAr} بتاريخ ${checkIn}. أرسلنا إشعاراً لفريق الحجوزات، ويمكنك متابعته عبر bookings@hurghadago.com.`
-                    : `Your reservation for ${place.name} on ${checkIn} has been recorded. Our team will contact you from bookings@hurghadago.com.`}
+                  {lang === 'ar'
+                    ? `تم حفظ حجزك لـ ${place.nameAr} بتاريخ ${checkIn}. أرسلنا إشعاراً لفريق الحجوزات، ويمكنك متابعته عبر ${bookingsEmail}.`
+                    : `Your reservation for ${place.name} on ${checkIn} has been recorded. Our team will contact you from ${bookingsEmail}.`}
                 </p>
                 <button
                   onClick={() => setBookingSuccess(false)}
@@ -360,7 +383,6 @@ export default function PlaceDetailsPage() {
                   />
                 </div>
 
-                {/* Travelers Count */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#032733] flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-[#f0644b]" />
@@ -379,14 +401,13 @@ export default function PlaceDetailsPage() {
                   </select>
                 </div>
 
-                {/* Submit CTA */}
                 <button
                   type="submit"
                   disabled={bookingLoading}
                   className="w-full py-4 rounded-full bg-[#f0644b] hover:bg-[#d94a35] text-white font-extrabold text-sm shadow-md transition-all active:scale-98 cursor-pointer disabled:opacity-50"
                 >
-                  {bookingLoading 
-                    ? (lang === 'ar' ? 'جاري التأكيد...' : 'Confirming...') 
+                  {bookingLoading
+                    ? (lang === 'ar' ? 'جاري التأكيد...' : 'Confirming...')
                     : (lang === 'ar' ? 'تأكيد الحجز الفوري' : 'Reserve Now')}
                 </button>
 
@@ -408,7 +429,6 @@ export default function PlaceDetailsPage() {
 
           </div>
 
-          {/* Dedicated Support Card */}
           <div className="bg-[#FAF8F5] rounded-3xl p-5 border border-slate-200/90 space-y-3">
             <div className="flex items-center gap-2.5 text-[#032733]">
               <div className="w-8 h-8 rounded-full bg-[#29b8b2]/20 flex items-center justify-center text-[#07384a]">
@@ -428,14 +448,14 @@ export default function PlaceDetailsPage() {
             <div className="space-y-1.5 text-xs font-medium">
               <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200">
                 <span className="text-slate-500">{lang === 'ar' ? 'إيميل الحجوزات:' : 'Bookings:'}</span>
-                <a href="mailto:bookings@hurghadago.com" className="font-bold text-[#07384a] hover:text-[#f0644b] font-mono">
-                  bookings@hurghadago.com
+                <a href={`mailto:${bookingsEmail}`} className="font-bold text-[#07384a] hover:text-[#f0644b] font-mono">
+                  {bookingsEmail}
                 </a>
               </div>
               <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200">
                 <span className="text-slate-500">{lang === 'ar' ? 'الدعم العام:' : 'Support:'}</span>
-                <a href="mailto:support@hurghadago.com" className="font-bold text-[#07384a] hover:text-[#f0644b] font-mono">
-                  support@hurghadago.com
+                <a href={`mailto:${supportEmail}`} className="font-bold text-[#07384a] hover:text-[#f0644b] font-mono">
+                  {supportEmail}
                 </a>
               </div>
             </div>
@@ -454,10 +474,9 @@ export default function PlaceDetailsPage() {
 
       </div>
 
-      {/* Support Desk Modal */}
-      <SupportModal 
-        isOpen={supportModalOpen} 
-        onClose={() => setSupportModalOpen(false)} 
+      <SupportModal
+        isOpen={supportModalOpen}
+        onClose={() => setSupportModalOpen(false)}
       />
 
     </div>

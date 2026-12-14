@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isActiveAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email is string
+          && request.auth.token.email.lower() == 'emaddin123a@gmail.com'
+          && request.auth.token.email_verified == true)
+        || (
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.active == true
+          && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role in ['admin', 'super_admin']
+        )
+      );
+    }
+
+    match /uploads/{allPaths=**} {
+      allow read: if true;
+      allow write: if isActiveAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

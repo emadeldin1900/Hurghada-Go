@@ -2,12 +2,19 @@ import { useState } from 'react';
 import { Waves, MapPin, ArrowUp, PhoneCall, CalendarCheck, LifeBuoy, Store, HelpCircle } from 'lucide-react';
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from '../SocialIcons';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSiteData } from '../../context/SiteDataContext';
 import { Link } from 'react-router-dom';
 import SupportModal from './SupportModal';
 
 export default function Footer() {
   const { lang, setLang, t } = useLanguage();
+  const { settings, categories } = useSiteData();
   const [supportModalOpen, setSupportModalOpen] = useState(false);
+
+  const brand = settings?.brand || {};
+  const contact = settings?.contact || {};
+  const social = settings?.social || {};
+  const topAreas = settings?.topAreas || [];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -25,67 +32,79 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="text-white font-extrabold text-xl tracking-tight leading-tight">
-                  {t('brandName')}
+                  {lang === 'ar' ? (brand.nameAr || t('brandName')) : (brand.nameEn || t('brandName'))}
                 </span>
                 <span className="text-[#ddf4f1] text-[9px] font-bold tracking-widest uppercase">
-                  {t('brandTagline')}
+                  {lang === 'ar' ? (brand.taglineAr || t('brandTagline')) : (brand.taglineEn || t('brandTagline'))}
                 </span>
               </div>
             </Link>
 
             <p className="text-white/70 text-sm leading-relaxed max-w-sm">
-              {t('footerBrandDesc')}
+              {lang === 'ar' ? (brand.footerDescAr || t('footerBrandDesc')) : (brand.footerDescEn || t('footerBrandDesc'))}
             </p>
 
             {/* Official Support Emails */}
             <div className="space-y-2.5 text-xs text-white/90">
-              <div className="flex items-center gap-2.5">
-                <LifeBuoy className="w-4 h-4 text-[#29b8b2] shrink-0" />
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-white/60">{lang === 'ar' ? 'الدعم العام:' : 'Support:'}</span>
-                  <a href="mailto:support@hurghadago.com" className="hover:text-cyan-300 font-medium underline underline-offset-2">
-                    support@hurghadago.com
-                  </a>
+              {contact.supportEmail && (
+                <div className="flex items-center gap-2.5">
+                  <LifeBuoy className="w-4 h-4 text-[#29b8b2] shrink-0" />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-white/60">{lang === 'ar' ? 'الدعم العام:' : 'Support:'}</span>
+                    <a href={`mailto:${contact.supportEmail}`} className="hover:text-cyan-300 font-medium underline underline-offset-2">
+                      {contact.supportEmail}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="flex items-center gap-2.5">
-                <CalendarCheck className="w-4 h-4 text-[#29b8b2] shrink-0" />
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-white/60">{lang === 'ar' ? 'الحجوزات:' : 'Bookings:'}</span>
-                  <a href="mailto:bookings@hurghadago.com" className="hover:text-cyan-300 font-medium underline underline-offset-2">
-                    bookings@hurghadago.com
-                  </a>
+              {contact.bookingsEmail && (
+                <div className="flex items-center gap-2.5">
+                  <CalendarCheck className="w-4 h-4 text-[#29b8b2] shrink-0" />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-white/60">{lang === 'ar' ? 'الحجوزات:' : 'Bookings:'}</span>
+                    <a href={`mailto:${contact.bookingsEmail}`} className="hover:text-cyan-300 font-medium underline underline-offset-2">
+                      {contact.bookingsEmail}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="flex items-center gap-2.5">
-                <Store className="w-4 h-4 text-[#29b8b2] shrink-0" />
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-white/60">{lang === 'ar' ? 'الشراكات:' : 'Partners:'}</span>
-                  <a href="mailto:partners@hurghadago.com" className="hover:text-cyan-300 font-medium underline underline-offset-2">
-                    partners@hurghadago.com
-                  </a>
+              {contact.partnersEmail && (
+                <div className="flex items-center gap-2.5">
+                  <Store className="w-4 h-4 text-[#29b8b2] shrink-0" />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-white/60">{lang === 'ar' ? 'الشراكات:' : 'Partners:'}</span>
+                    <a href={`mailto:${contact.partnersEmail}`} className="hover:text-cyan-300 font-medium underline underline-offset-2">
+                      {contact.partnersEmail}
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="flex items-center gap-2.5 pt-1 text-white/70">
                 <MapPin className="w-4 h-4 text-[#29b8b2] shrink-0" />
-                <span>{lang === 'ar' ? 'الغردقة، ساحل البحر الأحمر، مصر' : 'Hurghada, Red Sea Governorate, Egypt'}</span>
+                <span>{lang === 'ar' ? contact.addressAr : contact.addressEn}</span>
               </div>
             </div>
 
             {/* Social Icons */}
             <div className="flex items-center gap-2.5 pt-2">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
+              {social.instagram && (
+                <a href={social.instagram} target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
+              )}
+              {social.facebook && (
+                <a href={social.facebook} target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
+              )}
+              {social.youtube && (
+                <a href={social.youtube} target="_blank" rel="noreferrer" className="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-[#f0644b] hover:border-[#f0644b] transition-all">
+                  <YoutubeIcon className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -94,12 +113,13 @@ export default function Footer() {
               {lang === 'ar' ? 'استكشف الفئات' : 'Categories'}
             </h4>
             <ul className="space-y-2.5 text-sm text-white/80">
-              <li><Link to="/explore?cat=hotels" className="hover:text-white transition-colors">{lang === 'ar' ? 'فنادق ومنتجعات فاخرة' : 'Hotels & Resorts'}</Link></li>
-              <li><Link to="/explore?cat=restaurants" className="hover:text-white transition-colors">{lang === 'ar' ? 'مطاعم وكافيهات' : 'Restaurants & Cafes'}</Link></li>
-              <li><Link to="/explore?cat=chalets" className="hover:text-white transition-colors">{lang === 'ar' ? 'شاليهات وإقامات' : 'Chalets & Stays'}</Link></li>
-              <li><Link to="/explore?cat=beaches" className="hover:text-white transition-colors">{lang === 'ar' ? 'شواطئ ونوادي شاطئية' : 'Beaches & Clubs'}</Link></li>
-              <li><Link to="/explore?cat=diving" className="hover:text-white transition-colors">{lang === 'ar' ? 'غوص وسنوركلينج' : 'Dive & Snorkel'}</Link></li>
-              <li><Link to="/explore?cat=safari" className="hover:text-white transition-colors">{lang === 'ar' ? 'سفاري الصحراء' : 'Desert Safaris'}</Link></li>
+              {categories.slice(0, 7).map((cat) => (
+                <li key={cat.id}>
+                  <Link to={`/explore?cat=${cat.slug}`} className="hover:text-white transition-colors">
+                    {lang === 'ar' ? cat.nameAr : cat.nameEn}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -108,12 +128,13 @@ export default function Footer() {
               {lang === 'ar' ? 'أبرز مناطق الغردقة' : 'Top Areas'}
             </h4>
             <ul className="space-y-2.5 text-sm text-white/80">
-              <li><Link to="/explore?dest=El+Gouna" className="hover:text-white transition-colors">{lang === 'ar' ? 'الجونة وبحيرات أبو تيج' : 'El Gouna'}</Link></li>
-              <li><Link to="/explore?dest=Sahl+Hasheesh" className="hover:text-white transition-colors">{lang === 'ar' ? 'سهل حشيش والكورنيش' : 'Sahl Hasheesh'}</Link></li>
-              <li><Link to="/explore?dest=Makadi+Bay" className="hover:text-white transition-colors">{lang === 'ar' ? 'خليج مكادي' : 'Makadi Bay'}</Link></li>
-              <li><Link to="/explore?dest=Somabay" className="hover:text-white transition-colors">{lang === 'ar' ? 'شبه جزيرة سوما باي' : 'Soma Bay'}</Link></li>
-              <li><Link to="/explore?dest=Marina" className="hover:text-white transition-colors">{lang === 'ar' ? 'مارينا الغردقة الجديدة' : 'Hurghada Marina'}</Link></li>
-              <li><Link to="/explore?dest=El+Kawthar" className="hover:text-white transition-colors">{lang === 'ar' ? 'حي الكوثر والممشى' : 'El Kawthar & Mamsha'}</Link></li>
+              {topAreas.map((area) => (
+                <li key={area.id || area.query}>
+                  <Link to={`/explore?dest=${encodeURIComponent(area.query)}`} className="hover:text-white transition-colors">
+                    {lang === 'ar' ? area.nameAr : area.nameEn}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -126,25 +147,25 @@ export default function Footer() {
             </div>
 
             <p className="text-xs text-white/70 leading-relaxed">
-              {lang === 'ar' 
-                ? 'شرطة السياحة: 126 | الإسعاف: 123. مستشفى الغردقة العام وغرف الضغط العالي للغواصين متاحة 24/7.' 
-                : 'Tourist Police: 126 | Ambulance: 123. Dive decompression chambers & emergency response 24/7.'}
+              {lang === 'ar' ? contact.emergencyNoteAr : contact.emergencyNoteEn}
             </p>
 
             {/* Direct Emergency Email Link */}
-            <div className="pt-1">
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs">
-                <span className="text-rose-300 block text-[11px] font-bold">
-                  {lang === 'ar' ? 'بريد الطوارئ المباشر:' : 'Direct Emergency Email:'}
-                </span>
-                <a 
-                  href="mailto:emergency@hurghadago.com" 
-                  className="text-white hover:text-rose-200 font-mono font-bold hover:underline"
-                >
-                  emergency@hurghadago.com
-                </a>
+            {contact.emergencyEmail && (
+              <div className="pt-1">
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs">
+                  <span className="text-rose-300 block text-[11px] font-bold">
+                    {lang === 'ar' ? 'بريد الطوارئ المباشر:' : 'Direct Emergency Email:'}
+                  </span>
+                  <a
+                    href={`mailto:${contact.emergencyEmail}`}
+                    className="text-white hover:text-rose-200 font-mono font-bold hover:underline"
+                  >
+                    {contact.emergencyEmail}
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Open Support Desk Button */}
             <button
@@ -182,11 +203,11 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-          <p>{t('footerCopyright')}</p>
+          <p>{lang === 'ar' ? (brand.copyrightAr || t('footerCopyright')) : (brand.copyrightEn || t('footerCopyright'))}</p>
 
           <div className="flex items-center gap-6">
-            <button 
-              onClick={() => setSupportModalOpen(true)} 
+            <button
+              onClick={() => setSupportModalOpen(true)}
               className="hover:underline cursor-pointer text-white/80"
             >
               {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}

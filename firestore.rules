@@ -1,0 +1,152 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrapSuperAdmin() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'emaddin123a@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        isBootstrapSuperAdmin() ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super_admin'
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true)
+      );
+    }
+
+    function isActiveAdmin() {
+      return isSignedIn() && (
+        isSuperAdmin() ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['admin', 'super_admin'])
+      );
+    }
+
+    // Admin accounts: strict RBAC — only Super Admin can list/create/manage sub-admins
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && (request.auth.uid == adminId || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if (
+          isSuperAdmin()
+          && adminId != request.auth.uid
+          && request.resource.data.role == 'admin'
+          && request.resource.data.active is bool
+          && request.resource.data.email is string
+        ) || (
+          isBootstrapSuperAdmin()
+          && request.auth.uid == adminId
+          && request.resource.data.role == 'super_admin'
+          && request.resource.data.active == true
+          && request.resource.data.email is string
+          && request.resource.data.email.lower() == request.auth.token.email.lower()
+        );
+      allow update: if isSuperAdmin() && (
+        (
+          resource.data.role == 'admin'
+          && request.resource.data.role == 'admin'
+          && request.resource.data.active is bool
+        ) || (
+          adminId == request.auth.uid
+          && resource.data.role == 'super_admin'
+          && request.resource.data.role == 'super_admin'
+          && request.resource.data.active == true
+        )
+      );
+      allow delete: if isSuperAdmin()
+        && adminId != request.auth.uid
+        && resource.data.role == 'admin';
+    }
+
+    // Public website content managed by admins & sub-admins
+    match /places/{placeId} {
+      allow read: if true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    match /experiences/{expId} {
+      allow read: if true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    match /site_settings/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    // Bookings: guests and signed-in travelers can create; users read own; admins manage all
+    match /bookings/{bookingId} {
+      allow create: if request.resource.data.placeId is string
+        && request.resource.data.date is string
+        && request.resource.data.guests is int
+        && request.resource.data.guests >= 1
+        && request.resource.data.guests <= 20
+        && request.resource.data.totalPrice is number
+        && request.resource.data.totalPrice > 0
+        && request.resource.data.status in ['pending', 'confirmed']
+        && (
+          isActiveAdmin()
+          || request.resource.data.userId == 'guest'
+          || (isSignedIn() && request.resource.data.userId == request.auth.uid)
+        );
+      allow read: if isActiveAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isActiveAdmin();
+    }
+
+    // Newsletter subscribers: public opt-in, admin-only management
+    match /newsletter_subscribers/{subId} {
+      allow create: if request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160;
+      allow read, update, delete: if isActiveAdmin();
+    }
+
+    // Partner / Support inquiries: public submit, admin-only management
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 3
+        && request.resource.data.message.size() <= 3000;
+      allow read, update, delete: if isActiveAdmin();
+    }
+
+    // Registered traveler profiles (admin roles are NEVER stored here)
+    match /users/{userId} {
+      allow read: if isActiveAdmin() || (isSignedIn() && request.auth.uid == userId);
+      allow create, update: if isActiveAdmin() || (isSignedIn() && request.auth.uid == userId);
+      allow delete: if isActiveAdmin();
+    }
+
+    // Append-only audit log readable only by Super Admin
+    match /audit_logs/{logId} {
+      allow read: if isSuperAdmin();
+      allow create: if isActiveAdmin()
+        && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

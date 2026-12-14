@@ -10,21 +10,28 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTripPlan } from '../../context/TripPlanContext';
+import { useSiteData } from '../../context/SiteDataContext';
 import { haraAI, HARA_PRESETS } from '../../services/ai/haraAI';
 
 export default function AiTravelAssistant() {
   const { lang, t } = useLanguage();
   const { activePlan, setActivePlan } = useTripPlan();
+  const { settings } = useSiteData();
+
+  const copy = settings?.sections?.ai || {};
+  const presets = Array.isArray(settings?.aiPresets) && settings.aiPresets.length > 0
+    ? settings.aiPresets
+    : HARA_PRESETS;
 
   const [inputPrompt, setInputPrompt] = useState('');
   const [loading, setLoading] = useState(false);
-  const [selectedPresetId, setSelectedPresetId] = useState(activePlan?.id || 'kids-3days');
+  const [selectedPresetId, setSelectedPresetId] = useState(activePlan?.id || presets[0]?.id || 'kids-3days');
 
   const handleSelectPreset = async (preset) => {
     setSelectedPresetId(preset.id);
     setLoading(true);
     try {
-      const plan = await haraAI.generatePlan({ presetId: preset.id, lang });
+      const plan = await haraAI.generatePlan({ presetId: preset.id, lang, presets });
       setActivePlan(plan);
     } finally {
       setLoading(false);
@@ -37,7 +44,7 @@ export default function AiTravelAssistant() {
 
     setLoading(true);
     try {
-      const plan = await haraAI.generatePlan({ prompt: inputPrompt.trim(), lang });
+      const plan = await haraAI.generatePlan({ prompt: inputPrompt.trim(), lang, presets });
       setActivePlan(plan);
       setSelectedPresetId('custom');
       setInputPrompt('');
@@ -46,7 +53,7 @@ export default function AiTravelAssistant() {
     }
   };
 
-  const currentPlan = activePlan || HARA_PRESETS[0];
+  const currentPlan = activePlan || presets[0] || HARA_PRESETS[0];
 
   return (
     <section className="bg-[#ddf4f1] py-10 sm:py-16 lg:py-20 px-3.5 sm:px-8 lg:px-16 overflow-hidden">
@@ -62,7 +69,7 @@ export default function AiTravelAssistant() {
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <span className="text-[#d94a35] font-extrabold text-[11px] sm:text-sm tracking-wider uppercase">
-                {t('aiEyebrow')}
+                {lang === 'ar' ? (copy.eyebrowAr || t('aiEyebrow')) : (copy.eyebrowEn || t('aiEyebrow'))}
               </span>
             </div>
 
@@ -74,12 +81,12 @@ export default function AiTravelAssistant() {
 
           {/* Headline */}
           <h2 className="text-[#032733] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12]">
-            {t('aiTitle')}
+            {lang === 'ar' ? (copy.titleAr || t('aiTitle')) : (copy.titleEn || t('aiTitle'))}
           </h2>
 
           {/* Subtitle */}
           <p className="text-[#5d737a] text-xs sm:text-base lg:text-lg leading-relaxed">
-            {t('aiSubtitle')}
+            {lang === 'ar' ? (copy.subtitleAr || t('aiSubtitle')) : (copy.subtitleEn || t('aiSubtitle'))}
           </p>
 
           {/* Suggested Prompts Tags */}
@@ -88,7 +95,7 @@ export default function AiTravelAssistant() {
               {lang === 'ar' ? 'جرّب الضغط على الأفكار الشائعة:' : 'Try popular trip styles:'}
             </p>
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {HARA_PRESETS.map((preset) => (
+              {presets.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
@@ -109,11 +116,11 @@ export default function AiTravelAssistant() {
           <div className="flex items-center gap-4 sm:gap-6 pt-1 sm:pt-2 text-xs font-semibold text-[#07384a]">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-              <span>{t('aiAssuranceFree')}</span>
+              <span>{lang === 'ar' ? (copy.assuranceFreeAr || t('aiAssuranceFree')) : (copy.assuranceFreeEn || t('aiAssuranceFree'))}</span>
             </div>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-              <span>{t('aiAssuranceSave')}</span>
+              <span>{lang === 'ar' ? (copy.assuranceSaveAr || t('aiAssuranceSave')) : (copy.assuranceSaveEn || t('aiAssuranceSave'))}</span>
             </div>
           </div>
 
@@ -133,7 +140,7 @@ export default function AiTravelAssistant() {
                   <h4 className="text-[#032733] font-extrabold text-base leading-tight">Hara</h4>
                   <div className="flex items-center gap-1.5 text-xs text-[#5d737a]">
                     <span className="w-2 h-2 rounded-full bg-[#16835a] animate-pulse" />
-                    <span>{t('aiOnline')}</span>
+                    <span>{lang === 'ar' ? (copy.onlineAr || t('aiOnline')) : (copy.onlineEn || t('aiOnline'))}</span>
                   </div>
                 </div>
               </div>
@@ -145,7 +152,7 @@ export default function AiTravelAssistant() {
                   </span>
                 )}
                 <span className="bg-[#ddf4f1] text-[#07384a] text-xs font-bold px-3 py-1.5 rounded-full">
-                  {t('aiBadge')}
+                  {lang === 'ar' ? (copy.badgeAr || t('aiBadge')) : (copy.badgeEn || t('aiBadge'))}
                 </span>
               </div>
             </div>
@@ -210,7 +217,7 @@ export default function AiTravelAssistant() {
                 type="text"
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
-                placeholder={t('aiInputPlaceholder')}
+                placeholder={lang === 'ar' ? (copy.inputPlaceholderAr || t('aiInputPlaceholder')) : (copy.inputPlaceholderEn || t('aiInputPlaceholder'))}
                 className="w-full bg-[#f5efe5] text-[#032733] text-xs sm:text-sm rounded-full py-3 sm:py-3.5 ps-5 pe-24 focus:outline-none focus:ring-2 focus:ring-[#f0644b]/30 placeholder:text-slate-400 font-medium"
               />
               <button

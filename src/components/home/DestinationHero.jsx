@@ -1,28 +1,32 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Search, 
-  BedDouble, 
-  Utensils, 
-  Waves, 
-  Umbrella, 
-  Car, 
-  MapPin, 
-  CalendarDays, 
+import {
+  Search,
+  BedDouble,
+  Utensils,
+  Waves,
+  Umbrella,
+  Car,
+  MapPin,
+  CalendarDays,
   Users,
-  Building2 
+  Building2,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSiteData } from '../../context/SiteDataContext';
 import heroBg from '../../assets/hero-bg.jpg';
 
 export default function DestinationHero() {
   const { lang, t } = useLanguage();
+  const { settings } = useSiteData();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('all');
   const [destination, setDestination] = useState('');
   const [date, setDate] = useState('');
   const [guests, setGuests] = useState('2');
+
+  const hero = settings?.hero || {};
 
   const tabs = [
     { id: 'all', label: t('searchTabAll'), icon: Search },
@@ -48,9 +52,9 @@ export default function DestinationHero() {
       
       {/* Background Hero Image & Scrim */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <img 
-          src={heroBg} 
-          alt="Hurghada Red Sea" 
+        <img
+          src={hero.imageUrl || heroBg}
+          alt="Hurghada Red Sea"
           className="w-full h-full object-cover object-center scale-[1.02]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#032733]/90 via-[#032733]/55 to-[#032733]/85" />
@@ -63,18 +67,18 @@ export default function DestinationHero() {
         <div className="inline-flex items-center gap-2.5">
           <div className="w-8 h-[2.5px] bg-[#f0644b] rounded-full" />
           <span className="text-white font-extrabold text-[11px] sm:text-sm tracking-wider uppercase drop-shadow-sm">
-            {t('heroEyebrow')}
+            {lang === 'ar' ? (hero.eyebrowAr || t('heroEyebrow')) : (hero.eyebrowEn || t('heroEyebrow'))}
           </span>
         </div>
 
         {/* Main Headline */}
         <h1 className="text-white text-3xl sm:text-5xl lg:text-[68px] font-extrabold leading-[1.1] tracking-tight drop-shadow-md">
-          {t('heroTitle')}
+          {lang === 'ar' ? (hero.titleAr || t('heroTitle')) : (hero.titleEn || t('heroTitle'))}
         </h1>
 
         {/* Subtitle */}
         <p className="text-white/85 text-xs sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl drop-shadow-sm line-clamp-3 sm:line-clamp-none">
-          {t('heroSubtitle')}
+          {lang === 'ar' ? (hero.subtitleAr || t('heroSubtitle')) : (hero.subtitleEn || t('heroSubtitle'))}
         </p>
       </div>
 
@@ -92,8 +96,8 @@ export default function DestinationHero() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer snap-start ${
-                  isActive 
-                    ? 'bg-[#ddf4f1] text-[#07384a] shadow-2xs' 
+                  isActive
+                    ? 'bg-[#ddf4f1] text-[#07384a] shadow-2xs'
                     : 'text-[#5d737a] hover:bg-slate-100 hover:text-[#032733]'
                 }`}
               >
@@ -105,7 +109,7 @@ export default function DestinationHero() {
         </div>
 
         {/* Search Fields Row */}
-        <form 
+        <form
           onSubmit={handleSearch}
           className="mt-2 bg-[#f5efe5]/90 rounded-xl sm:rounded-2xl p-1.5 sm:p-2.5 flex flex-col lg:flex-row items-stretch lg:items-center gap-1.5 sm:gap-2"
         >
@@ -120,7 +124,7 @@ export default function DestinationHero() {
                 type="text"
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
-                placeholder={t('searchWherePlaceholder')}
+                placeholder={lang === 'ar' ? (hero.searchPlaceholderAr || t('searchWherePlaceholder')) : (hero.searchPlaceholderEn || t('searchWherePlaceholder'))}
                 className="bg-transparent border-none text-[#032733] text-xs sm:text-sm font-medium placeholder:text-[#5d737a] focus:outline-none w-full"
               />
             </div>

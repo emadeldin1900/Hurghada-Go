@@ -5,12 +5,15 @@ import {
   signInWithPopup,
   signOut as fbSignOut,
   sendPasswordResetEmail,
+  sendEmailVerification,
+  reload,
   onAuthStateChanged,
   RecaptchaVerifier,
   signInWithPhoneNumber
 } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured } from './firebase';
 import { safeJsonParse, sanitizeText } from '../../utils/security';
+import { userService } from './userService';
 
 const STORAGE_KEY = 'gohurghada_user';
 
@@ -18,6 +21,7 @@ function formatUserProfile(user, fallbackName = '') {
   return {
     uid: user.uid,
     email: user.email,
+    emailVerified: Boolean(user.emailVerified),
     phoneNumber: user.phoneNumber,
     displayName: user.displayName || fallbackName || user.phoneNumber || user.email?.split('@')[0],
     photoURL: user.photoURL,
@@ -59,6 +63,7 @@ export const authService = {
     const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
     const userObj = formatUserProfile(cred.user);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    userService.syncUserProfile(userObj);
     return userObj;
   },
 
@@ -74,6 +79,7 @@ export const authService = {
     }
     const userObj = formatUserProfile(cred.user, cleanName);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    userService.syncUserProfile(userObj);
     return userObj;
   },
 
@@ -85,6 +91,7 @@ export const authService = {
     const cred = await signInWithPopup(auth, googleProvider);
     const userObj = formatUserProfile(cred.user);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    userService.syncUserProfile(userObj);
     return userObj;
   },
 
@@ -151,10 +158,29 @@ export const authService = {
     const userObj = {
       uid: cred.user.uid,
       email: cred.user.email,
+      emailVerified: Boolean(cred.user.emailVerified),
       phoneNumber: cred.user.phoneNumber || phoneNumber,
       displayName: cred.user.displayName || cred.user.phoneNumber || 'Mobile Traveler',
       photoURL: null,
     };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
+    userService.syncUserProfile(userObj);
+    return userObj;
+  },
+
+  async sendVerificationEmail() {
+    if (!isFirebaseConfigured || !auth?.currentUser) {
+      throw new Error('Please sign in first.');
+    }
+    await sendEmailVerification(auth.currentUser);
+    return true;
+  },
+
+  async reloadCurrentUser() {
+    if (!isFirebaseConfigured || !auth?.currentUser) return null;
+    await reload(auth.currentUser);
+    await auth.currentUser.getIdToken(true);
+    const userObj = formatUserProfile(auth.currentUser);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userObj));
     return userObj;
   },

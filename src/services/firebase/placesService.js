@@ -98,8 +98,8 @@ export const bookingsService = {
     return Array.isArray(parsed) ? parsed : [];
   },
 
-  async createBooking(bookingData) {
-    const place = PLACES_DATA.find(p => p.id === bookingData.placeId);
+  async createBooking(bookingData, placeOverride = null) {
+    const place = placeOverride || PLACES_DATA.find(p => p.id === bookingData.placeId);
     const validation = validateBookingInput({
       date: bookingData.date,
       guests: bookingData.guests,
@@ -116,7 +116,11 @@ export const bookingsService = {
       createdAt: new Date().toISOString(),
       status: 'confirmed',
       placeId: bookingData.placeId,
-      placeName: place?.name || bookingData.placeName,
+      placeName: place?.name || bookingData.placeName || '',
+      placeNameAr: place?.nameAr || bookingData.placeNameAr || '',
+      customerName: bookingData.customerName || '',
+      customerEmail: bookingData.customerEmail || '',
+      customerPhone: bookingData.customerPhone || '',
       date: validation.sanitized.date,
       guests: validation.sanitized.guests,
       totalPrice: validation.sanitized.totalPrice,
@@ -135,7 +139,9 @@ export const bookingsService = {
 
     const key = this.getStorageKey(userId);
     const list = await this.getUserBookings(userId);
-    list.unshift(newBooking);
+    if (!list.some((item) => item.id === newBooking.id)) {
+      list.unshift(newBooking);
+    }
     localStorage.setItem(key, JSON.stringify(list));
     return newBooking;
   }

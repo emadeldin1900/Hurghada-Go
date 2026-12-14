@@ -16,10 +16,12 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSiteData } from '../../context/SiteDataContext';
 import { chatAdvisorService } from '../../services/ai/chatAdvisorService.js';
 
 export default function FloatingAiChat() {
   const { lang, isRtl } = useLanguage();
+  const { places } = useSiteData();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState('');
@@ -100,7 +102,8 @@ export default function FloatingAiChat() {
       const response = await chatAdvisorService.askAdvisor({
         query,
         history: messages,
-        lang
+        lang,
+        placesList: places,
       });
 
       const botMsg = {

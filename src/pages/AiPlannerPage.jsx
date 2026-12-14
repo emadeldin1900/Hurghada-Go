@@ -15,10 +15,12 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useSiteData } from '../context/SiteDataContext';
 import { chatAdvisorService } from '../services/ai/chatAdvisorService.js';
 
 export default function AiPlannerPage() {
   const { lang, t, isRtl } = useLanguage();
+  const { places } = useSiteData();
 
   const createWelcomeMessage = () => ({
     id: 'welcome',
@@ -96,7 +98,8 @@ export default function AiPlannerPage() {
       const response = await chatAdvisorService.askAdvisor({
         query,
         history: chatMessages,
-        lang
+        lang,
+        placesList: places,
       });
 
       const botMsg = {

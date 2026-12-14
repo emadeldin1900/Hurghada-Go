@@ -150,9 +150,10 @@ export const haraAI = {
       : 'Welcome! Hurghada offers incredible spots like Orange Bay, Sharm El Naga reef, and world-class marina dining.';
   },
 
-  async generatePlan({ prompt = '', presetId = null, durationDays = 3, style = 'balanced', lang = 'ar' }) {
+  async generatePlan({ prompt = '', presetId = null, durationDays = 3, style = 'balanced', lang = 'ar', presets = null }) {
+    const activePresets = Array.isArray(presets) && presets.length > 0 ? presets : HARA_PRESETS;
     if (presetId && !prompt) {
-      const match = HARA_PRESETS.find(p => p.id === presetId);
+      const match = activePresets.find(p => p.id === presetId);
       if (match) return match;
     }
 

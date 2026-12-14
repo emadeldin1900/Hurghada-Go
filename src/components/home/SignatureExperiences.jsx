@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Clock, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { SIGNATURE_EXPERIENCES } from '../../data/placesData';
+import { useSiteData } from '../../context/SiteDataContext';
 
 export default function SignatureExperiences() {
   const { lang, t } = useLanguage();
+  const { experiences, settings } = useSiteData();
+  const copy = settings?.sections?.signatures || {};
 
   return (
     <section className="bg-white py-10 sm:py-16 lg:py-20 px-3.5 sm:px-8 lg:px-16 border-b border-slate-100">
@@ -13,19 +15,19 @@ export default function SignatureExperiences() {
         {/* Header */}
         <div className="space-y-2 sm:space-y-3 text-center max-w-3xl mx-auto">
           <span className="text-[#f0644b] font-extrabold text-[11px] sm:text-sm tracking-wider uppercase">
-            {t('signaturesEyebrow')}
+            {lang === 'ar' ? (copy.eyebrowAr || t('signaturesEyebrow')) : (copy.eyebrowEn || t('signaturesEyebrow'))}
           </span>
           <h2 className="text-[#032733] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            {t('signaturesTitle')}
+            {lang === 'ar' ? (copy.titleAr || t('signaturesTitle')) : (copy.titleEn || t('signaturesTitle'))}
           </h2>
           <p className="text-[#5d737a] text-xs sm:text-base lg:text-lg">
-            {t('signaturesSubtitle')}
+            {lang === 'ar' ? (copy.subtitleAr || t('signaturesSubtitle')) : (copy.subtitleEn || t('signaturesSubtitle'))}
           </p>
         </div>
 
-        {/* 3 Experiences Cards */}
+        {/* Experiences Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
-          {SIGNATURE_EXPERIENCES.map((exp) => (
+          {experiences.map((exp) => (
             <div
               key={exp.id}
               className="bg-[#f5efe5]/60 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e9ddcb]/50 flex flex-col justify-between group hover:shadow-xl hover:border-[#f0644b]/30 transition-all duration-300"
@@ -62,7 +64,7 @@ export default function SignatureExperiences() {
                 </div>
 
                 <Link
-                  to={`/explore?q=${encodeURIComponent(exp.titleEn)}`}
+                  to={exp.linkUrl || `/explore?q=${encodeURIComponent(exp.titleEn)}`}
                   className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white text-[#032733] font-bold text-xs hover:bg-[#f0644b] hover:text-white transition-colors flex items-center gap-1 shadow-2xs"
                 >
                   <span>{lang === 'ar' ? 'استكشف' : 'Explore'}</span>

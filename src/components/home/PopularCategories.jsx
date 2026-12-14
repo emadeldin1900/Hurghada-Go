@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { BadgeCheck, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { CATEGORIES_DATA } from '../../data/placesData';
+import { useSiteData } from '../../context/SiteDataContext';
 
 export default function PopularCategories() {
   const { lang, t } = useLanguage();
+  const { categories, settings } = useSiteData();
+  const copy = settings?.sections?.categories || {};
 
   return (
     <section className="bg-white py-10 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-16 border-b border-slate-100 overflow-hidden w-full max-w-full">
@@ -14,10 +16,10 @@ export default function PopularCategories() {
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 sm:gap-6">
           <div className="space-y-1.5 sm:space-y-2">
             <span className="text-[#f0644b] font-extrabold text-[11px] sm:text-sm tracking-wider uppercase">
-              {t('categoriesEyebrow')}
+              {lang === 'ar' ? (copy.eyebrowAr || t('categoriesEyebrow')) : (copy.eyebrowEn || t('categoriesEyebrow'))}
             </span>
             <h2 className="text-[#032733] text-2xl sm:text-4xl font-extrabold tracking-tight">
-              {t('categoriesTitle')}
+              {lang === 'ar' ? (copy.titleAr || t('categoriesTitle')) : (copy.titleEn || t('categoriesTitle'))}
             </h2>
           </div>
 
@@ -27,23 +29,23 @@ export default function PopularCategories() {
               <BadgeCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
             </div>
             <p className="text-[#5d737a] text-xs sm:text-sm font-medium max-w-xs leading-snug">
-              {t('categoriesProof')}
+              {lang === 'ar' ? (copy.proofAr || t('categoriesProof')) : (copy.proofEn || t('categoriesProof'))}
             </p>
           </div>
         </div>
 
         {/* Category Cards: Swipeable on mobile, Grid on desktop */}
         <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 scrollbar-none snap-x -mx-4 px-4 sm:mx-0 sm:px-0">
-          {CATEGORIES_DATA.map((cat) => (
+          {categories.map((cat) => (
             <Link
               key={cat.id}
               to={`/explore?cat=${cat.slug}`}
               className="group relative w-36 sm:w-auto h-44 sm:h-52 rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-end p-3.5 sm:p-4 shrink-0 sm:shrink snap-start transition-all duration-300 hover:-translate-y-1.5 shadow-xs hover:shadow-lg"
             >
               {/* Image */}
-              <img 
-                src={cat.image} 
-                alt={cat.nameEn} 
+              <img
+                src={cat.image}
+                alt={cat.nameEn}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               

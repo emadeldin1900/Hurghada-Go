@@ -33,6 +33,32 @@ export const userService = {
     };
   },
 
+  async syncUserProfile(user) {
+    if (!user?.uid || !isFirebaseConfigured || !db) return;
+    const userId = user.uid;
+    const userRef = doc(db, 'users', userId);
+    const now = new Date().toISOString();
+    const baseData = {
+      uid: userId,
+      email: user.email || '',
+      displayName: user.displayName || user.email?.split('@')[0] || 'Traveler',
+      phoneNumber: user.phoneNumber || '',
+      photoURL: user.photoURL || '',
+      lastLoginAt: now,
+      updatedAt: now,
+    };
+
+    try {
+      const existing = await getDoc(userRef);
+      if (!existing.exists()) {
+        baseData.createdAt = now;
+      }
+      await setDoc(userRef, baseData, { merge: true });
+    } catch (e) {
+      console.warn('Firestore syncUserProfile notice:', e);
+    }
+  },
+
   async saveFavorites(userId, favorites) {
     if (!userId) {
       localStorage.setItem('gohurghada_favorites_guest', JSON.stringify(favorites));

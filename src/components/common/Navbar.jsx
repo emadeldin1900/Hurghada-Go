@@ -1,26 +1,22 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Waves, Globe, Heart, User, LogOut, Sparkles, LifeBuoy } from 'lucide-react';
+import { Waves, Globe, Heart, User, LogOut, Sparkles, LifeBuoy, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { useTripPlan } from '../../context/TripPlanContext';
+import { useSiteData } from '../../context/SiteDataContext';
 import SupportModal from './SupportModal';
 
 export default function Navbar({ transparent = false }) {
   const { lang, toggleLang, t } = useLanguage();
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
   const { favoritesCount } = useTripPlan();
+  const { settings } = useSiteData();
   const location = useLocation();
   const [supportModalOpen, setSupportModalOpen] = useState(false);
 
-  const navLinks = [
-    { label: t('navExplore'), path: '/explore' },
-    { label: lang === 'ar' ? 'فنادق وإقامات' : 'Hotels & Stays', path: '/explore?cat=hotels' },
-    { label: lang === 'ar' ? 'مطاعم ومقاهي' : 'Eat & Drink', path: '/explore?cat=restaurants' },
-    { label: lang === 'ar' ? 'شواطئ ونوادي' : 'Beaches & Clubs', path: '/explore?cat=beaches' },
-    { label: t('navThingsToDo'), path: '/explore?cat=activities' },
-    { label: lang === 'ar' ? 'مساعد هيرا الذكي' : 'Hara AI Concierge', path: '/chat', highlight: true },
-  ];
+  const brand = settings?.brand || {};
+  const navLinks = (settings?.navLinks || []).filter((link) => link.visible !== false);
 
   return (
     <>
@@ -34,37 +30,47 @@ export default function Navbar({ transparent = false }) {
             </div>
             <div className="flex flex-col">
               <span className="text-white font-extrabold text-lg sm:text-xl tracking-tight leading-tight">
-                {t('brandName')}
+                {lang === 'ar' ? (brand.nameAr || t('brandName')) : (brand.nameEn || t('brandName'))}
               </span>
               <span className="text-[#ddf4f1] text-[8px] sm:text-[9px] font-bold tracking-widest uppercase">
-                {t('brandTagline')}
+                {lang === 'ar' ? (brand.taglineAr || t('brandTagline')) : (brand.taglineEn || t('brandTagline'))}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-white/90">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-white/90 mx-4">
             {navLinks.map((link) => (
               <Link
-                key={link.path}
+                key={link.id || link.path}
                 to={link.path}
-                className={`transition-colors hover:text-white flex items-center gap-1.5 ${
-                  link.chatPill
-                    ? 'text-amber-300 font-bold bg-[#f0644b]/25 px-3 py-1 rounded-full border border-amber-400/40 hover:bg-[#f0644b]/35 shadow-2xs'
-                    : link.highlight 
-                      ? 'text-cyan-300 font-semibold bg-white/10 px-3 py-1 rounded-full border border-cyan-400/30' 
-                      : location.pathname === link.path ? 'text-white font-bold' : 'text-white/80'
+                className={`transition-colors hover:text-white flex items-center gap-1.5 whitespace-nowrap ${
+                  link.highlight
+                    ? 'text-cyan-300 font-semibold bg-white/10 px-3 py-1 rounded-full border border-cyan-400/30'
+                    : location.pathname === link.path
+                      ? 'text-white font-bold'
+                      : 'text-white/80'
                 }`}
               >
-                {link.chatPill && <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-pulse" />}
-                {link.highlight && !link.chatPill && <Sparkles className="w-3.5 h-3.5 text-cyan-300" />}
-                {link.label}
+                {link.highlight && <Sparkles className="w-3.5 h-3.5 text-cyan-300" />}
+                {lang === 'ar' ? link.labelAr : link.labelEn}
               </Link>
             ))}
           </nav>
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-amber-200 text-xs font-bold bg-[#f0644b]/30 hover:bg-[#f0644b]/50 border border-[#f0644b]/60 transition-all"
+                title={lang === 'ar' ? 'لوحة الإدارة' : 'Admin Dashboard'}
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">{lang === 'ar' ? 'الإدارة' : 'Admin'}</span>
+              </Link>
+            )}
+
             {/* Support Desk Trigger */}
             <button
               type="button"

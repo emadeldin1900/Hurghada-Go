@@ -8,18 +8,23 @@ import {
   LogOut,
   LifeBuoy,
   PhoneCall,
-  ExternalLink
+  ExternalLink,
+  ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useTripPlan } from '../context/TripPlanContext';
+import { useSiteData } from '../context/SiteDataContext';
 import { bookingsService } from '../services/firebase/placesService';
+import { BOOKING_STATUSES, getRoleLabel } from '../config/adminConfig';
 import SupportModal from '../components/common/SupportModal';
 
 export default function ProfilePage() {
   const { lang, t } = useLanguage();
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin, adminProfile } = useAuth();
   const { favoritesCount } = useTripPlan();
+  const { settings } = useSiteData();
+  const contact = settings?.contact || {};
 
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,7 +69,20 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="px-4 py-2 bg-[#032733] hover:bg-[#f0644b] text-white rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#29b8b2]" />
+              <span>
+                {lang === 'ar'
+                  ? `لوحة الإدارة (${getRoleLabel(adminProfile?.role, 'ar')})`
+                  : `Admin (${getRoleLabel(adminProfile?.role, 'en')})`}
+              </span>
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setSupportModalOpen(true)}
@@ -134,10 +152,23 @@ export default function ProfilePage() {
                   <span className="text-xs font-extrabold text-[#07384a] bg-[#ddf4f1] px-3 py-1 rounded-full">
                     {booking.id}
                   </span>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>{lang === 'ar' ? 'مؤكد' : 'Confirmed'}</span>
-                  </span>
+                  {(() => {
+                    const st = BOOKING_STATUSES.find((s) => s.id === booking.status) || BOOKING_STATUSES[1];
+                    const badgeClasses =
+                      st.color === 'amber'
+                        ? 'text-amber-700 bg-amber-50'
+                        : st.color === 'rose'
+                          ? 'text-rose-700 bg-rose-50'
+                          : st.color === 'cyan'
+                            ? 'text-cyan-700 bg-cyan-50'
+                            : 'text-emerald-700 bg-emerald-50';
+                    return (
+                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 ${badgeClasses}`}>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>{lang === 'ar' ? st.labelAr : st.labelEn}</span>
+                      </span>
+                    );
+                  })()}
                 </div>
 
                 <div className="space-y-1.5">
@@ -197,8 +228,8 @@ export default function ProfilePage() {
               <Mail className="w-4 h-4 text-[#29b8b2]" />
               <div className="overflow-hidden">
                 <span className="text-slate-400 text-[10px] block">{lang === 'ar' ? 'إيميل الحجوزات' : 'Bookings Desk'}</span>
-                <a href="mailto:bookings@hurghadago.com" className="font-bold text-[#07384a] hover:underline truncate block">
-                  bookings@hurghadago.com
+                <a href={`mailto:${contact.bookingsEmail || 'bookings@hurghadago.com'}`} className="font-bold text-[#07384a] hover:underline truncate block">
+                  {contact.bookingsEmail || 'bookings@hurghadago.com'}
                 </a>
               </div>
             </div>
@@ -207,8 +238,8 @@ export default function ProfilePage() {
               <Mail className="w-4 h-4 text-[#29b8b2]" />
               <div className="overflow-hidden">
                 <span className="text-slate-400 text-[10px] block">{lang === 'ar' ? 'الدعم العام' : 'Customer Support'}</span>
-                <a href="mailto:support@hurghadago.com" className="font-bold text-[#07384a] hover:underline truncate block">
-                  support@hurghadago.com
+                <a href={`mailto:${contact.supportEmail || 'support@hurghadago.com'}`} className="font-bold text-[#07384a] hover:underline truncate block">
+                  {contact.supportEmail || 'support@hurghadago.com'}
                 </a>
               </div>
             </div>
@@ -217,8 +248,8 @@ export default function ProfilePage() {
               <PhoneCall className="w-4 h-4 text-rose-500" />
               <div className="overflow-hidden">
                 <span className="text-slate-400 text-[10px] block">{lang === 'ar' ? 'طوارئ السائحين' : '24/7 Helpline'}</span>
-                <a href="tel:126" className="font-bold text-rose-700 hover:underline block">
-                  126 (Tourist Police)
+                <a href={`tel:${contact.touristPolice || '126'}`} className="font-bold text-rose-700 hover:underline block">
+                  {contact.touristPolice || '126'} (Tourist Police)
                 </a>
               </div>
             </div>

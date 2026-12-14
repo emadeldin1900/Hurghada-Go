@@ -2,13 +2,16 @@ import { Link } from 'react-router-dom';
 import { Heart, Star, MapPin, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTripPlan } from '../../context/TripPlanContext';
-import { PLACES_DATA } from '../../data/placesData';
+import { useSiteData } from '../../context/SiteDataContext';
 
 export default function FeaturedPlaces() {
   const { lang, t } = useLanguage();
   const { isFavorite, toggleFavorite } = useTripPlan();
+  const { places, settings } = useSiteData();
+  const copy = settings?.sections?.featured || {};
+  const maxCount = Number(copy.maxCount) > 0 ? Number(copy.maxCount) : 6;
 
-  const featured = PLACES_DATA.filter(p => p.featured).slice(0, 6);
+  const featured = places.filter((p) => p.featured).slice(0, maxCount);
 
   return (
     <section className="bg-[#f5efe5] py-10 sm:py-16 lg:py-20 px-3.5 sm:px-8 lg:px-16 overflow-hidden w-full max-w-full">
@@ -18,13 +21,13 @@ export default function FeaturedPlaces() {
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 sm:gap-6">
           <div className="space-y-2 sm:space-y-3 max-w-2xl">
             <span className="text-[#f0644b] font-extrabold text-[11px] sm:text-sm tracking-wider uppercase">
-              {t('featuredEyebrow')}
+              {lang === 'ar' ? (copy.eyebrowAr || t('featuredEyebrow')) : (copy.eyebrowEn || t('featuredEyebrow'))}
             </span>
             <h2 className="text-[#032733] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
-              {t('featuredTitle')}
+              {lang === 'ar' ? (copy.titleAr || t('featuredTitle')) : (copy.titleEn || t('featuredTitle'))}
             </h2>
             <p className="text-[#5d737a] text-xs sm:text-base lg:text-lg">
-              {t('featuredSubtitle')}
+              {lang === 'ar' ? (copy.subtitleAr || t('featuredSubtitle')) : (copy.subtitleEn || t('featuredSubtitle'))}
             </p>
           </div>
 
@@ -32,12 +35,12 @@ export default function FeaturedPlaces() {
             to="/explore"
             className="flex items-center gap-1.5 sm:gap-2 text-[#07384a] font-bold text-xs sm:text-sm hover:text-[#f0644b] transition-colors group pb-1"
           >
-            <span>{t('seeAllPlaces')}</span>
+            <span>{lang === 'ar' ? (copy.ctaAr || t('seeAllPlaces')) : (copy.ctaEn || t('seeAllPlaces'))}</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
-        {/* 3 Places Cards */}
+        {/* Places Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {featured.map((place) => {
             const favorited = isFavorite(place.id);
@@ -62,8 +65,8 @@ export default function FeaturedPlaces() {
                       toggleFavorite(place.id);
                     }}
                     className={`absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-transform active:scale-90 cursor-pointer shadow-md ${
-                      favorited 
-                        ? 'bg-[#f0644b] text-white' 
+                      favorited
+                        ? 'bg-[#f0644b] text-white'
                         : 'bg-white/90 text-slate-700 hover:text-[#f0644b]'
                     }`}
                     title="Save to favorites"

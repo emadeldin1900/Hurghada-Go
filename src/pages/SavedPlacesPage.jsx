@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 import { Heart, Star, MapPin, ArrowRight, Trash2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTripPlan } from '../context/TripPlanContext';
-import { PLACES_DATA } from '../data/placesData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export default function SavedPlacesPage() {
   const { lang } = useLanguage();
   const { favorites, toggleFavorite } = useTripPlan();
+  const { places } = useSiteData();
 
-  const savedList = PLACES_DATA.filter((p) => favorites.includes(p.id));
+  const savedList = places.filter((p) => favorites.includes(p.id));
 
   return (
     <div className="w-full min-h-screen py-10 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto space-y-8">

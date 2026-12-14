@@ -1,19 +1,14 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { 
-  Search, 
-  Star, 
-  MapPin, 
-  Heart, 
-  ArrowRight 
-} from 'lucide-react';
+import { Search, Star, MapPin, Heart, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTripPlan } from '../context/TripPlanContext';
-import { PLACES_DATA, CATEGORIES_DATA } from '../data/placesData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export default function ExplorePage() {
   const { lang } = useLanguage();
   const { isFavorite, toggleFavorite } = useTripPlan();
+  const { places, categories: liveCategories } = useSiteData();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const activeCategory = searchParams.get('cat') || 'all';
@@ -22,38 +17,53 @@ export default function ExplorePage() {
 
   const [localQuery, setLocalQuery] = useState(searchQuery);
 
-  const categories = [
-    { id: 'all', nameEn: 'All Categories', nameAr: 'جميع التصنيفات' },
-    ...CATEGORIES_DATA.map(c => ({ id: c.slug, nameEn: c.nameEn, nameAr: c.nameAr }))
-  ];
+  useEffect(() => {
+    setLocalQuery(searchQuery);
+  }, [searchQuery]);
+
+  const categories = useMemo(
+    () => [
+      { id: 'all', nameEn: 'All Categories', nameAr: 'جميع التصنيفات' },
+      ...liveCategories.map((c) => ({ id: c.slug, nameEn: c.nameEn, nameAr: c.nameAr })),
+    ],
+    [liveCategories]
+  );
 
   const filteredPlaces = useMemo(() => {
-    return PLACES_DATA.filter((place) => {
-      const matchCat = activeCategory === 'all' || 
-        place.category.toLowerCase() === activeCategory.toLowerCase() ||
-        (activeCategory === 'hotels' && place.category === 'chalets') ||
-        (activeCategory === 'activities' && ['diving', 'safari', 'islands'].includes(place.category.toLowerCase())) ||
-        (activeCategory === 'restaurants' && place.category.toLowerCase() === 'nightlife');
+    const qLower = localQuery.toLowerCase();
+    const destLower = searchDestination.toLowerCase();
 
-      const matchQuery = !localQuery || 
-        place.name.toLowerCase().includes(localQuery.toLowerCase()) ||
-        place.nameAr.includes(localQuery) ||
-        place.description.toLowerCase().includes(localQuery.toLowerCase()) ||
-        place.descriptionAr.includes(localQuery) ||
-        (place.area && place.area.toLowerCase().includes(localQuery.toLowerCase())) ||
-        (place.areaAr && place.areaAr.includes(localQuery)) ||
-        (place.subCategory && place.subCategory.toLowerCase().includes(localQuery.toLowerCase())) ||
-        (place.tags && place.tags.some(t => t.toLowerCase().includes(localQuery.toLowerCase())));
+    return places.filter((place) => {
+      const cat = String(place.category || '').toLowerCase();
+      const targetCat = activeCategory.toLowerCase();
+      const matchCat =
+        targetCat === 'all' ||
+        cat === targetCat ||
+        (targetCat === 'hotels' && cat === 'chalets') ||
+        (targetCat === 'activities' && ['diving', 'safari', 'islands'].includes(cat)) ||
+        (targetCat === 'restaurants' && cat === 'nightlife');
 
-      const matchDest = !searchDestination ||
-        place.location.toLowerCase().includes(searchDestination.toLowerCase()) ||
-        place.locationAr.includes(searchDestination) ||
-        (place.area && place.area.toLowerCase().includes(searchDestination.toLowerCase())) ||
-        (place.areaAr && place.areaAr.includes(searchDestination));
+      const matchQuery =
+        !localQuery ||
+        String(place.name || '').toLowerCase().includes(qLower) ||
+        String(place.nameAr || '').includes(localQuery) ||
+        String(place.description || '').toLowerCase().includes(qLower) ||
+        String(place.descriptionAr || '').includes(localQuery) ||
+        String(place.area || '').toLowerCase().includes(qLower) ||
+        String(place.areaAr || '').includes(localQuery) ||
+        String(place.subCategory || '').toLowerCase().includes(qLower) ||
+        (place.tags && place.tags.some((t) => String(t).toLowerCase().includes(qLower)));
+
+      const matchDest =
+        !searchDestination ||
+        String(place.location || '').toLowerCase().includes(destLower) ||
+        String(place.locationAr || '').includes(searchDestination) ||
+        String(place.area || '').toLowerCase().includes(destLower) ||
+        String(place.areaAr || '').includes(searchDestination);
 
       return matchCat && matchQuery && matchDest;
     });
-  }, [activeCategory, localQuery, searchDestination]);
+  }, [places, activeCategory, localQuery, searchDestination]);
 
   const handleCategoryChange = (slug) => {
     const next = new URLSearchParams(searchParams);
@@ -122,8 +132,8 @@ export default function ExplorePage() {
                 type="button"
                 onClick={() => handleCategoryChange(cat.id)}
                 className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer snap-start ${
-                  active 
-                    ? 'bg-[#032733] text-white shadow-xs' 
+                  active
+                    ? 'bg-[#032733] text-white shadow-xs'
                     : 'bg-[#f5efe5] text-[#07384a] hover:bg-slate-200/80'
                 }`}
               >
@@ -166,8 +176,8 @@ export default function ExplorePage() {
       {/* Results Count */}
       <div className="flex items-center justify-between text-xs font-bold text-[#5d737a]">
         <span>
-          {lang === 'ar' 
-            ? `تم العثور على ${filteredPlaces.length} مكان` 
+          {lang === 'ar'
+            ? `تم العثور على ${filteredPlaces.length} مكان`
             : `Showing ${filteredPlaces.length} places`}
         </span>
       </div>
@@ -208,8 +218,8 @@ export default function ExplorePage() {
                     type="button"
                     onClick={() => toggleFavorite(place.id)}
                     className={`absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-transform active:scale-90 cursor-pointer shadow-md ${
-                      favorited 
-                        ? 'bg-[#f0644b] text-white' 
+                      favorited
+                        ? 'bg-[#f0644b] text-white'
                         : 'bg-white/90 text-slate-700 hover:text-[#f0644b]'
                     }`}
                   >
