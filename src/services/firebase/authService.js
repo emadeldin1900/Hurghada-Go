@@ -18,12 +18,13 @@ import { userService } from './userService';
 const STORAGE_KEY = 'gohurghada_user';
 
 function formatUserProfile(user, fallbackName = '') {
+  const email = user.email || user.providerData?.[0]?.email || '';
   return {
     uid: user.uid,
-    email: user.email,
+    email,
     emailVerified: Boolean(user.emailVerified),
     phoneNumber: user.phoneNumber,
-    displayName: user.displayName || fallbackName || user.phoneNumber || user.email?.split('@')[0],
+    displayName: user.displayName || fallbackName || user.phoneNumber || email?.split('@')[0],
     photoURL: user.photoURL,
   };
 }

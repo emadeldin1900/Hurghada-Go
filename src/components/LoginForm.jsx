@@ -125,12 +125,16 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
 
     setLoading(true);
     try {
-      if (isSignUp) {
-        await signUp(email, password, name);
+      const result = isSignUp
+        ? await signUp(email, password, name)
+        : await signIn(email, password);
+      if (result?.isAdmin) {
+        navigate('/admin');
+      } else if (result?.needsAdminVerification) {
+        navigate('/admin/login');
       } else {
-        await signIn(email, password);
+        navigate('/');
       }
-      navigate('/');
     } catch (err) {
       if (err.code === 'auth/operation-not-allowed') {
         setError(lang === 'ar'
@@ -181,8 +185,14 @@ export default function LoginForm({ lang = 'en', onLangChange }) {
     setSuccessMsg('');
     setAppleNotice(false);
     try {
-      await signInGoogle();
-      navigate('/');
+      const result = await signInGoogle();
+      if (result?.isAdmin) {
+        navigate('/admin');
+      } else if (result?.needsAdminVerification) {
+        navigate('/admin/login');
+      } else {
+        navigate('/');
+      }
     } catch (err) {
       if (err.code === 'auth/popup-closed-by-user') {
         setError(lang === 'ar' ? 'تم إغلاق نافذة تسجيل الدخول.' : 'Sign-in window was closed.');

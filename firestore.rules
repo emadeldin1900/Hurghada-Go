@@ -30,6 +30,29 @@ service cloud.firestore {
       );
     }
 
+    // Pre-approved sub-admin email invites (created only by Super Admin)
+    match /admin_invites/{inviteEmail} {
+      allow get: if isSuperAdmin() || (
+        isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == inviteEmail
+      );
+      allow list, create, delete: if isSuperAdmin();
+      allow update: if isSuperAdmin() || (
+        isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == inviteEmail
+        && resource.data.active == true
+        && resource.data.role == 'admin'
+        && resource.data.claimedUid == null
+        && request.resource.data.active == true
+        && request.resource.data.role == 'admin'
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.claimedUid == request.auth.uid
+      );
+    }
+
     // Admin accounts: strict RBAC — only Super Admin can list/create/manage sub-admins
     match /admins/{adminId} {
       allow get: if isSignedIn() && (request.auth.uid == adminId || isSuperAdmin());
@@ -47,18 +70,39 @@ service cloud.firestore {
           && request.resource.data.active == true
           && request.resource.data.email is string
           && request.resource.data.email.lower() == request.auth.token.email.lower()
-        );
-      allow update: if isSuperAdmin() && (
-        (
-          resource.data.role == 'admin'
-          && request.resource.data.role == 'admin'
-          && request.resource.data.active is bool
         ) || (
-          adminId == request.auth.uid
-          && resource.data.role == 'super_admin'
-          && request.resource.data.role == 'super_admin'
+          isSignedIn()
+          && request.auth.uid == adminId
+          && request.auth.token.email is string
+          && request.auth.token.email_verified == true
+          && exists(/databases/$(database)/documents/admin_invites/$(request.auth.token.email.lower()))
+          && get(/databases/$(database)/documents/admin_invites/$(request.auth.token.email.lower())).data.active == true
+          && get(/databases/$(database)/documents/admin_invites/$(request.auth.token.email.lower())).data.role == 'admin'
+          && request.resource.data.role == 'admin'
           && request.resource.data.active == true
+          && request.resource.data.email is string
+          && request.resource.data.email.lower() == request.auth.token.email.lower()
+        );
+      allow update: if (
+        isSuperAdmin() && (
+          (
+            resource.data.role == 'admin'
+            && request.resource.data.role == 'admin'
+            && request.resource.data.active is bool
+          ) || (
+            adminId == request.auth.uid
+            && resource.data.role == 'super_admin'
+            && request.resource.data.role == 'super_admin'
+            && request.resource.data.active == true
+          )
         )
+      ) || (
+        isBootstrapSuperAdmin()
+        && adminId == request.auth.uid
+        && request.resource.data.role == 'super_admin'
+        && request.resource.data.active == true
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
       );
       allow delete: if isSuperAdmin()
         && adminId != request.auth.uid

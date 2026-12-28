@@ -6,6 +6,16 @@ import { sanitizeText } from '../utils/security';
 
 const AuthContext = createContext();
 
+function buildAdminFlags(profile) {
+  const isAdmin = Boolean(
+    profile &&
+      profile.active === true &&
+      (profile.role === ADMIN_ROLES.SUPER_ADMIN || profile.role === ADMIN_ROLES.ADMIN)
+  );
+  const isSuperAdmin = Boolean(isAdmin && profile.role === ADMIN_ROLES.SUPER_ADMIN);
+  return { isAdmin, isSuperAdmin };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -18,20 +28,20 @@ export function AuthProvider({ children }) {
       setAdminProfile(null);
       setNeedsAdminVerification(false);
       setAdminLoading(false);
-      return null;
+      return { profile: null, needsVerification: false };
     }
 
     setAdminLoading(true);
     try {
-      const { profile, needsVerification } = await adminService.resolveAdminSession(currentUser);
-      setAdminProfile(profile);
-      setNeedsAdminVerification(needsVerification);
-      return profile;
+      const result = await adminService.resolveAdminSession(currentUser);
+      setAdminProfile(result.profile);
+      setNeedsAdminVerification(result.needsVerification);
+      return result;
     } catch (err) {
       console.warn('Admin session resolution notice:', err?.message);
       setAdminProfile(null);
       setNeedsAdminVerification(false);
-      return null;
+      return { profile: null, needsVerification: false };
     } finally {
       setAdminLoading(false);
     }
@@ -51,23 +61,26 @@ export function AuthProvider({ children }) {
   const signIn = async (email, password) => {
     const loggedUser = await authService.signInWithEmail(email.trim(), password);
     setUser(loggedUser);
-    await resolveAdmin(loggedUser);
-    return loggedUser;
+    const { profile, needsVerification } = await resolveAdmin(loggedUser);
+    const flags = buildAdminFlags(profile);
+    return { ...loggedUser, ...flags, adminProfile: profile, needsAdminVerification: needsVerification };
   };
 
   const signUp = async (email, password, name) => {
     const cleanName = sanitizeText(name, 80);
     const newUser = await authService.signUpWithEmail(email.trim(), password, cleanName);
     setUser(newUser);
-    await resolveAdmin(newUser);
-    return newUser;
+    const { profile, needsVerification } = await resolveAdmin(newUser);
+    const flags = buildAdminFlags(profile);
+    return { ...newUser, ...flags, adminProfile: profile, needsAdminVerification: needsVerification };
   };
 
   const signInGoogle = async () => {
     const loggedUser = await authService.signInWithGoogle();
     setUser(loggedUser);
-    await resolveAdmin(loggedUser);
-    return loggedUser;
+    const { profile, needsVerification } = await resolveAdmin(loggedUser);
+    const flags = buildAdminFlags(profile);
+    return { ...loggedUser, ...flags, adminProfile: profile, needsAdminVerification: needsVerification };
   };
 
   const resetPassword = async (email) => {
@@ -81,8 +94,9 @@ export function AuthProvider({ children }) {
   const verifyPhoneOTP = async (confirmationResult, otpCode, phoneNumber) => {
     const loggedUser = await authService.verifyPhoneOTP(confirmationResult, otpCode, phoneNumber);
     setUser(loggedUser);
-    await resolveAdmin(loggedUser);
-    return loggedUser;
+    const { profile, needsVerification } = await resolveAdmin(loggedUser);
+    const flags = buildAdminFlags(profile);
+    return { ...loggedUser, ...flags, adminProfile: profile, needsAdminVerification: needsVerification };
   };
 
   const sendVerificationEmail = async () => {
@@ -99,7 +113,8 @@ export function AuthProvider({ children }) {
   };
 
   const refreshAdminProfile = async () => {
-    return await resolveAdmin(user);
+    const { profile } = await resolveAdmin(user);
+    return profile;
   };
 
   const logout = async () => {
@@ -109,12 +124,7 @@ export function AuthProvider({ children }) {
     setNeedsAdminVerification(false);
   };
 
-  const isAdmin = Boolean(
-    adminProfile &&
-      adminProfile.active === true &&
-      (adminProfile.role === ADMIN_ROLES.SUPER_ADMIN || adminProfile.role === ADMIN_ROLES.ADMIN)
-  );
-  const isSuperAdmin = Boolean(isAdmin && adminProfile.role === ADMIN_ROLES.SUPER_ADMIN);
+  const { isAdmin, isSuperAdmin } = buildAdminFlags(adminProfile);
   const isAdminDisabled = Boolean(adminProfile && adminProfile.active === false);
 
   return (
