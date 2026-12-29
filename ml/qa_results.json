@@ -1,0 +1,36 @@
+{
+  "runAt": "2026-12-29T14:20:59.730Z",
+  "totalCases": 70,
+  "passedCases": 70,
+  "failedCases": 0,
+  "passRatePct": 100,
+  "avgLatencyMs": 2.13,
+  "maxLatencyMs": 32.46,
+  "byGroup": {
+    "sentiment": {
+      "passed": 16,
+      "total": 16
+    },
+    "vibes": {
+      "passed": 14,
+      "total": 14
+    },
+    "recommender": {
+      "passed": 10,
+      "total": 10
+    },
+    "price": {
+      "passed": 5,
+      "total": 5
+    },
+    "security": {
+      "passed": 5,
+      "total": 5
+    },
+    "exclusions_intent": {
+      "passed": 20,
+      "total": 20
+    }
+  },
+  "failures": []
+}

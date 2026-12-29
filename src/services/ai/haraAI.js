@@ -1,7 +1,11 @@
-import { geminiService } from './geminiService';
-import { createRateLimiter } from '../../utils/security';
+/**
+ * Hara AI — Homepage Itinerary Engine (100% Pure Custom ML v2.0, ZERO Gemini!)
+ * Generates custom multi-day Hurghada itineraries directly from our trained
+ * from-scratch models (Intent + Exclusion NLP + Pairwise RankNet + Fair Price).
+ */
 
-const planRateLimiter = createRateLimiter({ maxRequests: 10, windowMs: 60_000 });
+import { PLACES_DATA } from '../../data/placesData.js';
+import { recommendPlaces, analyzeQueryIntent } from './mlEngine.js';
 
 export const HARA_PRESETS = [
   {
@@ -21,7 +25,7 @@ export const HARA_PRESETS = [
         stops: [
           { time: '09:30 AM', place: 'Hurghada Grand Aquarium', placeAr: 'أكواريوم الغردقة الكبير', placeId: 'hurghada-grand-aquarium', noteEn: 'Interactive marine life & underwater tunnel', noteAr: 'نفق مائي وحياة بحرية تفاعلية' },
           { time: '01:30 PM', place: 'Albalcona Restaurant', placeAr: 'مطعم البلكونة', placeId: 'albalcona-restaurant', noteEn: 'Kid-friendly lunch with fresh juices', noteAr: 'غداء عائلي مريح وعصائر طازجة' },
-          { time: '05:30 PM', place: 'Hurghada Marina Boulevard', placeAr: 'مارينا الغردقة الجديدة', placeId: 'friends-bar', noteEn: 'Ice cream walk along docked yachts', noteAr: 'جولة مشي وتناول الآيس كريم بين اليخوت' }
+          { time: '05:30 PM', place: 'Las Vegas Cafe Marina', placeAr: 'لاس فيجاس كافيه مارينا', placeId: 'las-vegas-cafe', noteEn: 'Family waterfront walk along docked yachts', noteAr: 'جولة عائلية هادئة بين اليخوت' }
         ]
       },
       {
@@ -30,7 +34,6 @@ export const HARA_PRESETS = [
         titleAr: 'يوم شاطئي في خليج أورانج باي وجزيرة الجفتون',
         stops: [
           { time: '08:30 AM', place: 'Orange Bay Island Boat Excursion', placeAr: 'رحلة جزيرة أورانج باي (الجفتون)', placeId: 'orange-bay-island-trip', noteEn: 'Shallow sandbars perfect for non-swimmers and kids', noteAr: 'رمال بيضاء ومياه ضحلة آمنة تماماً للأطفال' },
-          { time: '01:00 PM', place: 'Island Buffet & Shaded Cabana', placeAr: 'بوفيه الجزيرة المفتوح', placeId: 'orange-bay-island-trip', noteEn: 'Fresh tropical fruits and lunch on the beach', noteAr: 'استراحة وتناول الغداء في كابانا مظللة' },
           { time: '04:00 PM', place: 'Dolphin House Snorkeling Stop', placeAr: 'وقفة سنوركلينج بمحمية الدلافين', placeId: 'dolphin-watching', noteEn: 'Protected lagoon reef stop', noteAr: 'مشاهدة الدلافين والأسماك الملونة' }
         ]
       },
@@ -61,7 +64,7 @@ export const HARA_PRESETS = [
         titleAr: 'محمية خليج شرم النجا الطبيعي',
         stops: [
           { time: '09:00 AM', place: 'Sharm El Naga Coral Bay', placeAr: 'شاطئ شرم النجا الطبيعي', placeId: 'sharm-el-naga-bay', noteEn: 'Protected house reef just 10m from shore', noteAr: 'شعاب مرجانية خلابة تبدأ من حافة الشاطئ مباشرة' },
-          { time: '02:00 PM', place: 'Beachside Seafood Lunch', placeAr: 'غداء شاطئي طازج', placeId: 'sharm-el-naga-bay', noteEn: 'Fresh grilled fish overlooking turquoise waters', noteAr: 'سمك مشوي طازج مع إطلالة ساحرة' }
+          { time: '02:00 PM', place: 'Sea Shell Beachfront Seafood', placeAr: 'مطعم ومقهى سي شل', placeId: 'sea-shell-restaurant', noteEn: 'Fresh grilled fish overlooking turquoise waters', noteAr: 'سمك مشوي طازج مع إطلالة ساحرة' }
         ]
       },
       {
@@ -77,21 +80,21 @@ export const HARA_PRESETS = [
   },
   {
     id: 'romantic-weekend',
-    labelEn: 'Romantic weekend getaway',
-    labelAr: 'عطلة رومانسية هادئة لشخصين',
-    titleEn: 'Secluded Bays & Sunset Dining',
-    titleAr: 'خلجان هادئة ويخوت خاصة وعشاء فاخر',
-    subtitleEn: '3 days · Sahl Hasheesh & El Gouna · Intimate dining',
-    subtitleAr: '3 أيام · الجونة وسهل حشيش · عشاء على ضوء الشموع',
+    labelEn: 'Adults-only romantic getaway',
+    labelAr: 'عطلة رومانسية هادئة (للبالغين فقط)',
+    titleEn: 'Adults-Only Bays & Sunset Dining',
+    titleAr: 'خلجان هادئة للبالغين فقط ويخوت خاصة',
+    subtitleEn: '3 days · Kid-free tranquility · Sahl Hasheesh & El Gouna',
+    subtitleAr: '3 أيام · خالٍ من الأطفال · الجونة وسهل حشيش',
     source: 'preset',
     days: [
       {
         day: 1,
-        titleEn: 'Sahl Hasheesh Boardwalk & Italian Dinner',
-        titleAr: 'سهل حشيش وعشاء إيطالي فاخر',
+        titleEn: 'Sahl Hasheesh Adults-Only Retreat & Marina Dinner',
+        titleAr: 'هدوء سهل حشيش للبالغين فقط وعشاء رومانسي',
         stops: [
-          { time: '11:00 AM', place: 'Premier Le Rêve Private Beach', placeAr: 'شاطئ بريمير لو ريف الخاص', placeId: 'premier-le-reve', noteEn: 'Adults-only tranquility and cabana relaxation', noteAr: 'هدوء تام وكابانا شاطئية للأزواج' },
-          { time: '07:30 PM', place: 'Bitonto Ristorante', placeAr: 'مطعم بيتنتو الإيطالي', placeId: 'bitonto-ristorante', noteEn: 'Authentic wood-fired pizza and candlelight wine', noteAr: 'بيتزا إيطالية على الحطب وأجواء رومانسية دافئة' }
+          { time: '11:00 AM', place: 'Premier Le Rêve Hotel & Spa (Adults Only)', placeAr: 'فندق بريمير لو ريف وسبا (للبالغين فقط)', placeId: 'premier-le-reve', noteEn: 'Adults-only tranquility and cabana relaxation', noteAr: 'هدوء تام للبالغين فقط وكابانا شاطئية للأزواج' },
+          { time: '07:30 PM', place: 'Sea Shell Restaurant & Lounge', placeAr: 'مطعم ومقهى سي شل', placeId: 'sea-shell-restaurant', noteEn: 'Romantic waterfront seafood dining', noteAr: 'عشاء رومانسي مباشر على مياه البحر' }
         ]
       },
       {
@@ -108,8 +111,8 @@ export const HARA_PRESETS = [
         titleEn: 'VIP Spa Retreat & Waterfront Nightlife',
         titleAr: 'جلسة سبا ملكية وسهرة على المارينا',
         stops: [
-          { time: '11:00 AM', place: 'Cleopatra VIP Spa Package', placeAr: 'باقة كليوباترا VIP للسبا', placeId: 'cleopatra-vip-spa', noteEn: 'Couples massage, Turkish bath and jacuzzi', noteAr: 'مساج استرخائي للزوجين وحمام تركي وجاكوزي' },
-          { time: '08:00 PM', place: 'La Cantina Marina Lounge', placeAr: 'لا كانتينا مطعم ولاونج', placeId: 'la-cantina', noteEn: 'Live music, marina views and gourmet cocktails', noteAr: 'موسيقى حية وإطلالة خلابة على اليخوت' }
+          { time: '11:00 AM', place: 'Cleopatra VIP Spa Package', placeAr: 'باقة كليوباترا VIP للمساج والسبا', placeId: 'cleopatra-vip-spa', noteEn: 'Couples massage, Turkish bath and jacuzzi', noteAr: 'مساج استرخائي للزوجين وحمام تركي وجاكوزي' },
+          { time: '08:00 PM', place: 'La Cantina Marina Lounge', placeAr: 'لا كانتينا مطعم ولاونج', placeId: 'la-cantina', noteEn: 'Live music, marina views and sunset ambiance', noteAr: 'موسيقى حية وإطلالة خلابة على اليخوت' }
         ]
       }
     ]
@@ -121,115 +124,110 @@ export const haraAI = {
     return HARA_PRESETS;
   },
 
-  isGeminiEnabled() {
-    return geminiService.hasApiKey();
-  },
-
-  getGeminiApiKey() {
-    return geminiService.getApiKey();
-  },
-
-  setGeminiApiKey(key) {
-    geminiService.setApiKey(key);
-  },
-
-  async testGemini(key) {
-    return await geminiService.testConnection(key);
-  },
-
-  async askTravelAdvice(question, lang = 'ar') {
-    if (geminiService.hasApiKey()) {
-      try {
-        return await geminiService.askTravelAdvice({ question, lang });
-      } catch (err) {
-        console.warn('Gemini advice call failed, falling back:', err.message);
-      }
-    }
-    return lang === 'ar'
-      ? 'أهلاً بك! الغردقة تتميز بتنوع شواطئها ومواقع الغوص فيها كجزيرة أورانج باي وشرم النجا، بالإضافة للمطاعم المميزة في المارينا وألدو مول.'
-      : 'Welcome! Hurghada offers incredible spots like Orange Bay, Sharm El Naga reef, and world-class marina dining.';
-  },
-
-  async generatePlan({ prompt = '', presetId = null, durationDays = 3, style = 'balanced', lang = 'ar', presets = null }) {
+  async generatePlan({ prompt = '', presetId = null, durationDays = 3, presets = null, catalog = PLACES_DATA }) {
     const activePresets = Array.isArray(presets) && presets.length > 0 ? presets : HARA_PRESETS;
     if (presetId && !prompt) {
-      const match = activePresets.find(p => p.id === presetId);
+      const match = activePresets.find((p) => p.id === presetId);
       if (match) return match;
     }
 
-    if (geminiService.hasApiKey() && planRateLimiter.check().allowed) {
-      try {
-        const geminiPlan = await geminiService.generateItinerary({
-          prompt: prompt || `${durationDays} days ${style} holiday in Hurghada`,
-          durationDays,
-          style,
-          lang
-        });
-        if (geminiPlan && Array.isArray(geminiPlan.days) && geminiPlan.days.length > 0) {
-          return {
-            ...geminiPlan,
-            source: 'gemini'
-          };
+    const nlu = analyzeQueryIntent(prompt, catalog);
+    const numDays = Math.min(4, Math.max(2, nlu.days || durationDays || 3));
+
+    const pickByCat = (cat) =>
+      recommendPlaces({
+        query: prompt,
+        category: cat,
+        budget: nlu.detectedBudget ? Math.round(nlu.detectedBudget / numDays) : null,
+        vibes: nlu.detectedVibes,
+        excludedVibes: nlu.excludedVibes,
+        adultsOnly: nlu.adultsOnly,
+        nonSwimmer: nlu.nonSwimmer,
+        area: nlu.detectedArea,
+        catalog,
+        topK: 6,
+      }).results;
+
+    const stays = pickByCat('hotels').concat(pickByCat('chalets'));
+    const beaches = pickByCat('beaches');
+    const activities = pickByCat('activities').concat(pickByCat('diving'), pickByCat('safari'));
+    const dining = pickByCat('restaurants');
+
+    const used = new Set();
+    const take = (arr) => {
+      for (const item of arr) {
+        if (!used.has(item.id)) {
+          used.add(item.id);
+          return item;
         }
-      } catch (err) {
-        console.warn('Gemini plan fallback notice:', err.message);
       }
-    }
+      return arr[0] || null;
+    };
 
-    await new Promise(r => setTimeout(r, 400));
+    const days = [];
+    for (let d = 1; d <= numDays; d += 1) {
+      const stops = [];
+      const morning = d === 1 ? (take(stays) || take(beaches)) : take(activities);
+      const afternoon = d === 1 ? take(beaches) : take(activities);
+      const evening = take(dining);
 
-    const lower = (prompt || '').toLowerCase();
-    if (lower.includes('kid') || lower.includes('طفل') || lower.includes('عائل') || style === 'family') {
-      return HARA_PRESETS[0];
-    }
-    if (lower.includes('reef') || lower.includes('غوص') || lower.includes('مرجان') || lower.includes('شعب') || style === 'diving') {
-      return HARA_PRESETS[1];
-    }
-    if (lower.includes('romantic') || lower.includes('رومانس') || lower.includes('شهر عسل') || lower.includes('زوج') || style === 'romantic') {
-      return HARA_PRESETS[2];
+      if (morning) {
+        stops.push({
+          time: '10:00 AM',
+          place: morning.name,
+          placeAr: morning.nameAr,
+          placeId: morning.id,
+          noteEn: morning.tagEn || morning.area,
+          noteAr: morning.tagAr || morning.areaAr,
+        });
+      }
+      if (afternoon && afternoon.id !== morning?.id) {
+        stops.push({
+          time: '02:00 PM',
+          place: afternoon.name,
+          placeAr: afternoon.nameAr,
+          placeId: afternoon.id,
+          noteEn: afternoon.tagEn || afternoon.area,
+          noteAr: afternoon.tagAr || afternoon.areaAr,
+        });
+      }
+      if (evening) {
+        stops.push({
+          time: '07:30 PM',
+          place: evening.name,
+          placeAr: evening.nameAr,
+          placeId: evening.id,
+          noteEn: evening.tagEn || evening.area,
+          noteAr: evening.tagAr || evening.areaAr,
+        });
+      }
+
+      days.push({
+        day: d,
+        titleEn: d === 1
+          ? (nlu.adultsOnly ? 'Adults-Only Arrival & Calm Coast' : 'Red Sea Arrival & Coastal Highlights')
+          : d === 2
+          ? 'Marine Discovery & Evening Flavors'
+          : 'Relaxation, Views & Farewell Dinner',
+        titleAr: d === 1
+          ? (nlu.adultsOnly ? 'وصول هادئ للبالغين فقط وإطلالة البحر' : 'استقبال الغردقة وأجمل الإطلالات الساحلية')
+          : d === 2
+          ? 'تجارب البحر والأنشطة وعشاء مميز'
+          : 'استجمام وإطلالات ساحرة وأمسية ختامية',
+        stops,
+      });
     }
 
     return {
-      id: 'custom-' + Date.now(),
-      source: 'local-smart',
-      labelEn: prompt || 'Personalized Red Sea Itinerary',
-      labelAr: prompt || 'برنامجك المخصص للبحر الأحمر',
-      titleEn: 'Your Tailored Hurghada Journey',
-      titleAr: 'رحلتك الخاصة والمختارة في الغردقة',
-      subtitleEn: `${durationDays} days · Optimized for ${style} pace · Handpicked highlights`,
-      subtitleAr: `${durationDays} أيام · مخصصة لتفضيلاتك · أفضل التجارب الحصرية`,
-      summaryEn: 'A seamless journey combining top Red Sea beaches, island cruises, and vibrant evening waterfront dining.',
-      summaryAr: 'برنامج متكامل يجمع بين أرقى الشواطئ، والرحلات البحرية للجزر، وأجمل المطاعم الساحلية.',
-      days: [
-        {
-          day: 1,
-          titleEn: 'Coastal Arrival, Beach Club & Marina Sunset',
-          titleAr: 'الوصول، استرخاء الشاطئ وغروب المارينا',
-          stops: [
-            { time: '10:00 AM', place: 'Scandic Private Beach Club', placeAr: 'شاطئ سكانديك ريزورت الخاص', placeId: 'scandic-beach-club', noteEn: 'Unwind at the sandy beach and pool', noteAr: 'استرخاء على الشاطئ والمسبح بعد الوصول' },
-            { time: '02:00 PM', place: 'Bitonto Ristorante', placeAr: 'مطعم بيتنتو الإيطالي', placeId: 'bitonto-ristorante', noteEn: 'Authentic wood-fired lunch at ALDAU Mall', noteAr: 'غداء إيطالي فاخر في ألدو فيلدج مول' },
-            { time: '06:00 PM', place: 'Che Guevara Marina Lounge', placeAr: 'تشي جيفارا كافيه ومطعم', placeId: 'che-guevara', noteEn: 'Stroll among luxury yachts and sunset drinks', noteAr: 'جولة بين اليخوت الفاخرة ومشروبات الغروب' }
-          ]
-        },
-        {
-          day: 2,
-          titleEn: 'Orange Bay Cruise & Vibrant Corals',
-          titleAr: 'رحلة أورانج باي والسنوركلينج في الجفتون',
-          stops: [
-            { time: '08:30 AM', place: 'Orange Bay Island Boat Excursion', placeAr: 'رحلة جزيرة أورانج باي (الجفتون)', placeId: 'orange-bay-island-trip', noteEn: 'Turquoise lagoons, sea swings and beach time', noteAr: 'مياه فيروزية مدهشة ومراجيح في قلب البحر' },
-            { time: '03:30 PM', place: 'Dolphin House Snorkeling Stop', placeAr: 'محمية دلافين شعاب عرق', placeId: 'dolphin-watching', noteEn: 'Protected lagoon coral observation', noteAr: 'مشاهدة الدلافين والأسماك الملونة' }
-          ]
-        },
-        {
-          day: 3,
-          titleEn: 'Desert Adventure & Stargazing Bedouin Night',
-          titleAr: 'مغامرة البيتش باجي والعشاء البدوي والنجوم',
-          stops: [
-            { time: '03:00 PM', place: 'Quad Bike ATV Desert Safari', placeAr: 'سفاري بيتش باجي بالصحراء الشرقية', placeId: 'quad-bike-safari', noteEn: 'Exciting dunes ride with mountain backdrop', noteAr: 'قيادة البيتش باجي بين الكثبان الرملية والجبال' },
-            { time: '07:00 PM', place: 'Bedouin Dinner & Telescope Stargazing', placeAr: 'عشاء بدوي ورصد النجوم بالتلسكوب', placeId: 'desert-stargazing-dinner', noteEn: 'Open fire barbecue & astronomical viewing', noteAr: 'مشاوي بدوية ورصد الكواكب والمجرات بالتلسكوب' }
-          ]
-        }
-      ]
+      id: `custom-ml-${Date.now()}`,
+      source: 'custom-ml-v2',
+      labelEn: prompt || 'Custom ML Itinerary',
+      labelAr: prompt || 'برنامج مخصص بنموذجنا الذكي',
+      titleEn: nlu.adultsOnly ? 'Adults-Only Tailored Hurghada Plan' : 'Your Custom ML Hurghada Journey',
+      titleAr: nlu.adultsOnly ? 'برنامجك المخصص للبالغين فقط في الغردقة' : 'رحلتك المخصصة بنموذج Hurghada Go الذكي',
+      subtitleEn: `${numDays} days · Powered 100% by Custom ML v2.0${nlu.adultsOnly ? ' · Kid-Free' : ''}`,
+      subtitleAr: `${numDays} أيام · مُصمّم 100% بنموذجنا المُدرَّب v2.0${nlu.adultsOnly ? ' · خالٍ من الأطفال' : ''}`,
+      days,
     };
-  }
+  },
 };

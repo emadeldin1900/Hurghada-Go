@@ -1,12 +1,16 @@
+import { sanitizeVibes } from '../config/vibesConfig.js';
+
 /**
  * Security utilities for input sanitization, validation, safe storage parsing,
- * AI output verification, and client-side rate limiting.
+ * AI output verification, review validation, and client-side rate limiting.
  */
 
 export function sanitizeText(input = '', maxLength = 500) {
   if (typeof input !== 'string') return '';
   return input
     .replace(/\0/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
     .replace(/[<>]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
@@ -69,15 +73,34 @@ export function validateBookingInput({ date, guests, priceValue }) {
   };
 }
 
-export function parseGeminiJson(rawText = '') {
-  if (typeof rawText !== 'string' || !rawText.trim()) return null;
-  const cleaned = rawText
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/\s*```$/i, '')
-    .trim();
+export function validateReviewInput({ rating, text, vibes = [], author = '' }) {
+  const parsedRating = Number(rating);
+  if (!Number.isInteger(parsedRating) || parsedRating < 1 || parsedRating > 5) {
+    return { valid: false, reason: 'invalid-rating' };
+  }
 
-  return safeJsonParse(cleaned, null);
+  const cleanText = sanitizeText(text, 1000);
+  if (cleanText.length < 10) {
+    return { valid: false, reason: 'too-short' };
+  }
+
+  // Anti-spam check: block repeated-character flooding or pure link spam
+  if (/(.)\1{9,}/.test(cleanText) || /^(https?:\/\/\S+\s*)+$/i.test(cleanText)) {
+    return { valid: false, reason: 'spam-detected' };
+  }
+
+  const cleanAuthor = sanitizeText(author || 'Hurghada Traveler', 80) || 'Hurghada Traveler';
+  const cleanVibes = sanitizeVibes(vibes, 5);
+
+  return {
+    valid: true,
+    sanitized: {
+      rating: parsedRating,
+      text: cleanText,
+      vibes: cleanVibes,
+      author: cleanAuthor,
+    },
+  };
 }
 
 export function createRateLimiter({ maxRequests = 12, windowMs = 60_000 } = {}) {
@@ -98,3 +121,5 @@ export function createRateLimiter({ maxRequests = 12, windowMs = 60_000 } = {}) 
     },
   };
 }
+
+export const reviewRateLimiter = createRateLimiter({ maxRequests: 5, windowMs: 120_000 });

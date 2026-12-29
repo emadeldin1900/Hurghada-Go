@@ -9,6 +9,7 @@ import {
   deleteDoc,
   onSnapshot,
   query,
+  where,
   orderBy,
   limit,
   writeBatch,
@@ -21,8 +22,28 @@ import {
   SIGNATURE_EXPERIENCES,
   TRAVELER_REVIEWS,
 } from '../../data/placesData';
+import { SEED_PLACE_REVIEWS, getSeedReviewsForPlace } from '../../data/seedPlaceReviews';
 import { DEFAULT_SITE_SETTINGS, mergeSiteSettings } from '../../config/siteDefaults';
-import { isValidEmail, sanitizeText } from '../../utils/security';
+import { sanitizeVibes } from '../../config/vibesConfig';
+import { isValidEmail, safeJsonParse, sanitizeText } from '../../utils/security';
+import { analyzeReview } from '../ai/mlEngine';
+
+const LOCAL_PLACE_REVIEWS_KEY = 'hg_place_reviews_v1';
+
+function readLocalPlaceReviews() {
+  if (typeof window === 'undefined') return [];
+  const parsed = safeJsonParse(window.localStorage.getItem(LOCAL_PLACE_REVIEWS_KEY), []);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+function writeLocalPlaceReviews(list) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(LOCAL_PLACE_REVIEWS_KEY, JSON.stringify(list.slice(0, 200)));
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 function ensureDb() {
   if (!isFirebaseConfigured || !db) {
@@ -188,6 +209,7 @@ export const contentService = {
       tags: Array.isArray(placeInput.tags)
         ? placeInput.tags.map((t) => sanitizeText(t, 40)).filter(Boolean)
         : [],
+      vibes: sanitizeVibes(placeInput.vibes, 5),
       order: typeof placeInput.order === 'number' ? placeInput.order : 999,
       updatedAt: new Date().toISOString(),
       ...(isNew ? { createdAt: new Date().toISOString() } : {}),
@@ -396,6 +418,169 @@ export const contentService = {
       targetId: revId,
       summary: `Deleted review by: ${author || revId}`,
     });
+  },
+
+  // ---------------- Per-Place Visitor Reviews (with Custom ML Sentiment & Vibes) ----------------
+  async getPlaceReviews(placeId) {
+    const seedList = getSeedReviewsForPlace(placeId).map((r) => ({
+      ...r,
+      source: 'verified_seed',
+      mlAnalysis: r.mlAnalysis || analyzeReview(r.text),
+    }));
+
+    const localList = readLocalPlaceReviews()
+      .filter((r) => r.placeId === placeId)
+      .map((r) => ({
+        ...r,
+        source: r.source || 'local',
+        mlAnalysis: r.mlAnalysis || analyzeReview(r.text),
+      }));
+
+    let remoteList = [];
+    if (isFirebaseConfigured && db) {
+      try {
+        const q = query(collection(db, 'place_reviews'), where('placeId', '==', placeId));
+        const snap = await getDocs(q);
+        remoteList = snap.docs.map((d) => {
+          const data = d.data();
+          return {
+            id: d.id,
+            ...data,
+            source: 'firestore',
+            mlAnalysis: data.mlAnalysis || analyzeReview(data.text || ''),
+          };
+        });
+      } catch (err) {
+        console.warn('Place reviews read fallback:', err?.message);
+      }
+    }
+
+    const byId = new Map();
+    for (const item of [...remoteList, ...localList, ...seedList]) {
+      if (item?.id && !byId.has(item.id)) {
+        byId.set(item.id, item);
+      }
+    }
+
+    return Array.from(byId.values()).sort(
+      (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+    );
+  },
+
+  async getAllPlaceReviews() {
+    const localList = readLocalPlaceReviews().map((r) => ({
+      ...r,
+      source: r.source || 'local',
+      mlAnalysis: r.mlAnalysis || analyzeReview(r.text || ''),
+    }));
+
+    let remoteList = [];
+    if (isFirebaseConfigured && db) {
+      try {
+        const q = query(collection(db, 'place_reviews'), orderBy('createdAt', 'desc'), limit(150));
+        const snap = await getDocs(q);
+        remoteList = snap.docs.map((d) => {
+          const data = d.data();
+          return {
+            id: d.id,
+            ...data,
+            source: 'firestore',
+            mlAnalysis: data.mlAnalysis || analyzeReview(data.text || ''),
+          };
+        });
+      } catch (err) {
+        console.warn('All place reviews read fallback:', err?.message);
+      }
+    }
+
+    const seedFlat = Object.values(SEED_PLACE_REVIEWS)
+      .flat()
+      .slice(0, 60)
+      .map((r) => ({
+        ...r,
+        source: 'verified_seed',
+        mlAnalysis: analyzeReview(r.text || ''),
+      }));
+
+    const byId = new Map();
+    for (const item of [...remoteList, ...localList, ...seedFlat]) {
+      if (item?.id && !byId.has(item.id)) {
+        byId.set(item.id, item);
+      }
+    }
+
+    return Array.from(byId.values()).sort(
+      (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+    );
+  },
+
+  async submitPlaceReview({ placeId, placeName = '', placeNameAr = '', author, origin = '', rating, text, vibes = [], userId = 'guest' }) {
+    const mlAnalysis = analyzeReview(text);
+    const mergedVibes = sanitizeVibes([...vibes, ...mlAnalysis.detectedVibes], 5);
+    const cleanUid = userId && userId !== 'guest' ? userId : 'guest';
+    const docId = cleanUid !== 'guest' ? `${placeId}_${cleanUid}` : `local-${placeId}-${Date.now().toString(36)}`;
+
+    const payload = {
+      id: docId,
+      placeId: sanitizeText(placeId, 100),
+      placeName: sanitizeText(placeName, 140),
+      placeNameAr: sanitizeText(placeNameAr, 140),
+      userId: cleanUid,
+      author: sanitizeText(author || 'Hurghada Traveler', 80),
+      origin: sanitizeText(origin || 'Hurghada Visitor', 80),
+      rating: Math.min(5, Math.max(1, Math.round(Number(rating) || 5))),
+      text: sanitizeText(text, 1000),
+      vibes: mergedVibes,
+      sentiment: mlAnalysis.sentiment,
+      mlConfidence: mlAnalysis.confidence,
+      mlDetectedVibes: mlAnalysis.detectedVibes,
+      createdAt: new Date().toISOString(),
+    };
+
+    // Always persist locally for immediate UI feedback even when signed out or offline
+    const existing = readLocalPlaceReviews().filter((r) => r.id !== docId);
+    writeLocalPlaceReviews([payload, ...existing]);
+
+    // Persist to Firestore when signed in & configured
+    let savedToCloud = false;
+    if (isFirebaseConfigured && db && cleanUid !== 'guest') {
+      try {
+        await setDoc(doc(db, 'place_reviews', docId), payload, { merge: true });
+        savedToCloud = true;
+      } catch (err) {
+        console.warn('Firestore place review write fallback to local:', err?.message);
+      }
+    }
+
+    return {
+      ...payload,
+      source: savedToCloud ? 'firestore' : 'local',
+      mlAnalysis,
+    };
+  },
+
+  async deletePlaceReview(reviewId, actor = null) {
+    // Remove from localStorage
+    const nextLocal = readLocalPlaceReviews().filter((r) => r.id !== reviewId);
+    writeLocalPlaceReviews(nextLocal);
+
+    // Remove from Firestore if configured and not a seed/local-only item
+    if (isFirebaseConfigured && db && !String(reviewId).startsWith('seed-') && !String(reviewId).startsWith('local-')) {
+      try {
+        await deleteDoc(doc(db, 'place_reviews', reviewId));
+        if (actor) {
+          await logAuditAction({
+            actor,
+            action: 'delete_place_review',
+            targetCollection: 'place_reviews',
+            targetId: reviewId,
+            summary: `Deleted place review: ${reviewId}`,
+          });
+        }
+      } catch (err) {
+        console.warn('Delete place review notice:', err?.message);
+      }
+    }
   },
 
   // ---------------- Bookings (Admin) ----------------

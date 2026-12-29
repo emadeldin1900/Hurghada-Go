@@ -1,0 +1,634 @@
+query_id,lang,intent,excluded_vibes,positive_vibes,text
+q_0001,ar,greeting,,,ازيك يا هيرا
+q_0002,ar,greeting,,,أهلاً يا هيرا
+q_0003,ar,greeting,,,سلام عليكم
+q_0004,ar,greeting,,,السلام عليكم ورحمة الله
+q_0005,ar,greeting,,,مساء الخير
+q_0006,ar,greeting,,,صباح الخير يا هيرا
+q_0007,ar,greeting,,,عامل ايه يا هيرا
+q_0008,ar,greeting,,,أهلا بيكي
+q_0009,ar,greeting,,,هاي يا هيرا
+q_0010,ar,greeting,,,إزيك أخبارك إيه
+q_0011,ar,greeting,,,صباح الفل
+q_0012,ar,greeting,,,مساء النور
+q_0013,ar,greeting,,,يا هيرا محتاج مساعدتك
+q_0014,ar,greeting,,,ممكن تساعديني في رحلة الغردقة
+q_0015,ar,greeting,,,مرحبا بك
+q_0016,ar,greeting,,,أهلاً وسهلاً
+q_0017,ar,greeting,,,مساء الخير عايز أسألك على الغردقة
+q_0018,ar,greeting,,,صباح الخير يا قمر
+q_0019,ar,greeting,,,إزيك عاملة إيه
+q_0020,ar,greeting,,,هالو يا هيرا
+q_0021,ar,greeting,,,يا أهلا ممكن نتكلم عن الغردقة
+q_0022,ar,greeting,,,سلام عليكم يا هيرا
+q_0023,en,greeting,,,hi hara
+q_0024,en,greeting,,,hello hara
+q_0025,en,greeting,,,hey there
+q_0026,en,greeting,,,good morning
+q_0027,en,greeting,,,good evening
+q_0028,en,greeting,,,good afternoon
+q_0029,en,greeting,,,how are you hara
+q_0030,en,greeting,,,hello can you help me plan Hurghada
+q_0031,en,greeting,,,hi I need travel advice
+q_0032,en,greeting,,,hey hara what can you do
+q_0033,en,greeting,,,welcome hi
+q_0034,en,greeting,,,greetings hara
+q_0035,en,greeting,,,hey buddy help me out
+q_0036,en,greeting,,,hello there local guide
+q_0037,en,greeting,,,hi can we chat about Hurghada
+q_0038,en,greeting,,,yo hara
+q_0039,ar,greeting,,,أهلا وسهلا يا هيرا ازيك
+q_0040,ar,greeting,,,يا هيرا عامل ايه النهاردة
+q_0041,ar,greeting,,,سلام عليكم ممكن مساعدة
+q_0042,ar,greeting,,,مساء الفل يا هيرا
+q_0043,ar,greeting,,,صباح الخير ممكن نتكلم
+q_0044,ar,greeting,,,ازيك يا بطل محتاجك
+q_0045,ar,greeting,,,انت مين وبتعملي ايه في التطبيق
+q_0046,ar,greeting,,,عرفيني بنفسك يا هيرا
+q_0047,ar,greeting,,,مرحباً هيرا كيف حالك
+q_0048,ar,greeting,,,أهلاً بيك في الغردقة ازيك
+q_0049,ar,greeting,,,يا هلا ممكن سؤال سريع
+q_0050,ar,greeting,,,صباح النور يا هيرا
+q_0051,en,greeting,,,who are you and how can you help me
+q_0052,en,greeting,,,hello hara nice to meet you
+q_0053,en,greeting,,,good morning hara ready to chat
+q_0054,en,greeting,,,hey hara are you online
+q_0055,en,greeting,,,hi there tell me what you can do
+q_0056,en,greeting,,,whats up hara
+q_0057,ar,greeting,,,salam 3aleikom ya hara
+q_0058,ar,greeting,,,sabah el kheir hara
+q_0059,ar,greeting,,,masa el kheir
+q_0060,ar,thanks_bye,,,شكرا يا هيرا
+q_0061,ar,thanks_bye,,,شكراً جزيلاً ليكي
+q_0062,ar,thanks_bye,,,تسلم ايدك
+q_0063,ar,thanks_bye,,,متشكر جدا
+q_0064,ar,thanks_bye,,,ربنا يخليكي
+q_0065,ar,thanks_bye,,,ألف شكر يا هيرا
+q_0066,ar,thanks_bye,,,كتر خيرك
+q_0067,ar,thanks_bye,,,ممتاز جدا شكرا
+q_0068,ar,thanks_bye,,,تمام جدا تسلمي
+q_0069,ar,thanks_bye,,,باي يا هيرا
+q_0070,ar,thanks_bye,,,مع السلامة
+q_0071,ar,thanks_bye,,,شكراً على الترشيحات الحلوة دي
+q_0072,ar,thanks_bye,,,حبيبتي تسلمي ما قصرتيش
+q_0073,ar,thanks_bye,,,يعطيكي العافية
+q_0074,ar,thanks_bye,,,شكراً لك على المساعدة الرائعة
+q_0075,ar,thanks_bye,,,جزاك الله خيراً
+q_0076,ar,thanks_bye,,,تمام أوي شكراً
+q_0077,ar,thanks_bye,,,أشكرك جداً
+q_0078,ar,thanks_bye,,,تسلميلي يا هيرا بجد ساعدتيني
+q_0079,ar,thanks_bye,,,ألف شكر على وقتك
+q_0080,ar,thanks_bye,,,ممتاز أوي شكراً ليكي
+q_0081,ar,thanks_bye,,,سلام يا هيرا
+q_0082,ar,thanks_bye,,,اشوفك قريب باي
+q_0083,ar,thanks_bye,,,كله تمام متشكر أوي
+q_0084,ar,thanks_bye,,,ماشي شكراً جدا
+q_0085,ar,thanks_bye,,,تشكرات يا هيرا
+q_0086,en,thanks_bye,,,thank you hara
+q_0087,en,thanks_bye,,,thanks a lot
+q_0088,en,thanks_bye,,,appreciate it
+q_0089,en,thanks_bye,,,awesome thanks
+q_0090,en,thanks_bye,,,great recommendations thank you
+q_0091,en,thanks_bye,,,bye hara
+q_0092,en,thanks_bye,,,goodbye
+q_0093,en,thanks_bye,,,see you later
+q_0094,en,thanks_bye,,,cheers thanks
+q_0095,en,thanks_bye,,,perfect thank you so much
+q_0096,en,thanks_bye,,,you helped me a lot thanks
+q_0097,en,thanks_bye,,,many thanks
+q_0098,en,thanks_bye,,,cool thanks bye
+q_0099,en,thanks_bye,,,that was super helpful thanks
+q_0100,en,thanks_bye,,,thanks for everything goodbye
+q_0101,en,thanks_bye,,,alright thank you
+q_0102,en,thanks_bye,,,amazing help appreciate you
+q_0103,en,thanks_bye,,,take care bye
+q_0104,en,thanks_bye,,,shokran awy ya hara
+q_0105,en,thanks_bye,,,teslam ya hara bye
+q_0106,en,thanks_bye,,,motshaker gedan
+q_0107,ar,adults_only,family,luxury,ابعتلي مطعم بعيد عن الأطفال والعيال وخدمة فخمة 5 نجوم
+q_0108,ar,adults_only,family,,نفسي في فندق من غير عيال خالص
+q_0109,ar,adults_only,family,luxury,اقترحلي شاليه ممنوع دخول الأطفال وخدمة فخمة 5 نجوم
+q_0110,ar,adults_only,family|party,beachfront,عاوز منتجع خالٍ من الأطفال والضوضاء بس يكون على البحر
+q_0111,ar,adults_only,family,romantic,أبحث عن فندق من غير أطفال لشهر العسل ورومانسي
+q_0112,ar,adults_only,family,beachfront,ابعتلي شاليه من غير أطفال بس يكون على البحر
+q_0113,ar,adults_only,family,beachfront,ابعتلي شاطئ خالي من العيال في سهل حشيش أو الجونة
+q_0114,ar,adults_only,family,,عايز قعدة بلاش أطفال وعائلات في سهل حشيش أو الجونة
+q_0115,ar,adults_only,family|party,,نفسي في مطعم للبالغين فقط بس بلاش دوشة وحفلات
+q_0116,ar,adults_only,family,quiet,رشحلي مطعم مش عائلي وللبالغين بس للاسترخاء والهدوء
+q_0117,ar,adults_only,family,quiet|beachfront,رشحلي منتجع على البحر من غير عيال خالص للاسترخاء والهدوء
+q_0118,ar,adults_only,family,romantic,عايز شاليه ممنوع دخول الأطفال لشهر العسل ورومانسي
+q_0119,ar,adults_only,family,quiet,اقترحلي مطعم مش عائلي وللبالغين بس للاسترخاء والهدوء
+q_0120,ar,adults_only,family,romantic|luxury,أريد فندق 5 نجوم من غير أطفال لشهر العسل ورومانسي
+q_0121,ar,adults_only,family,quiet,أبحث عن منتجع بعيد عن الأطفال والعيال للاسترخاء والهدوء
+q_0122,ar,adults_only,family,romantic,عاوز قعدة للبالغين فقط لشهر العسل ورومانسي
+q_0123,ar,adults_only,family,quiet|beachfront,محتاج منتجع على البحر خالي من الأطفال للاسترخاء والهدوء
+q_0124,ar,adults_only,family,quiet,أريد مكان ممنوع دخول الأطفال للاسترخاء والهدوء
+q_0125,ar,adults_only,family,quiet,فين ألاقي منتجع للبالغين فقط ويكون هادي ورايق
+q_0126,ar,adults_only,family,,أبحث عن مكان خالي من الأطفال
+q_0127,ar,adults_only,family|party,,اقترحلي مكان للبالغين فقط بس بلاش دوشة وحفلات
+q_0128,ar,adults_only,family,,نفسي في شاليه للبالغين فقط في سهل حشيش أو الجونة
+q_0129,ar,adults_only,family,,اقترحلي فندق من غير عيال خالص ميزانية 5000 جنيه
+q_0130,ar,adults_only,family,romantic,نفسي في قعدة من غير أطفال لشهر العسل ورومانسي
+q_0131,ar,adults_only,family|party,beachfront,عاوز منتجع على البحر خالٍ من الأطفال والضوضاء بس بلاش دوشة وحفلات
+q_0132,ar,adults_only,family,quiet,ابعتلي فندق من غير عيال خالص للاسترخاء والهدوء
+q_0133,ar,adults_only,family|party,,أريد مطعم للكبار فقط بس بلاش دوشة وحفلات
+q_0134,ar,adults_only,family|party,luxury,عاوز فندق 5 نجوم بدون أطفال بس بلاش دوشة وحفلات
+q_0135,ar,adults_only,family,beachfront,فين ألاقي شاطئ ممنوع دخول الأطفال بس يكون على البحر
+q_0136,ar,adults_only,family,quiet|luxury,عايز فندق 5 نجوم من غير أطفال ويكون هادي ورايق
+q_0137,ar,adults_only,family,,أبحث عن فندق مفيش فيه أطفال في سهل حشيش أو الجونة
+q_0138,ar,adults_only,family,quiet,أريد مطعم مش عائلي وللبالغين بس للاسترخاء والهدوء
+q_0139,ar,adults_only,family,,عاوز مطعم ممنوع دخول الأطفال
+q_0140,ar,adults_only,family,beachfront,أريد منتجع على البحر للبالغين فقط بس يكون على البحر
+q_0141,ar,adults_only,family,,محتاج مكان بدون أطفال ميزانية 5000 جنيه
+q_0142,ar,adults_only,family,quiet,أريد مكان خالي من العيال ويكون هادي ورايق
+q_0143,ar,adults_only,family,,أريد مطعم خالي من العيال
+q_0144,ar,adults_only,family|party,,أبحث عن فندق مفيش فيه أطفال بس بلاش دوشة وحفلات
+q_0145,ar,adults_only,family,quiet,ابعتلي مكان ممنوع دخول الأطفال للاسترخاء والهدوء
+q_0146,ar,adults_only,family,beachfront,نفسي في شاطئ ممنوع دخول الأطفال في سهل حشيش أو الجونة
+q_0147,ar,adults_only,family,beachfront,أبحث عن شاطئ بعيد عن الأطفال والعيال ميزانية 5000 جنيه
+q_0148,ar,adults_only,family|party,,عايز مكان للكبار بس بس بلاش دوشة وحفلات
+q_0149,ar,adults_only,family,romantic,أبحث عن مطعم خالي من الأطفال لشهر العسل ورومانسي
+q_0150,ar,adults_only,family,beachfront|romantic,أبحث عن منتجع على البحر من غير أطفال لشهر العسل ورومانسي
+q_0151,ar,adults_only,family,,نفسي في مطعم مفيش فيه أطفال ميزانية 5000 جنيه
+q_0152,ar,adults_only,family,romantic,نفسي في قعدة من غير عيال خالص لشهر العسل ورومانسي
+q_0153,ar,adults_only,family,beachfront,أبحث عن شاطئ خالي من العيال في سهل حشيش أو الجونة
+q_0154,ar,adults_only,family,luxury,عايز فندق 5 نجوم من غير أطفال
+q_0155,ar,adults_only,family,,محتاج مطعم بدون أطفال في سهل حشيش أو الجونة
+q_0156,ar,adults_only,family,,ابعتلي مطعم بدون أطفال في سهل حشيش أو الجونة
+q_0157,ar,adults_only,family,beachfront|romantic,محتاج شاطئ خالي من الأطفال لشهر العسل ورومانسي
+q_0158,ar,adults_only,family,,اقترحلي مطعم للبالغين فقط ميزانية 5000 جنيه
+q_0159,ar,adults_only,family,beachfront,فين ألاقي شاطئ بدون أطفال
+q_0160,ar,adults_only,family,luxury,أبحث عن منتجع للبالغين فقط وخدمة فخمة 5 نجوم
+q_0161,ar,adults_only,family,,محتاج مطعم مش عائلي وللبالغين بس ميزانية 5000 جنيه
+q_0162,ar,adults_only,family|party,quiet|beachfront,أريد شاطئ خالٍ من الأطفال والضوضاء ويكون هادي ورايق
+q_0163,ar,adults_only,family,quiet|beachfront,نفسي في منتجع على البحر من غير أطفال للاسترخاء والهدوء
+q_0164,ar,adults_only,family,,أريد فندق خالي من الأطفال
+q_0165,ar,adults_only,family,quiet,ابعتلي مطعم من غير أطفال للاسترخاء والهدوء
+q_0166,ar,adults_only,family,quiet|luxury,أريد فندق 5 نجوم خالي من العيال ويكون هادي ورايق
+q_0167,ar,adults_only,family,beachfront,اقترحلي مكان خالي من العيال بس يكون على البحر
+q_0168,ar,adults_only,family|party,luxury,فين ألاقي فندق 5 نجوم خالٍ من الأطفال والضوضاء وخدمة فخمة 5 نجوم
+q_0169,ar,adults_only,family,beachfront|romantic,فين ألاقي منتجع على البحر للكبار بس لشهر العسل ورومانسي
+q_0170,ar,adults_only,family,,فين ألاقي شاليه بلاش أطفال وعائلات ميزانية 5000 جنيه
+q_0171,ar,adults_only,family,beachfront,عايز منتجع على البحر مش عائلي وللبالغين بس بس يكون على البحر
+q_0172,ar,adults_only,family,,اقترحلي مطعم ممنوع دخول الأطفال
+q_0173,ar,adults_only,family,beachfront,عايز منتجع على البحر للكبار فقط
+q_0174,ar,adults_only,family|party,,محتاج منتجع للكبار فقط بس بلاش دوشة وحفلات
+q_0175,ar,adults_only,family,,اقترحلي شاليه للبالغين فقط
+q_0176,ar,adults_only,family,beachfront,أبحث عن مكان للبالغين فقط بس يكون على البحر
+q_0177,ar,adults_only,family,romantic,محتاج مطعم بعيد عن الأطفال والعيال لشهر العسل ورومانسي
+q_0178,ar,adults_only,family,,عاوز شاليه من غير أطفال في سهل حشيش أو الجونة
+q_0179,ar,adults_only,family|party,beachfront|romantic,نفسي في شاطئ خالٍ من الأطفال والضوضاء لشهر العسل ورومانسي
+q_0180,ar,adults_only,family,luxury,اقترحلي فندق 5 نجوم مش عائلي وللبالغين بس ميزانية 5000 جنيه
+q_0181,ar,adults_only,family,,رشحلي مكان مش عائلي وللبالغين بس في سهل حشيش أو الجونة
+q_0182,ar,adults_only,family,beachfront,محتاج قعدة بدون أطفال بس يكون على البحر
+q_0183,ar,adults_only,family,beachfront|romantic,أريد شاطئ للبالغين فقط لشهر العسل ورومانسي
+q_0184,ar,adults_only,family,,أبحث عن مطعم ممنوع دخول الأطفال ميزانية 5000 جنيه
+q_0185,ar,adults_only,family,quiet|luxury,نفسي في فندق 5 نجوم ممنوع دخول الأطفال ويكون هادي ورايق
+q_0186,ar,adults_only,family,romantic,نفسي في شاليه خالي من العيال لشهر العسل ورومانسي
+q_0187,ar,adults_only,family,quiet,عاوز شاليه بلاش أطفال وعائلات للاسترخاء والهدوء
+q_0188,ar,adults_only,family,,عايز مطعم مفيش فيه أطفال
+q_0189,ar,adults_only,family,,عاوز قعدة خالي من الأطفال ميزانية 5000 جنيه
+q_0190,ar,adults_only,family,quiet|beachfront,رشحلي شاطئ للكبار فقط ويكون هادي ورايق
+q_0191,ar,adults_only,family,,عايز شاليه من غير عيال خالص ميزانية 5000 جنيه
+q_0192,en,adults_only,family,,looking for an adults only resort in Hurghada
+q_0193,en,adults_only,family,beachfront,want a kid-free hotel right on the beach
+q_0194,en,adults_only,family,quiet,recommend a place free of children and quiet
+q_0195,en,adults_only,family,romantic,no kids hotel for honeymoon couples in Sahl Hasheesh
+q_0196,en,adults_only,family,beachfront,adults only beach club with good music and drinks
+q_0197,en,adults_only,family,quiet,"stay away from family resorts, need a peaceful adults only stay"
+q_0198,en,adults_only,family,luxury,no children allowed luxury spa hotel
+q_0199,en,adults_only,family|party,quiet|romantic,quiet romantic getaway without kids or noise
+q_0200,en,adults_only,family,romantic|beachfront,child-free waterfront dining for couples
+q_0201,en,adults_only,family|party,,"I hate noisy family pools, give me adults only places"
+q_0202,en,adults_only,family,,somewhere strictly for adults without children
+q_0203,en,adults_only,family,quiet,"not family friendly resort, want pure adult relaxation"
+q_0204,en,adults_only,family,,adults only hotel under 6000 EGP
+q_0205,en,adults_only,family,romantic,couples retreat completely free of kids
+q_0206,en,adults_only,family,quiet|beachfront,quiet adults only escape by the Red Sea
+q_0207,en,adults_only,family,luxury,"luxury hotel for adults only, no kids please"
+q_0208,en,adults_only,family,quiet|romantic,"avoid family places, looking for calm romantic sunset spots"
+q_0209,en,adults_only,family|party,quiet,peaceful chalet without kids or crowds
+q_0210,en,adults_only,family,romantic|beachfront,kid free romantic dinner on the marina
+q_0211,en,adults_only,family,,best adults-only hotels in Hurghada
+q_0212,ar,recommend,party,quiet,عايز مكان هادي بلاش دوشة ولا حفلات ولا دي جي
+q_0213,ar,recommend,party,quiet,يا هيرا عايز مكان هادي بلاش دوشة ولا حفلات ولا دي جي
+q_0214,ar,recommend,party,quiet,لو سمحت عايز مكان هادي بلاش دوشة ولا حفلات ولا دي جي
+q_0215,ar,recommend,party,quiet,رشحلي فندق بعيد عن الإزعاج والزحمة والصخب في الغردقة
+q_0216,ar,recommend,party,quiet,يا هيرا رشحلي فندق بعيد عن الإزعاج والزحمة والصخب في الغردقة
+q_0217,ar,recommend,party,quiet,لو سمحت رشحلي فندق بعيد عن الإزعاج والزحمة والصخب في الغردقة
+q_0218,ar,recommend,party,quiet|beachfront,مبحبش السهر والموسيقى العالية عايز قعدة رايقة على البحر
+q_0219,ar,recommend,party,quiet|beachfront,يا هيرا مبحبش السهر والموسيقى العالية عايز قعدة رايقة على البحر
+q_0220,ar,recommend,party,quiet|beachfront,لو سمحت مبحبش السهر والموسيقى العالية عايز قعدة رايقة على البحر
+q_0221,ar,recommend,party,quiet,مش عايز حفلات ولا نايت لايف، محتاج استرخاء وهدوء تام
+q_0222,ar,recommend,party,quiet,يا هيرا مش عايز حفلات ولا نايت لايف، محتاج استرخاء وهدوء تام
+q_0223,ar,recommend,party,quiet,لو سمحت مش عايز حفلات ولا نايت لايف، محتاج استرخاء وهدوء تام
+q_0224,ar,recommend,party,quiet|beachfront,أبحث عن شاطئ هادئ خالٍ من الضوضاء والصخب والزحام
+q_0225,ar,recommend,party,quiet|beachfront,يا هيرا أبحث عن شاطئ هادئ خالٍ من الضوضاء والصخب والزحام
+q_0226,ar,recommend,party,quiet|beachfront,لو سمحت أبحث عن شاطئ هادئ خالٍ من الضوضاء والصخب والزحام
+q_0227,ar,recommend,seafood,beachfront,عايز مطعم شيك في المارينا بس مبحبش السمك ولا السي فود
+q_0228,ar,recommend,seafood,beachfront,يا هيرا عايز مطعم شيك في المارينا بس مبحبش السمك ولا السي فود
+q_0229,ar,recommend,seafood,beachfront,لو سمحت عايز مطعم شيك في المارينا بس مبحبش السمك ولا السي فود
+q_0230,ar,recommend,seafood,,رشحلي مطعم للعشاء بلاش سي فود ومأكولات بحرية، عايز إيطالي أو مشويات
+q_0231,ar,recommend,seafood,,يا هيرا رشحلي مطعم للعشاء بلاش سي فود ومأكولات بحرية، عايز إيطالي أو مشويات
+q_0232,ar,recommend,seafood,,لو سمحت رشحلي مطعم للعشاء بلاش سي فود ومأكولات بحرية، عايز إيطالي أو مشويات
+q_0233,ar,recommend,seafood,,من غير سمك ولا جمبري، فين آكل أكلة حلوة في الغردقة
+q_0234,ar,recommend,seafood,,يا هيرا من غير سمك ولا جمبري، فين آكل أكلة حلوة في الغردقة
+q_0235,ar,recommend,seafood,,لو سمحت من غير سمك ولا جمبري، فين آكل أكلة حلوة في الغردقة
+q_0236,ar,recommend,seafood,family,لا أحب المأكولات البحرية، أريد مطعماً عائلياً ممتازاً
+q_0237,ar,recommend,seafood,family,يا هيرا لا أحب المأكولات البحرية، أريد مطعماً عائلياً ممتازاً
+q_0238,ar,recommend,seafood,family,لو سمحت لا أحب المأكولات البحرية، أريد مطعماً عائلياً ممتازاً
+q_0239,ar,recommend,luxury,budget,عايز خروجة حلوة بس بلاش حاجات غالية وفخفخة على الفاضي
+q_0240,ar,recommend,luxury,budget,يا هيرا عايز خروجة حلوة بس بلاش حاجات غالية وفخفخة على الفاضي
+q_0241,ar,recommend,luxury,budget,لو سمحت عايز خروجة حلوة بس بلاش حاجات غالية وفخفخة على الفاضي
+q_0242,ar,recommend,luxury,budget,مش عايز فنادق فاخرة غالية أوي، محتاج إقامة اقتصادية وحلوة
+q_0243,ar,recommend,luxury,budget,يا هيرا مش عايز فنادق فاخرة غالية أوي، محتاج إقامة اقتصادية وحلوة
+q_0244,ar,recommend,luxury,budget,لو سمحت مش عايز فنادق فاخرة غالية أوي، محتاج إقامة اقتصادية وحلوة
+q_0245,ar,recommend,luxury,budget,بلاش أسعار مبالغ فيها، عايز أماكن على قد الإيد وسعرها حنين
+q_0246,ar,recommend,luxury,budget,يا هيرا بلاش أسعار مبالغ فيها، عايز أماكن على قد الإيد وسعرها حنين
+q_0247,ar,recommend,luxury,budget,لو سمحت بلاش أسعار مبالغ فيها، عايز أماكن على قد الإيد وسعرها حنين
+q_0248,ar,recommend,adventure,quiet,مليش في السفاري والمغامرات والبيتش باجي، عايز يوم هادي وسبا
+q_0249,ar,recommend,adventure,quiet,يا هيرا مليش في السفاري والمغامرات والبيتش باجي، عايز يوم هادي وسبا
+q_0250,ar,recommend,adventure,quiet,لو سمحت مليش في السفاري والمغامرات والبيتش باجي، عايز يوم هادي وسبا
+q_0251,ar,recommend,adventure,quiet|beachfront,بلاش غوص ومغامرات وأكشن، عايز استرخاء على الشاطئ وخلاص
+q_0252,ar,recommend,adventure,quiet|beachfront,يا هيرا بلاش غوص ومغامرات وأكشن، عايز استرخاء على الشاطئ وخلاص
+q_0253,ar,recommend,adventure,quiet|beachfront,لو سمحت بلاش غوص ومغامرات وأكشن، عايز استرخاء على الشاطئ وخلاص
+q_0254,ar,recommend,adventure,quiet|luxury,من غير مغامرات ولا صحرا، أريد جلسة استجمام راقية
+q_0255,ar,recommend,adventure,quiet|luxury,يا هيرا من غير مغامرات ولا صحرا، أريد جلسة استجمام راقية
+q_0256,ar,recommend,adventure,quiet|luxury,لو سمحت من غير مغامرات ولا صحرا، أريد جلسة استجمام راقية
+q_0257,ar,recommend,budget,luxury,مش عايز أماكن رخيصة وشعبية، عايز ألترا لوكس 5 نجوم في سهل حشيش
+q_0258,ar,recommend,budget,luxury,يا هيرا مش عايز أماكن رخيصة وشعبية، عايز ألترا لوكس 5 نجوم في سهل حشيش
+q_0259,ar,recommend,budget,luxury,لو سمحت مش عايز أماكن رخيصة وشعبية، عايز ألترا لوكس 5 نجوم في سهل حشيش
+q_0260,ar,recommend,budget,luxury,بلاش أماكن اقتصادية، محتاج تجربة VIP وفخامة عالية جدا
+q_0261,ar,recommend,budget,luxury,يا هيرا بلاش أماكن اقتصادية، محتاج تجربة VIP وفخامة عالية جدا
+q_0262,ar,recommend,budget,luxury,لو سمحت بلاش أماكن اقتصادية، محتاج تجربة VIP وفخامة عالية جدا
+q_0263,ar,adults_only,family|party,romantic|quiet,عايز مطعم رومانسي خالي من الأطفال ومن غير دوشة وموسيقى عالية
+q_0264,ar,adults_only,family|party,romantic|quiet,يا هيرا عايز مطعم رومانسي خالي من الأطفال ومن غير دوشة وموسيقى عالية
+q_0265,ar,adults_only,family|party,romantic|quiet,لو سمحت عايز مطعم رومانسي خالي من الأطفال ومن غير دوشة وموسيقى عالية
+q_0266,ar,adults_only,family|luxury,budget,فندق للبالغين فقط بدون أطفال وبلاش أسعار فلكية
+q_0267,ar,adults_only,family|luxury,budget,يا هيرا فندق للبالغين فقط بدون أطفال وبلاش أسعار فلكية
+q_0268,ar,adults_only,family|luxury,budget,لو سمحت فندق للبالغين فقط بدون أطفال وبلاش أسعار فلكية
+q_0269,ar,adults_only,family|party,quiet,كافيه رايق للشغل باللابتوب بدون إزعاج ولا أطفال
+q_0270,ar,adults_only,family|party,quiet,يا هيرا كافيه رايق للشغل باللابتوب بدون إزعاج ولا أطفال
+q_0271,ar,adults_only,family|party,quiet,لو سمحت كافيه رايق للشغل باللابتوب بدون إزعاج ولا أطفال
+q_0272,en,recommend,party,quiet,"want a quiet resort, avoid loud music and party nightlife"
+q_0273,en,recommend,party,quiet,"Please want a quiet resort, avoid loud music and party nightlife"
+q_0274,en,recommend,party,quiet|beachfront,noise-free calm beach away from crowds and DJs
+q_0275,en,recommend,party,quiet|beachfront,Please noise-free calm beach away from crowds and DJs
+q_0276,en,recommend,seafood,beachfront,"looking for dinner at Marina, I hate seafood and fish"
+q_0277,en,recommend,seafood,beachfront,"Please looking for dinner at Marina, I hate seafood and fish"
+q_0278,en,recommend,seafood,,"recommend a restaurant without seafood, prefer Italian or BBQ"
+q_0279,en,recommend,seafood,,"Please recommend a restaurant without seafood, prefer Italian or BBQ"
+q_0280,en,recommend,luxury,budget,"avoid overpriced luxury hotels, want budget friendly stays"
+q_0281,en,recommend,luxury,budget,"Please avoid overpriced luxury hotels, want budget friendly stays"
+q_0282,en,recommend,luxury,budget|beachfront,"no luxury resorts please, looking for cheap clean beach clubs"
+q_0283,en,recommend,luxury,budget|beachfront,"Please no luxury resorts please, looking for cheap clean beach clubs"
+q_0284,en,recommend,adventure,quiet,"skip desert safari and diving, I dislike extreme adventure"
+q_0285,en,recommend,adventure,quiet,"Please skip desert safari and diving, I dislike extreme adventure"
+q_0286,en,recommend,adventure,quiet|beachfront,"no adventure sports, just relaxing spa and calm beach"
+q_0287,en,recommend,adventure,quiet|beachfront,"Please no adventure sports, just relaxing spa and calm beach"
+q_0288,en,recommend,budget,luxury,"avoid cheap budget spots, want ultra luxury 5 star VIP stay"
+q_0289,en,recommend,budget,luxury,"Please avoid cheap budget spots, want ultra luxury 5 star VIP stay"
+q_0290,en,adults_only,party|family,quiet|romantic,"no loud party and no kids, just quiet romantic sunset views"
+q_0291,en,adults_only,party|family,quiet|romantic,"Please no loud party and no kids, just quiet romantic sunset views"
+q_0292,ar,non_swimmer,,beachfront,مبعرفش أعوم خالص وعايز أشوف الشعاب المرجانية والأسماك في الغردقة
+q_0293,ar,non_swimmer,,beachfront,مش بعرف أعوم أعمل إيه في البحر الأحمر؟
+q_0294,ar,non_swimmer,,beachfront,رحلة بحرية بدون سباحة لمشاهدة المرجان والأطفال معايا
+q_0295,ar,non_swimmer,,beachfront,لا أجيد السباحة وأبحث عن تجربة بحرية آمنة لمشاهدة الأسماك
+q_0296,ar,non_swimmer,,beachfront,عايز أشوف الشعاب المرجانية من غير ما أنزل المية لأني مبعرفش أعوم
+q_0297,ar,non_swimmer,,beachfront,إيه الأنشطة المناسبة للي مبيعرفش يعوم في الغردقة؟
+q_0298,ar,non_swimmer,,beachfront,عايز قارب زجاجي أو غواصة بدون سباحة
+q_0299,ar,non_swimmer,,beachfront,رحلة بحرية آمنة لغير السباحين والعائلات
+q_0300,ar,non_swimmer,,beachfront,مراتي مبتعرفش تعوم وعايزين رحلة بحر حلوة بدون غطس
+q_0301,ar,non_swimmer,,beachfront,بلاش غوص وسباحة عميقة عايز حاجة أتفرج فيها على السمك بس
+q_0302,ar,non_swimmer,,beachfront,أنا بخاف من المية العميقة ومبعرفش أعوم، إيه أنسب رحلة؟
+q_0303,ar,non_swimmer,,beachfront,مفيش سباحة عايز أتفرج على الشعاب والسمك من جوه القارب
+q_0304,ar,non_swimmer,,beachfront,والدتي مبتعرفش تعوم وعايزين نوريها المرجان بدون ما تتبل
+q_0305,ar,non_swimmer,,beachfront,هل في جولات بحرية لغير السباحين في مارينا الغردقة؟
+q_0306,ar,non_swimmer,,beachfront,مبقدرش أعوم بس نفسي أشوف القروش والأسماك والشعاب المرجانية
+q_0307,ar,non_swimmer,,beachfront,رحلة من غير سباحة ولا غوص في الغردقة
+q_0308,ar,non_swimmer,,beachfront,مش بعرف أسبح ومحتاج نشاط بحري آمن جدا
+q_0309,ar,non_swimmer,,beachfront,عايز أتفرج على تحت المية بدون سباحة خالص
+q_0310,ar,non_swimmer,,beachfront,maba3rafsh a3oom w 3ayez ashof el samak wel sho3ab
+q_0311,ar,non_swimmer,,beachfront,re7la ba7reya men gheir seba7a
+q_0312,en,non_swimmer,,beachfront,"I cannot swim, how can I see coral reefs in Hurghada?"
+q_0313,en,non_swimmer,,beachfront,non-swimmer friendly sea excursions without swimming
+q_0314,en,non_swimmer,,beachfront,"dont know how to swim, want glass boat or submarine reef tour"
+q_0315,en,non_swimmer,,beachfront,safe Red Sea marine life viewing without diving or swimming
+q_0316,en,non_swimmer,,beachfront,best activities in Hurghada for non-swimmers
+q_0317,en,non_swimmer,,beachfront,want to see sharks and corals without getting wet
+q_0318,en,non_swimmer,,beachfront,boat trip without swimming for kids and non-swimmers
+q_0319,en,non_swimmer,,beachfront,"my wife cant swim, what sea tours can we enjoy safely?"
+q_0320,en,non_swimmer,,beachfront,how to watch coral reefs if you dont know how to swim
+q_0321,en,non_swimmer,,beachfront,"scared of deep water, looking for non swimmer coral boat"
+q_0322,en,non_swimmer,,beachfront,underwater viewing deck without swimming or scuba diving
+q_0323,en,non_swimmer,,beachfront,safe reef viewing tour for people who cannot swim
+q_0324,ar,itinerary_plan,,,عايز خطة 3 أيام في الغردقة بميزانية 8000 جنيه
+q_0325,ar,itinerary_plan,,,نظملي برنامج يومين أنا وعروستي لشهر العسل
+q_0326,ar,itinerary_plan,,,اعمللي جدول رحلة 4 أيام للعيلة مع طفلين وميزانية 12000
+q_0327,ar,itinerary_plan,,,عايز أرتب رحلتي في الغردقة يوم بيوم لمدة 3 أيام
+q_0328,ar,itinerary_plan,,,خططلي ويك إند يومين مع صحابي أكشن وبحر وسفاري بميزانية 5000
+q_0329,ar,itinerary_plan,,,أريد برنامجاً سياحياً متكاملاً لمدة ثلاثة أيام في الغردقة
+q_0330,ar,itinerary_plan,,,رتبلي جدول يوم كامل من الصبح لليل بميزانية 1500 جنيه
+q_0331,ar,itinerary_plan,,,معايا 10000 وعايز جدول 3 أيام فندق وشاطئ ورحلة جزيرة
+q_0332,ar,itinerary_plan,,,عايز خطة سفر 5 أيام هادية في سهل حشيش والجونة
+q_0333,ar,itinerary_plan,,,نظملي رحلة 3 أيام اقتصادية على قد الإيد في الغردقة
+q_0334,ar,itinerary_plan,family,,خطة يومين للبالغين فقط بدون أطفال واسترخاء وسبا
+q_0335,ar,itinerary_plan,,,عايز برنامج رحلة شامل الأكل والشاطئ والغوص لمدة يومين
+q_0336,ar,itinerary_plan,,,اعملي خطة سفر 3 أيام كاملة في الغردقة من أول يوم لآخر يوم
+q_0337,ar,itinerary_plan,,,محتاج برنامج سياحي يومين لشخصين بميزانية 6000 جنيه
+q_0338,ar,itinerary_plan,,,جدول رحلة 4 أيام في الغردقة يشمل أورانج باي وسفاري ومطاعم
+q_0339,ar,itinerary_plan,,,خططلي إجازة 3 أيام في الغردقة مع العيلة والأولاد
+q_0340,ar,itinerary_plan,,,رتبلي يومين حلوين في الغردقة الصبح وبليل
+q_0341,ar,itinerary_plan,,,عايز خطة رحلة كاملة 3 أيام لشلة صحاب بميزانية 7000
+q_0342,ar,itinerary_plan,,,اقترحلي جدول 5 أيام في الغردقة والجونة وسهل حشيش
+q_0343,ar,itinerary_plan,,,3ayez kheta 3 ayam fe hurghada budget 8000
+q_0344,ar,itinerary_plan,,,nazamly barnameg yomein fe hurghada
+q_0345,en,itinerary_plan,,,plan a 3 day itinerary in Hurghada with 10000 EGP budget
+q_0346,en,itinerary_plan,,,create a 2 day honeymoon schedule for couples
+q_0347,en,itinerary_plan,,,organize a 4 day family trip with 2 kids
+q_0348,en,itinerary_plan,,,full day by day Hurghada vacation plan for friends
+q_0349,en,itinerary_plan,,,build me a 3 day budget friendly travel plan
+q_0350,en,itinerary_plan,,,make a 2 day diving and desert safari itinerary
+q_0351,en,itinerary_plan,family,,design a relaxing 3 day adults only itinerary without kids
+q_0352,en,itinerary_plan,,,help me plan my weekend schedule in Hurghada
+q_0353,en,itinerary_plan,,,can you build a 5 day travel itinerary for Hurghada?
+q_0354,en,itinerary_plan,,,daily itinerary morning afternoon evening for 3 days
+q_0355,en,itinerary_plan,,,plan my 2 day holiday in Hurghada with budget breakdown
+q_0356,en,itinerary_plan,,,create a complete 3 day Red Sea vacation schedule
+q_0357,en,itinerary_plan,,,organize a 1 day full schedule from morning to night
+q_0358,ar,budget_value,,budget,إيه أرخص الأماكن الحلوة في الغردقة؟
+q_0359,ar,budget_value,,budget,عايز أماكن قيمة ممتازة مقابل السعر ومش غالية
+q_0360,ar,budget_value,,budget,معايا 500 جنيه بس أقدر أروح فين؟
+q_0361,ar,budget_value,,budget,بكام الشواطئ الاقتصادية في الغردقة؟
+q_0362,ar,budget_value,,budget,إيه أحسن مطاعم على قد الإيد وسعرها حنين؟
+q_0363,ar,budget_value,,budget,عايز شاليه اقتصادي تحت 2000 جنيه وقيمته عالية
+q_0364,ar,budget_value,,budget,قوليلي الأماكن اللي سعرها عادل ومفيهاش استغلال
+q_0365,ar,budget_value,,budget,ميزانيتي قليلة معايا 300 جنيه عايز أتبسط
+q_0366,ar,budget_value,,budget,أفضل قيمة مقابل سعر في فنادق الغردقة
+q_0367,ar,budget_value,,budget,أسعار الغوص والرحلات البحرية كام في الغردقة؟
+q_0368,ar,budget_value,,budget,هل فيه شواطئ بـ 200 جنيه نضيفة وحلوة؟
+q_0369,ar,budget_value,,budget,عايز أوفر في الميزانية بس أروح مكان شيك ونضيف
+q_0370,ar,budget_value,,budget,الميزانية بتاعتي محدودة أوي معايا 400 جنيه في اليوم
+q_0371,ar,budget_value,,budget,أرخص خروجة حلوة في الغردقة من غير ما أصرف كتير
+q_0372,ar,budget_value,,budget,عايز أعرف متوسط الأسعار العادلة للأكل والشواطئ في الغردقة
+q_0373,ar,budget_value,,budget,إيه الأماكن اللي مش بتستغل السياح وأسعارها معقولة؟
+q_0374,ar,budget_value,,budget,معايا 1000 جنيه أقدر أعمل بيهم إيه في الغردقة؟
+q_0375,ar,budget_value,,budget,أفضل عروض اقتصادية وقيمة مقابل سعر في الممشى والشيراتون
+q_0376,ar,budget_value,,budget,بكام تذكرة الشاطئ العام وأرخص مطعم حلو؟
+q_0377,ar,budget_value,,budget,ميزانية 50 دولار تعمل إيه في الغردقة؟
+q_0378,en,budget_value,,budget,what are the best value for money places in Hurghada?
+q_0379,en,budget_value,,budget,cheapest clean beaches under 300 EGP
+q_0380,en,budget_value,,budget,"I only have 500 EGP, where can I eat and chill?"
+q_0381,en,budget_value,,budget,show me fair price restaurants not tourist traps
+q_0382,en,budget_value,,budget,most affordable budget chalets in Hurghada
+q_0383,en,budget_value,,budget,how much do diving trips and island tours cost?
+q_0384,en,budget_value,,budget,great value spots easy on the wallet
+q_0385,en,budget_value,,budget,best budget friendly experiences under 1000 EGP
+q_0386,en,budget_value,,budget,what can I do with a $40 budget in Hurghada?
+q_0387,en,budget_value,,budget,lowest prices and best deals without tourist overcharging
+q_0388,en,budget_value,,budget,tight budget vacation tips and cheap spots in Hurghada
+q_0389,en,budget_value,,budget,show me places rated great value by the price model
+q_0390,ar,recommend,,seafood|beachfront,عايز مطعم سي فود وجمبري طازة عالبحر في المارينا
+q_0391,ar,recommend,,seafood|beachfront,يا هيرا عايز مطعم سي فود وجمبري طازة عالبحر في المارينا
+q_0392,ar,recommend,,quiet,رشحلي كافيه هادي أشتغل فيه باللابتوب في الكوثر
+q_0393,ar,recommend,,quiet,يا هيرا رشحلي كافيه هادي أشتغل فيه باللابتوب في الكوثر
+q_0394,ar,recommend,,romantic|instagrammable,فين ألاقي مكان رومانسي لعشاء الغروب مع خطيبتي
+q_0395,ar,recommend,,romantic|instagrammable,يا هيرا فين ألاقي مكان رومانسي لعشاء الغروب مع خطيبتي
+q_0396,ar,recommend,,family|beachfront,عايز فندق عائلي فيه أكوا بارك وألعاب مائية للأطفال
+q_0397,ar,recommend,,family|beachfront,يا هيرا عايز فندق عائلي فيه أكوا بارك وألعاب مائية للأطفال
+q_0398,ar,recommend,,party,أحسن مكان للسهر والدي جي والحفلات مع الشلة بالليل
+q_0399,ar,recommend,,party,يا هيرا أحسن مكان للسهر والدي جي والحفلات مع الشلة بالليل
+q_0400,ar,recommend,,adventure,نفسي في رحلة سفاري بيتش باجي في الصحراء الشرقية
+q_0401,ar,recommend,,adventure,يا هيرا نفسي في رحلة سفاري بيتش باجي في الصحراء الشرقية
+q_0402,ar,recommend,,adventure|beachfront,عايز أطلع غوص وسنوركلينج في شعاب مرجانية حلوة
+q_0403,ar,recommend,,adventure|beachfront,يا هيرا عايز أطلع غوص وسنوركلينج في شعاب مرجانية حلوة
+q_0404,ar,recommend,,instagrammable|beachfront,أحلى مكان للتصوير وصور إنستجرام في الغردقة وجزيرة أورانج باي
+q_0405,ar,recommend,,instagrammable|beachfront,يا هيرا أحلى مكان للتصوير وصور إنستجرام في الغردقة وجزيرة أورانج باي
+q_0406,ar,recommend,,luxury|beachfront,أبحث عن منتجع فاخر 5 نجوم في سهل حشيش أو سوما باي
+q_0407,ar,recommend,,luxury|beachfront,يا هيرا أبحث عن منتجع فاخر 5 نجوم في سهل حشيش أو سوما باي
+q_0408,ar,recommend,,luxury|quiet|beachfront,اقترحلي شاليه في الجونة على البحيرات بإطلالة حلوة
+q_0409,ar,recommend,,luxury|quiet|beachfront,يا هيرا اقترحلي شاليه في الجونة على البحيرات بإطلالة حلوة
+q_0410,ar,recommend,,beachfront|quiet,عايز شاطئ رملي ميته هادية وصافية للسباحة
+q_0411,ar,recommend,,beachfront|quiet,يا هيرا عايز شاطئ رملي ميته هادية وصافية للسباحة
+q_0412,ar,recommend,,quiet|luxury,فين أعمل جلسة مساج وحمام تركي وسبا مريح
+q_0413,ar,recommend,,quiet|luxury,يا هيرا فين أعمل جلسة مساج وحمام تركي وسبا مريح
+q_0414,ar,recommend,,luxury|seafood|romantic,عايز رحلة يخت خاص مع شيف وسي فود لمناسبة خاصة
+q_0415,ar,recommend,,luxury|seafood|romantic,يا هيرا عايز رحلة يخت خاص مع شيف وسي فود لمناسبة خاصة
+q_0416,ar,recommend,,adventure|beachfront,رشحلي رحلة لمشاهدة الدلافين في البحر الأحمر
+q_0417,ar,recommend,,adventure|beachfront,يا هيرا رشحلي رحلة لمشاهدة الدلافين في البحر الأحمر
+q_0418,ar,recommend,,romantic|family,محتاج مطعم بيتزا إيطالي حلو في الممشى السياحي أو ألدو مول
+q_0419,ar,recommend,,romantic|family,يا هيرا محتاج مطعم بيتزا إيطالي حلو في الممشى السياحي أو ألدو مول
+q_0420,ar,recommend,,beachfront|adventure,عايز شاطئ فيه سنوركلينج مباشر من الشط زي شرم النجا
+q_0421,ar,recommend,,beachfront|adventure,يا هيرا عايز شاطئ فيه سنوركلينج مباشر من الشط زي شرم النجا
+q_0422,ar,recommend,,romantic|adventure|beachfront,نفسي في ركوب خيل عالبحر وقت الغروب
+q_0423,ar,recommend,,romantic|adventure|beachfront,يا هيرا نفسي في ركوب خيل عالبحر وقت الغروب
+q_0424,ar,recommend,,adventure|beachfront,فين أتعلم كايت سيرف في الجونة أو الأحياء
+q_0425,ar,recommend,,adventure|beachfront,يا هيرا فين أتعلم كايت سيرف في الجونة أو الأحياء
+q_0426,ar,recommend,,romantic|quiet|adventure,عايز رحلة رصد نجوم وعشاء بدوي في الصحراء بالليل
+q_0427,ar,recommend,,romantic|quiet|adventure,يا هيرا عايز رحلة رصد نجوم وعشاء بدوي في الصحراء بالليل
+q_0428,ar,recommend,,family|quiet,محتاج شاليه في مكادي باي مناسب للعيلة
+q_0429,ar,recommend,,family|quiet,يا هيرا محتاج شاليه في مكادي باي مناسب للعيلة
+q_0430,ar,recommend,,family|beachfront,فين مكان شيك على المارينا نتفرج فيه على ماتش الكورة
+q_0431,ar,recommend,,family|beachfront,يا هيرا فين مكان شيك على المارينا نتفرج فيه على ماتش الكورة
+q_0432,ar,recommend,,family|budget,أريد مطعماً آسيوياً ونودلز في حي الكوثر
+q_0433,ar,recommend,,family|budget,يا هيرا أريد مطعماً آسيوياً ونودلز في حي الكوثر
+q_0434,ar,recommend,,adventure|instagrammable,عايز أطلع رحلة الأقصر أو الأهرامات من الغردقة
+q_0435,ar,recommend,,adventure|instagrammable,يا هيرا عايز أطلع رحلة الأقصر أو الأهرامات من الغردقة
+q_0436,ar,recommend,,beachfront,رشحلي فندق شاطئي مباشر على الممشى السياحي
+q_0437,ar,recommend,,beachfront,يا هيرا رشحلي فندق شاطئي مباشر على الممشى السياحي
+q_0438,en,recommend,,seafood|beachfront,best fresh seafood restaurant right on the Red Sea
+q_0439,en,recommend,,seafood|beachfront,Can you recommend best fresh seafood restaurant right on the Red Sea
+q_0440,en,recommend,,quiet,quiet specialty coffee cafe for remote work in El Kawthar
+q_0441,en,recommend,,quiet,Can you recommend quiet specialty coffee cafe for remote work in El Kawthar
+q_0442,en,recommend,,romantic|beachfront,romantic sunset dinner spot by Hurghada Marina
+q_0443,en,recommend,,romantic|beachfront,Can you recommend romantic sunset dinner spot by Hurghada Marina
+q_0444,en,recommend,,family|beachfront,family friendly resort with mega aqua park and kids club
+q_0445,en,recommend,,family|beachfront,Can you recommend family friendly resort with mega aqua park and kids club
+q_0446,en,recommend,,party|beachfront,lively beach club with DJ pool parties and cocktails
+q_0447,en,recommend,,party|beachfront,Can you recommend lively beach club with DJ pool parties and cocktails
+q_0448,en,recommend,,adventure,quad bike ATV desert safari with Bedouin village tea
+q_0449,en,recommend,,adventure,Can you recommend quad bike ATV desert safari with Bedouin village tea
+q_0450,en,recommend,,adventure|beachfront,PADI certified scuba diving and reef snorkeling boat trip
+q_0451,en,recommend,,adventure|beachfront,Can you recommend PADI certified scuba diving and reef snorkeling boat trip
+q_0452,en,recommend,,instagrammable|beachfront,most instagrammable turquoise island trip with sea swings
+q_0453,en,recommend,,instagrammable|beachfront,Can you recommend most instagrammable turquoise island trip with sea swings
+q_0454,en,recommend,,luxury|beachfront,ultra luxury 5 star palace hotel in Sahl Hasheesh
+q_0455,en,recommend,,luxury|beachfront,Can you recommend ultra luxury 5 star palace hotel in Sahl Hasheesh
+q_0456,en,recommend,,luxury|beachfront,waterfront lagoon chalet in Abu Tig Marina El Gouna
+q_0457,en,recommend,,luxury|beachfront,Can you recommend waterfront lagoon chalet in Abu Tig Marina El Gouna
+q_0458,en,recommend,,adventure|family|beachfront,swim with wild spinner dolphins at Dolphin House
+q_0459,en,recommend,,adventure|family|beachfront,Can you recommend swim with wild spinner dolphins at Dolphin House
+q_0460,en,recommend,,quiet|romantic|luxury,relaxing Turkish bath and VIP couples spa massage
+q_0461,en,recommend,,quiet|romantic|luxury,Can you recommend relaxing Turkish bath and VIP couples spa massage
+q_0462,en,recommend,,luxury|romantic|beachfront,private yacht charter with onboard chef
+q_0463,en,recommend,,luxury|romantic|beachfront,Can you recommend private yacht charter with onboard chef
+q_0464,en,recommend,,romantic|adventure|beachfront,horseback riding into the sea at sunset
+q_0465,en,recommend,,romantic|adventure|beachfront,Can you recommend horseback riding into the sea at sunset
+q_0466,en,recommend,,adventure|beachfront,kitesurfing beginner lessons in El Gouna
+q_0467,en,recommend,,adventure|beachfront,Can you recommend kitesurfing beginner lessons in El Gouna
+q_0468,en,recommend,,romantic|quiet|adventure,telescope stargazing and Bedouin BBQ dinner in the desert
+q_0469,en,recommend,,romantic|quiet|adventure,Can you recommend telescope stargazing and Bedouin BBQ dinner in the desert
+q_0470,ar,greeting,,,ezayak ya hara
+q_0471,ar,greeting,,,ahlan hara momken mosa3da
+q_0472,ar,thanks_bye,,,shokran gedan ya hara teslam edak
+q_0473,ar,adults_only,family,quiet,3ayez makan hady men gheir atfal
+q_0474,ar,adults_only,family,quiet,fando2 khaly men atfal w 3eyal
+q_0475,ar,adults_only,family|party,quiet|romantic,3ayez hotel 5aly men atfal w dawsha
+q_0476,ar,recommend,,seafood|beachfront,3ayez mat3am seafood 3al bahr bel marina
+q_0477,ar,recommend,seafood,beachfront,mat3am 3al bahr men gheir samak w seafood
+q_0478,ar,recommend,party,quiet|budget,cafe hady r5ees men gheir dawsha w za7ma
+q_0479,ar,recommend,,adventure,3ayez re7la ghows w safari fe hurghada
+q_0480,ar,budget_value,luxury,budget,3ayez shate2 r5ees mesh ghaly under 400
+q_0481,ar,recommend,,luxury|beachfront,fando2 fakhim fe sahl hasheesh 3al bahr
+q_0482,ar,recommend,,family|beachfront,shate2 3a2ely lel atfal w el 3eyal
+q_0483,ar,recommend,,party,makan sahra w 7aflat bel leil
+q_0484,ar,recommend,,quiet,مسافر الغردقة لوحدي وعايز مكان هادي أشتغل فيه باللابتوب ونت سريع
+q_0485,ar,recommend,party,quiet,كافيه فيه واي فاي سريع للمذاكرة والشغل عن بعد بعيد عن الدوشة
+q_0486,ar,recommend,,budget,رحلة سولو لوحدي في الغردقة بميزانية اقتصادية
+q_0487,ar,recommend,,quiet|budget,عايز كافيه رايق للشغل وقهوة مختصة في الكوثر
+q_0488,ar,recommend,,quiet,أفضل أماكن للمسافر الفردي والعمل عن بعد في الغردقة
+q_0489,en,recommend,,quiet,solo traveler looking for a quiet co-working cafe with fast wifi
+q_0490,en,recommend,,quiet|budget,best places for remote work and specialty coffee in Hurghada
+q_0491,en,recommend,,quiet|beachfront,"traveling alone to Hurghada, want chill beachfront spots"
+q_0492,ar,recommend,,budget,عايز مطعم مفتوح 24 ساعة أو فاتح بالليل متأخر الفجر
+q_0493,ar,recommend,,beachfront,فين أفطر الصبح بدري على البحر في الغردقة؟
+q_0494,ar,recommend,,romantic|instagrammable,أجمل مكان لمشاهدة غروب الشمس والتصوير في المارينا
+q_0495,ar,recommend,seafood,,عندي حساسية من السمك والجمبري عايز مطعم إيطالي أو مشويات حلو
+q_0496,ar,recommend,seafood,family,عايز أكل مصري شعبي وشيش طاووق بدون سي فود
+q_0497,ar,recommend,adventure,quiet|family,معايا والدي ووالدتي كبار في السن عايز أماكن مريحة بدون مجهود ولا مغامرات
+q_0498,ar,recommend,,party,فين مكان شيشة وماتشات كورة بالليل مع صحابي؟
+q_0499,ar,recommend,beachfront,adventure,زهقنا من البحر النهاردة عايزين نشاط بدون شاطئ زي السفاري أو الأكواريوم
+q_0500,en,recommend,,budget,any 24/7 restaurant or late night food open in Hurghada?
+q_0501,en,recommend,,beachfront,best breakfast and brunch cafe with sea view
+q_0502,en,recommend,seafood,,"I have a seafood allergy, recommend great Italian pizza or grill"
+q_0503,en,recommend,adventure,quiet,"traveling with elderly parents, need calm relaxing spots without adventure"
+q_0504,en,recommend,,party,where can we smoke shisha and watch live football matches?
+q_0505,en,recommend,beachfront,adventure,"no beach today, want desert safari or cultural Luxor tour"
+q_0506,ar,place_info,,,بكام سعر مغامرة الباراشوت المائي فوق البحر ومواعيده إيه؟
+q_0507,en,place_info,,,how much does Red Sea Tandem Parasailing cost and where is it?
+q_0508,ar,place_info,,,بكام سعر رصد النجوم بالتلسكوب وعشاء بدوي ساحر ومواعيده إيه؟
+q_0509,en,place_info,,,what are the opening hours and vibes of Bedouin Dinner & Telescope Stargazing?
+q_0510,ar,place_info,,,فين مكان هافانا كافيه مارينا ورقم تليفونه؟
+q_0511,en,place_info,,,how much does Havana Café Marina cost and where is it?
+q_0512,ar,place_info,,,فين مكان رحلة مشاهدة الدلافين والسباحة (الدولفين هاوس) ورقم تليفونه؟
+q_0513,en,place_info,,,is Dolphin House Snorkel Cruise worth the price?
+q_0514,ar,place_info,,,إيه رأيك في رحلة القارب الزجاجي لرؤية الشعاب وأجواؤه إيه؟
+q_0515,en,place_info,,,is Glass Bottom Boat Reef Tour worth the price?
+q_0516,ar,place_info,,,إيه رأيك في فريندز بار مارينا وأجواؤه إيه؟
+q_0517,en,place_info,,,tell me everything about Friends Bar Marina
+q_0518,ar,place_info,,,بكام سعر شاليه هاواي بارادايس أكوا بارك ومواعيده إيه؟
+q_0519,en,place_info,,,is Hawaii Paradise Aqua Park Chalet worth the price?
+q_0520,ar,place_info,,,هل مطعم ولاونج تيتوز الشيراتون يستاهل السعر بتاعه؟
+q_0521,en,place_info,,,is Tito’s Cafe & Restaurant worth the price?
+q_0522,ar,place_info,,,إيه رأيك في كروز يخت عند الغروب مع السنوركلينج وأجواؤه إيه؟
+q_0523,en,place_info,,,is Sunset Yacht Cruise with Snorkeling worth the price?
+q_0524,ar,place_info,,,هل رحلة الأهرامات والقاهرة بالحافلة يستاهل السعر بتاعه؟
+q_0525,en,place_info,,,tell me everything about Cairo & Pyramids Excursion by Coach
+q_0526,ar,place_info,,,بكام سعر فندق كمبنسكي سوما باي الفاخر 5 نجوم ومواعيده إيه؟
+q_0527,en,place_info,,,tell me everything about Kempinski Hotel Soma Bay
+q_0528,ar,place_info,,,إيه رأيك في سبيد بوت سريع: دلافين وجزيرتين وأجواؤه إيه؟
+q_0529,en,place_info,,,is Speedboat Adventure: Dolphins & 2 Islands worth the price?
+q_0530,ar,place_info,,,فين مكان شاليه ستوديو تيبا ريزورت الأحياء ورقم تليفونه؟
+q_0531,en,place_info,,,tell me everything about Tiba Resort Poolside Studio Chalet
+q_0532,ar,place_info,,,هل ركوب الخيل في الصحراء وعلى الشاطئ يستاهل السعر بتاعه؟
+q_0533,en,place_info,,,what are the opening hours and vibes of Horseback Riding along Coast & Desert?
+q_0534,ar,place_info,,,قوليلي تفاصيل عن شاليه بحيرات الجونة الفاخر
+q_0535,en,place_info,,,how much does El Gouna Lagoon Waterfront Chalet cost and where is it?
+q_0536,ar,place_info,,,إيه رأيك في رحلة يخت فاخر خاص مع طاقم وشيف وأجواؤه إيه؟
+q_0537,en,place_info,,,is Private Luxury Yacht with Crew & Chef worth the price?
+q_0538,ar,place_info,,,هل سفاري بيتش باجي بالصحراء الشرقية يستاهل السعر بتاعه؟
+q_0539,en,place_info,,,what are the opening hours and vibes of Quad Bike ATV Desert Safari?
+q_0540,ar,place_info,,,قوليلي تفاصيل عن سفاري جيب الصحراء الشرقية
+q_0541,en,place_info,,,is 4x4 Land Cruiser Desert Safari worth the price?
+q_0542,ar,place_info,,,قوليلي تفاصيل عن شاليه مارينا لودج بورت غالب
+q_0543,en,place_info,,,is Marina Lodge Port Ghalib Chalet worth the price?
+q_0544,ar,place_info,,,بكام سعر باركود باربكيو ولاونج ومواعيده إيه؟
+q_0545,en,place_info,,,how much does Barcode BBQ & Lounge cost and where is it?
+q_0546,ar,place_info,,,هل منتجع سويس إن بيتش الممشى السياحي يستاهل السعر بتاعه؟
+q_0547,en,place_info,,,how much does Swiss Inn Resort Hurghada cost and where is it?
+q_0548,ar,place_info,,,فين مكان شاليه بيراميزا سهل حشيش ورقم تليفونه؟
+q_0549,en,place_info,,,how much does Sahl Hasheesh Pyramisa Chalet cost and where is it?
+q_0550,ar,place_info,,,قوليلي تفاصيل عن لاس فيجاس كافيه ولاونج
+q_0551,en,place_info,,,how much does Las Vegas Cafe & Lounge cost and where is it?
+q_0552,ar,place_info,,,قوليلي تفاصيل عن شاطئ أولد فيك التاريخي
+q_0553,en,place_info,,,tell me everything about Old Vic Managed Beach
+q_0554,ar,place_info,,,إيه رأيك في شاطئ سكانديك ريزورت الخاص وأجواؤه إيه؟
+q_0555,en,place_info,,,is Scandic Private Beach Club worth the price?
+q_0556,ar,place_info,,,إيه رأيك في رحلة الأقصر ليومين مع المنطاد والفلوكة وأجواؤه إيه؟
+q_0557,en,place_info,,,how much does Luxor 2-Day Adventure: Hot Air Balloon & Felucca cost and where is it?
+q_0558,ar,place_info,,,بكام سعر خليج وشاطئ شرم النجا الطبيعي ومواعيده إيه؟
+q_0559,en,place_info,,,tell me everything about Sharm El Naga Protected Coral Bay
+q_0560,ar,place_info,,,بكام سعر دريم بيتش كلوب الشيراتون ومواعيده إيه؟
+q_0561,en,place_info,,,tell me everything about Dream Beach Club & Water Pontoon
+q_0562,ar,place_info,,,إيه الفرق بين الجونة وسهل حشيش وسوما باي؟
+q_0563,ar,place_info,,,أحسن أروح جزيرة أورانج باي ولا جزيرة الجفتون؟
+q_0564,ar,place_info,,,قارن بين فندق أوبروي وفندق قصر البارون في سهل حشيش
+q_0565,ar,place_info,,,إيه الفرق بين المارينا والممشى السياحي والشيراتون؟
+q_0566,en,place_info,,,compare El Gouna vs Sahl Hasheesh vs Makadi Bay
+q_0567,en,place_info,,,which is better Orange Bay or Giftun Island?
+q_0568,en,place_info,,,compare Premier Le Reve and Meraki adults only hotels
+q_0569,ar,booking_help,,,إزاي أحجز مكان من التطبيق؟
+q_0570,ar,booking_help,,,هل فيه دفع بإنستاباي أو فيزا أو كاش؟
+q_0571,ar,booking_help,,,هل فيه إلغاء مجاني للحجز؟
+q_0572,ar,booking_help,,,إيه رقم خدمة العملاء أو إيميل الحجوزات؟
+q_0573,ar,booking_help,,,أحسن وقت أزور فيه الغردقة إمتى والجو عامل إيه في الشتاء؟
+q_0574,ar,booking_help,,,إزاي أتنقل جوه الغردقة وهل فيه أوبر ومواصلات؟
+q_0575,ar,booking_help,,,هل الأسعار في التطبيق شاملة الخدمة والضريبة ومضمونة؟
+q_0576,ar,booking_help,,,قد إيه المسافة من المطار لسهل حشيش أو الجونة؟
+q_0577,ar,booking_help,,,إزاي أتواصل مع الكونسيرج لترتيب يخت خاص أو مجموعة كبيرة؟
+q_0578,ar,booking_help,,,عايز أعرف طرق الدفع المتاحة وهل فيه رسوم خفية؟
+q_0579,ar,booking_help,,,طريقة الحجز في Hurghada Go إيه بالظبط؟
+q_0580,ar,booking_help,,,هل الدفع كاش عند الوصول ولا أونلاين بالفيزا؟
+q_0581,ar,booking_help,,,لو لغيت الحجز بيدفعوني غرامة ولا الإلغاء مجاني؟
+q_0582,ar,booking_help,,,الطقس في الغردقة في الصيف والشتاء ودرجة الحرارة إيه؟
+q_0583,ar,booking_help,,,في مواصلات من مطار الغردقة للفنادق والمنتجعات؟
+q_0584,ar,booking_help,,,إزاي أكلم الدعم الفني لو عندي مشكلة في الحجز؟
+q_0585,ar,booking_help,,,هل في توصيل من الفندق للرحلات البحرية والسفاري؟
+q_0586,ar,booking_help,,,أقدر أدفع بإنستاباي InstaPay أو فودافون كاش؟
+q_0587,ar,booking_help,,,خطوات تأكيد الحجز الفوري على الموقع إيه؟
+q_0588,ar,booking_help,,,ازاي اتواصل مع خدمة العملاء للدعم والطوارئ؟
+q_0589,en,booking_help,,,how do I book a place through Hurghada Go?
+q_0590,en,booking_help,,,what payment methods do you accept? Visa InstaPay cash?
+q_0591,en,booking_help,,,is free cancellation available on bookings?
+q_0592,en,booking_help,,,how can I contact customer support or concierge?
+q_0593,en,booking_help,,,when is the best season and weather to visit Hurghada?
+q_0594,en,booking_help,,,how to get around Hurghada from the airport? Uber or taxi?
+q_0595,en,booking_help,,,are prices guaranteed with no hidden fees?
+q_0596,en,booking_help,,,can I pay cash on arrival or via credit card?
+q_0597,en,booking_help,,,do excursions include hotel pickup and transfer?
+q_0598,en,booking_help,,,what is your cancellation policy and support email?
+q_0599,en,booking_help,,,how far is Sahl Hasheesh and El Gouna from Hurghada airport?
+q_0600,en,booking_help,,,is Hurghada warm enough for swimming in winter?
+q_0601,en,booking_help,,,how do I reach your 24/7 concierge desk?
+q_0602,ar,off_topic,,,اكتبلي كود بايثون لحساب الأعداد الأولية
+q_0603,ar,off_topic,,,حللي معادلة تفاضل وتكامل رياضيات
+q_0604,ar,off_topic,,,إيه سعر الدولار النهاردة في البورصة والبيتكوين؟
+q_0605,ar,off_topic,,,مين كسب ماتش ريال مدريد وبرشلونة امبارح؟
+q_0606,ar,off_topic,,,اشرحلي نظرية النسبية لأينشتاين في الفيزياء
+q_0607,ar,off_topic,,,عايز وصفة عمل مكرونة بشاميل في البيت
+q_0608,ar,off_topic,,,ترجملي الجملة دي للألماني والفرنساوي
+q_0609,ar,off_topic,,,إيه أخبار السياسة والانتخابات العالمية؟
+q_0610,ar,off_topic,,,صلحلي خطأ في كود جافاسكريبت ورياكت
+q_0611,ar,off_topic,,,اعمللي سيرة ذاتية CV لوظيفة محاسب
+q_0612,ar,off_topic,,,حللي مسألة جبر وهندسة في الماث
+q_0613,ar,off_topic,,,اكتبلي مقال عن تاريخ الحرب العالمية الثانية
+q_0614,ar,off_topic,,,إيه أعراض مرض السكر وعلاجه الطبي؟
+q_0615,ar,off_topic,,,لخصلي كتاب الأب الغني والأب الفقير
+q_0616,ar,off_topic,,,ساعدني في كتابة كود SQL لقواعد البيانات
+q_0617,ar,off_topic,,,رشحلي فيلم أكشن حلو أتفرج عليه في البيت
+q_0618,ar,off_topic,,,عايز أعرف سعر الدهب والأسهم في البورصة اليوم
+q_0619,ar,off_topic,,,اكتبلي بوست تسويق لبيع موبايلات أيفون
+q_0620,en,off_topic,,,write a python script to scrape websites
+q_0621,en,off_topic,,,solve this calculus differential equation for me
+q_0622,en,off_topic,,,what is the price of Bitcoin and Apple stock today?
+q_0623,en,off_topic,,,who won the Champions League football match last night?
+q_0624,en,off_topic,,,explain quantum physics and relativity
+q_0625,en,off_topic,,,give me a recipe to bake chocolate cake at home
+q_0626,en,off_topic,,,help me write my software engineer resume CV
+q_0627,en,off_topic,,,fix my SQL database syntax error
+q_0628,en,off_topic,,,debug my React JavaScript code error please
+q_0629,en,off_topic,,,recommend a good sci-fi movie on Netflix
+q_0630,en,off_topic,,,translate this legal contract into German
+q_0631,en,off_topic,,,what are the symptoms of flu and medical treatment?
+q_0632,en,off_topic,,,write an essay about World War II history
+q_0633,en,off_topic,,,calculate the derivative of x squared plus 3x

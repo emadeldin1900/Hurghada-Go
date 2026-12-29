@@ -130,6 +130,30 @@ service cloud.firestore {
       allow create, update, delete: if isActiveAdmin();
     }
 
+    // Per-place traveler reviews: public read; signed-in travelers create/update 1 deterministic review per place; owner or admin can delete
+    match /place_reviews/{reviewId} {
+      allow read: if true;
+      allow create, update: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.placeId is string
+        && request.resource.data.placeId.size() >= 2
+        && request.resource.data.placeId.size() <= 100
+        && reviewId == (request.resource.data.placeId + '_' + request.auth.uid)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 10
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.vibes is list
+        && request.resource.data.vibes.size() <= 5
+        && request.resource.data.vibes.hasOnly([
+          'quiet', 'romantic', 'family', 'party', 'luxury',
+          'budget', 'beachfront', 'adventure', 'seafood', 'instagrammable'
+        ]);
+      allow delete: if isActiveAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
     match /site_settings/{docId} {
       allow read: if true;
       allow create, update, delete: if isActiveAdmin();

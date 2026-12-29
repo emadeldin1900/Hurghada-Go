@@ -14,6 +14,10 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useSiteData } from '../../context/SiteDataContext';
 import { useAuth } from '../../context/AuthContext';
 import { contentService, slugifyId } from '../../services/firebase/contentService';
+import { OFFICIAL_VIBES, sanitizeVibes } from '../../config/vibesConfig';
+import { estimatePlacePrice, resolvePlaceVibes } from '../../services/ai/mlEngine';
+import VibeBadges from '../../components/common/VibeBadges';
+import PriceValueBadge from '../../components/common/PriceValueBadge';
 import {
   AdminModal,
   ConfirmModal,
@@ -54,6 +58,7 @@ const EMPTY_PLACE = {
   descriptionAr: '',
   featured: false,
   tags: [],
+  vibes: [],
 };
 
 export default function AdminPlacesPage() {
@@ -109,11 +114,28 @@ export default function AdminPlacesPage() {
       ...place,
       images: Array.isArray(place.images) ? [...place.images] : place.image ? [place.image] : [],
       tags: Array.isArray(place.tags) ? [...place.tags] : [],
+      vibes: resolvePlaceVibes(place),
     });
     setTagsInput(Array.isArray(place.tags) ? place.tags.join(', ') : '');
     setGalleryUrlInput('');
     setModalOpen(true);
   };
+
+  const toggleFormVibe = (vibeId) => {
+    setForm((prev) => {
+      const current = Array.isArray(prev.vibes) ? prev.vibes : [];
+      if (current.includes(vibeId)) {
+        return { ...prev, vibes: current.filter((v) => v !== vibeId) };
+      }
+      if (current.length >= 5) return prev;
+      return { ...prev, vibes: sanitizeVibes([...current, vibeId], 5) };
+    });
+  };
+
+  const livePriceEval = useMemo(() => {
+    if (!modalOpen) return null;
+    return estimatePlacePrice(form);
+  }, [modalOpen, form]);
 
   const addGalleryUrl = () => {
     const url = galleryUrlInput.trim();
@@ -151,7 +173,7 @@ export default function AdminPlacesPage() {
         .filter(Boolean);
       const id = isNew ? slugifyId(form.id || form.name, 'place') : form.id;
       const saved = await contentService.savePlace(
-        { ...form, id, tags: parsedTags },
+        { ...form, id, tags: parsedTags, vibes: sanitizeVibes(form.vibes, 5) },
         { isNew, actor: adminProfile }
       );
       setPlaces((prev) =>
@@ -271,8 +293,8 @@ export default function AdminPlacesPage() {
             <thead className="bg-slate-50 border-b border-slate-200 text-[#5d737a] text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'المكان' : 'Place'}</th>
-                <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'التصنيف' : 'Category'}</th>
-                <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'السعر' : 'Price'}</th>
+                <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'التصنيف والأجواء' : 'Category & Vibes'}</th>
+                <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'السعر (AI Value)' : 'Price (AI Value)'}</th>
                 <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'التقييم' : 'Rating'}</th>
                 <th className="px-4 py-3 text-start font-extrabold">{lang === 'ar' ? 'مميز' : 'Featured'}</th>
                 <th className="px-4 py-3 text-end font-extrabold">{lang === 'ar' ? 'إجراءات' : 'Actions'}</th>
@@ -300,12 +322,18 @@ export default function AdminPlacesPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="px-2.5 py-1 rounded-full bg-[#ddf4f1] text-[#07384a] text-[11px] font-bold">
-                      {place.category}
-                    </span>
+                    <div className="space-y-1.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#ddf4f1] text-[#07384a] text-[11px] font-bold">
+                        {place.category}
+                      </span>
+                      <VibeBadges vibes={resolvePlaceVibes(place)} lang={lang} max={2} size="xs" />
+                    </div>
                   </td>
                   <td className="px-4 py-3 font-bold text-[#032733] whitespace-nowrap">
-                    {Number(place.priceValue || 0).toLocaleString()} {place.currency || 'EGP'}
+                    <div className="space-y-1">
+                      <div>{Number(place.priceValue || 0).toLocaleString()} {place.currency || 'EGP'}</div>
+                      <PriceValueBadge evaluation={estimatePlacePrice(place)} lang={lang} compact />
+                    </div>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
                     <span className="inline-flex items-center gap-1 font-bold text-amber-700">
@@ -458,6 +486,46 @@ export default function AdminPlacesPage() {
               onChange={setTagsInput}
               placeholder="Beach, Luxury, Family"
             />
+          </div>
+
+          {/* Official 10-Vibe Selector + Live ML Fair Price Estimator */}
+          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-slate-200 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-xs font-extrabold text-[#032733] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#f0644b]" />
+                <span>
+                  {lang === 'ar'
+                    ? `أجواء المكان الرسمية (${(form.vibes || []).length}/5)`
+                    : `Official Venue Vibes (${(form.vibes || []).length}/5)`}
+                </span>
+              </label>
+              {livePriceEval && (
+                <PriceValueBadge evaluation={livePriceEval} lang={lang} showExpected />
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {OFFICIAL_VIBES.map((v) => {
+                const selected = (form.vibes || []).includes(v.id);
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => toggleFormVibe(v.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      selected
+                        ? v.activeBgClass + ' shadow-2xs'
+                        : `${v.bgClass} ${v.textClass} ${v.borderClass} opacity-80 hover:opacity-100`
+                    }`}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: selected ? '#ffffff' : v.hex }}
+                    />
+                    <span>{lang === 'ar' ? v.labelAr : v.labelEn}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

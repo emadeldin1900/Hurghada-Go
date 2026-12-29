@@ -17,10 +17,15 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { chatAdvisorService } from '../services/ai/chatAdvisorService.js';
+import { getModelMetadata } from '../services/ai/mlEngine.js';
+import VibeBadges from '../components/common/VibeBadges.jsx';
+import PriceValueBadge from '../components/common/PriceValueBadge.jsx';
+import { getVibeLabel } from '../config/vibesConfig.js';
 
 export default function AiPlannerPage() {
   const { lang, t, isRtl } = useLanguage();
   const { places } = useSiteData();
+  const mlMeta = getModelMetadata();
 
   const createWelcomeMessage = () => ({
     id: 'welcome',
@@ -54,28 +59,28 @@ export default function AiPlannerPage() {
 
   const quickPrompts = [
     {
-      ar: 'معايا 1500 جنيه وعايزين ناكل سمك أنا وصاحبي على البحر في مكان شيك 🦐',
-      en: '1500 EGP budget for seafood for two by the sea in a nice spot 🦐'
+      ar: 'عايز فندق هادي خالي من الأطفال في سهل حشيش 🌿',
+      en: 'Quiet adults-only hotel without kids in Sahl Hasheesh 🌿'
     },
     {
-      ar: 'أنا وعروستي في شهر العسل ومعانا 12000 وعايزين نقضي 3 أيام هدوء ورومانسية 💑',
-      en: 'Honeymoon for 3 days with 12000 EGP budget for quiet romantic spots 💑'
+      ar: 'معايا 1500 جنيه وعايزين ناكل سمك أنا وصاحبي عالبحر 🦐',
+      en: '1500 EGP budget for seafood for two by the sea 🦐'
     },
     {
-      ar: 'معايا أسرتي طفلين والمدام ومعانا 10000 وعايزين يومين فندق وشاطئ وألعاب مائية 👨‍👩‍👧‍👦',
-      en: 'Family with 2 kids and 10000 EGP for 2 days hotel, beach & water games 👨‍👩‍👧‍👦'
+      ar: 'مبعرفش أعوم وعايز أشوف الشعاب المرجانية والأسماك 🚤',
+      en: 'Cannot swim, want to see coral reefs safely 🚤'
     },
     {
-      ar: 'أنا و3 صحابي ومعانا 5000 وعايزين يومين أكشن وبحر وسفاري بيتش باجي 🏎️',
-      en: '3 friends with 5000 EGP for 2 days action, beach & quad safari 🏎️'
+      ar: 'اعملي خطة 3 أيام أنا وعروستي بميزانية 10000 جنيه 💑',
+      en: 'Plan a 3 day honeymoon itinerary with 10000 EGP budget 💑'
     },
     {
-      ar: 'معايا 300 جنيه وعايز كافيه هادي اشتغل فيه باللابتوب وفيه نت سريع ☕',
-      en: '300 EGP for quiet work-friendly cafe with fast Wi-Fi ☕'
+      ar: 'عايز مطعم شيك في المارينا بس مبحبش السمك ولا السي فود 🍕',
+      en: 'Nice Marina restaurant, no seafood please 🍕'
     },
     {
-      ar: 'معايا 2000 ج وعايز أطلع رحلة غوص وسنوركلينج في جزيرة الجفتون 🤿',
-      en: '2000 EGP for diving and snorkeling trip to Giftun Island 🤿'
+      ar: 'معايا 400 جنيه وعايز كافيه هادي أشتغل فيه باللابتوب ☕',
+      en: '400 EGP for quiet work-friendly cafe with fast Wi-Fi ☕'
     }
   ];
 
@@ -109,6 +114,7 @@ export default function AiPlannerPage() {
         places: response.places || [],
         source: response.source,
         budgetInfo: response.budgetInfo,
+        mlInsights: response.mlInsights || null,
         timestamp: new Date()
       };
 
@@ -154,6 +160,14 @@ export default function AiPlannerPage() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>{lang === 'ar' ? 'المساعد متصل وجاهز' : 'Advisor Online'}</span>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              <span>
+                {lang === 'ar'
+                  ? `Custom ML v${mlMeta.version} • Precision@5: ${Math.round((mlMeta.rankerPrecisionAt5 || 0.95) * 100)}%`
+                  : `Custom ML v${mlMeta.version} • Precision@5: ${Math.round((mlMeta.rankerPrecisionAt5 || 0.95) * 100)}%`}
+              </span>
             </div>
           </div>
 
@@ -216,9 +230,43 @@ export default function AiPlannerPage() {
                 {/* Recommendation Place Cards */}
                 {msg.places && msg.places.length > 0 && (
                   <div className="space-y-3 pt-2">
+                    {msg.mlInsights && (
+                      <div className="flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-teal-50/90 border border-teal-200/80 text-xs font-bold text-teal-900">
+                        <span className="px-2 py-0.5 rounded-lg bg-[#032733] text-amber-300 text-[11px] font-black">
+                          Hurghada Go Custom ML v2.0 (100% Local)
+                        </span>
+                        {msg.mlInsights.latencyMs !== undefined && (
+                          <span className="text-[11px] text-teal-700">
+                            {lang === 'ar' ? `زمن الاستدلال: ${msg.mlInsights.latencyMs}ms` : `Inference: ${msg.mlInsights.latencyMs}ms`}
+                          </span>
+                        )}
+                        {msg.mlInsights.detectedBudget && (
+                          <span className="px-2 py-0.5 rounded-full bg-white text-[#032733] border border-teal-200 text-[11px]">
+                            {lang === 'ar'
+                              ? `ميزانية: ${msg.mlInsights.detectedBudget.toLocaleString()} ج.م`
+                              : `Budget: ${msg.mlInsights.detectedBudget.toLocaleString()} EGP`}
+                          </span>
+                        )}
+                        {msg.mlInsights.detectedVibes?.length > 0 && (
+                          <VibeBadges vibes={msg.mlInsights.detectedVibes} lang={lang} max={4} size="xs" showOverflow={false} />
+                        )}
+                        {msg.mlInsights.excludedVibes?.length > 0 && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-extrabold">
+                            🚫 {lang === 'ar' ? 'تم استبعاد: ' : 'Excluded: '}
+                            {msg.mlInsights.excludedVibes.map((v) => getVibeLabel(v, lang, true)).join(lang === 'ar' ? '، ' : ', ')}
+                            {msg.mlInsights.adultsOnly ? (lang === 'ar' ? ' (للبالغين فقط)' : ' (Adults-Only)') : ''}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     <div className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>{lang === 'ar' ? 'الأماكن المرشحة لك من التطبيق:' : 'Verified places matched for you:'}</span>
+                      <span>
+                        {lang === 'ar'
+                          ? `الأماكن المرشحة المرتبة بنموذج RankNet (${msg.places.length}):`
+                          : `RankNet AI-Matched Places (${msg.places.length}):`}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -228,15 +276,22 @@ export default function AiPlannerPage() {
                           className="bg-white rounded-2xl p-4 border border-slate-200 hover:border-[#f0644b] shadow-sm hover:shadow-lg transition-all flex flex-col justify-between gap-3 group"
                         >
                           <div className="flex items-start gap-3.5">
-                            <img
-                              src={place.image || place.images?.[0]}
-                              alt={place.name}
-                              className="w-20 h-20 rounded-2xl object-cover shrink-0 shadow-sm group-hover:scale-105 transition-transform"
-                              loading="lazy"
-                            />
+                            <div className="relative shrink-0">
+                              <img
+                                src={place.image || place.images?.[0]}
+                                alt={place.name}
+                                className="w-20 h-20 rounded-2xl object-cover shadow-sm group-hover:scale-105 transition-transform"
+                                loading="lazy"
+                              />
+                              {place.matchScore && (
+                                <span className="absolute -top-1.5 -start-1.5 px-2 py-0.5 rounded-lg bg-[#032733] text-amber-300 text-[11px] font-black shadow">
+                                  {place.matchScore}%
+                                </span>
+                              )}
+                            </div>
 
                             <div className="space-y-1 min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#ddf4f1] text-[#07384a]">
                                   {place.category}
                                 </span>
@@ -255,11 +310,20 @@ export default function AiPlannerPage() {
                                 <span className="truncate">{lang === 'ar' ? place.areaAr : place.area}</span>
                               </div>
 
-                              <div className="text-xs font-black text-[#f0644b]">
-                                {lang === 'ar' ? place.priceAr : place.priceEn}
+                              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                <span className="text-xs font-black text-[#f0644b]">
+                                  {lang === 'ar' ? place.priceAr : place.priceEn}
+                                </span>
+                                {place.priceEvaluation && (
+                                  <PriceValueBadge evaluation={place.priceEvaluation} lang={lang} compact />
+                                )}
                               </div>
                             </div>
                           </div>
+
+                          {place.vibes && place.vibes.length > 0 && (
+                            <VibeBadges vibes={place.vibes} lang={lang} max={4} size="xs" />
+                          )}
 
                           {place.recommendationReason && (
                             <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">

@@ -62,7 +62,7 @@ export default function AiTravelAssistant() {
         {/* Left Column: Assistant Copy & Prompt Chips */}
         <div className="w-full lg:w-5/12 space-y-4 sm:space-y-6">
           
-          {/* Assistant Label & Gemini Badge */}
+          {/* Assistant Label & Custom ML Badge */}
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#f0644b] flex items-center justify-center text-white shadow-sm">
@@ -146,9 +146,9 @@ export default function AiTravelAssistant() {
               </div>
 
               <div className="flex items-center gap-2">
-                {currentPlan.source === 'gemini' && (
+                {currentPlan.source === 'custom-ml-v2' && (
                   <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-300">
-                    ✨ {lang === 'ar' ? 'مخصص لك' : 'Personalized'}
+                    ✨ {lang === 'ar' ? 'Custom ML v2.0' : 'Custom ML v2.0'}
                   </span>
                 )}
                 <span className="bg-[#ddf4f1] text-[#07384a] text-xs font-bold px-3 py-1.5 rounded-full">

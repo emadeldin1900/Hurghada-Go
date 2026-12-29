@@ -106,6 +106,11 @@ export const PLACES_DATA = [
       "Pasta",
       "ALDAU Mall",
       "Dinner"
+    ],
+    "vibes": [
+      "romantic",
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -147,6 +152,10 @@ export const PLACES_DATA = [
       "Cocktails",
       "Nightlife",
       "Music"
+    ],
+    "vibes": [
+      "party",
+      "instagrammable"
     ]
   },
   {
@@ -187,6 +196,11 @@ export const PLACES_DATA = [
       "Breakfast & Brunch",
       "Co-working Friendly",
       "Desserts"
+    ],
+    "vibes": [
+      "quiet",
+      "budget",
+      "instagrammable"
     ]
   },
   {
@@ -227,6 +241,11 @@ export const PLACES_DATA = [
       "Outdoor Seating",
       "Egyptian & International",
       "Family Friendly"
+    ],
+    "vibes": [
+      "family",
+      "budget",
+      "quiet"
     ]
   },
   {
@@ -267,6 +286,10 @@ export const PLACES_DATA = [
       "Noodles & Wok",
       "International",
       "Casual Dining"
+    ],
+    "vibes": [
+      "family",
+      "budget"
     ]
   },
   {
@@ -307,6 +330,11 @@ export const PLACES_DATA = [
       "Shisha & Cafe",
       "Comfort Food",
       "Open Late"
+    ],
+    "vibes": [
+      "budget",
+      "family",
+      "party"
     ]
   },
   {
@@ -347,6 +375,10 @@ export const PLACES_DATA = [
       "Drinks & Bar",
       "Live Sports",
       "Casual Vibe"
+    ],
+    "vibes": [
+      "party",
+      "beachfront"
     ]
   },
   {
@@ -387,6 +419,12 @@ export const PLACES_DATA = [
       "Cocktails",
       "Sea View",
       "Outdoor Seating"
+    ],
+    "vibes": [
+      "quiet",
+      "beachfront",
+      "romantic",
+      "instagrammable"
     ]
   },
   {
@@ -427,6 +465,12 @@ export const PLACES_DATA = [
       "Steaks & Seafood",
       "Outdoor Seating",
       "Live Music"
+    ],
+    "vibes": [
+      "beachfront",
+      "seafood",
+      "party",
+      "budget"
     ]
   },
   {
@@ -467,6 +511,12 @@ export const PLACES_DATA = [
       "Live Music",
       "Fire Shows",
       "Mediterranean"
+    ],
+    "vibes": [
+      "romantic",
+      "party",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -507,6 +557,11 @@ export const PLACES_DATA = [
       "Family Friendly",
       "Marina Promenade",
       "Snacks & Drinks"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "budget"
     ]
   },
   {
@@ -547,6 +602,11 @@ export const PLACES_DATA = [
       "Late Night",
       "Cafe & Shisha",
       "Breakfast Spot"
+    ],
+    "vibes": [
+      "beachfront",
+      "budget",
+      "quiet"
     ]
   },
   {
@@ -587,6 +647,12 @@ export const PLACES_DATA = [
       "Romantic",
       "Italian & Oriental",
       "Open Late"
+    ],
+    "vibes": [
+      "romantic",
+      "family",
+      "beachfront",
+      "budget"
     ]
   },
   {
@@ -627,6 +693,11 @@ export const PLACES_DATA = [
       "Felfela Road",
       "Seafood",
       "Sunset Cocktails"
+    ],
+    "vibes": [
+      "beachfront",
+      "seafood",
+      "romantic"
     ]
   },
   {
@@ -667,6 +738,11 @@ export const PLACES_DATA = [
       "Bella Vista Resort",
       "Nightlife",
       "Cocktails"
+    ],
+    "vibes": [
+      "party",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -708,6 +784,12 @@ export const PLACES_DATA = [
       "Abu Tig Marina",
       "Lagoon View",
       "2 Bedrooms"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -749,6 +831,12 @@ export const PLACES_DATA = [
       "Sea View",
       "Pool Access",
       "Snorkeling"
+    ],
+    "vibes": [
+      "beachfront",
+      "family",
+      "quiet",
+      "adventure"
     ]
   },
   {
@@ -790,6 +878,11 @@ export const PLACES_DATA = [
       "Private Garden",
       "Family Stay",
       "Panoramic"
+    ],
+    "vibes": [
+      "family",
+      "quiet",
+      "instagrammable"
     ]
   },
   {
@@ -831,6 +924,11 @@ export const PLACES_DATA = [
       "Golf Course",
       "High-end Luxury",
       "Serene"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "romantic"
     ]
   },
   {
@@ -872,6 +970,11 @@ export const PLACES_DATA = [
       "Pool View",
       "Walk to Esplanada",
       "Affordable"
+    ],
+    "vibes": [
+      "family",
+      "budget",
+      "quiet"
     ]
   },
   {
@@ -913,6 +1016,10 @@ export const PLACES_DATA = [
       "Al Ahyaa",
       "Swimming Pool",
       "Budget Friendly"
+    ],
+    "vibes": [
+      "budget",
+      "quiet"
     ]
   },
   {
@@ -954,6 +1061,11 @@ export const PLACES_DATA = [
       "Family Friendly",
       "Private Beach",
       "Waterslides"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "adventure"
     ]
   },
   {
@@ -995,6 +1107,11 @@ export const PLACES_DATA = [
       "Beachfront",
       "Downtown Center",
       "Diving"
+    ],
+    "vibes": [
+      "beachfront",
+      "family",
+      "adventure"
     ]
   },
   {
@@ -1035,6 +1152,11 @@ export const PLACES_DATA = [
       "Bungalow Style",
       "Water Features",
       "Near El Gouna"
+    ],
+    "vibes": [
+      "family",
+      "quiet",
+      "beachfront"
     ]
   },
   {
@@ -1075,6 +1197,12 @@ export const PLACES_DATA = [
       "Port Ghalib",
       "Luxury Marina",
       "World-Class Diving"
+    ],
+    "vibes": [
+      "luxury",
+      "adventure",
+      "quiet",
+      "beachfront"
     ]
   },
   {
@@ -1116,6 +1244,12 @@ export const PLACES_DATA = [
       "El Gouna",
       "Hilltop Views",
       "VIP Luxury"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "romantic",
+      "instagrammable"
     ]
   },
   {
@@ -1157,6 +1291,11 @@ export const PLACES_DATA = [
       "Kitesurfing",
       "Seafront",
       "Modern Interior"
+    ],
+    "vibes": [
+      "beachfront",
+      "adventure",
+      "quiet"
     ]
   },
   {
@@ -1198,6 +1337,11 @@ export const PLACES_DATA = [
       "Pool & Sea",
       "Day Use",
       "Sunbeds"
+    ],
+    "vibes": [
+      "beachfront",
+      "budget",
+      "family"
     ]
   },
   {
@@ -1238,6 +1382,13 @@ export const PLACES_DATA = [
       "House Reef",
       "Snorkeling & Diving",
       "Family Bay"
+    ],
+    "vibes": [
+      "beachfront",
+      "quiet",
+      "adventure",
+      "family",
+      "budget"
     ]
   },
   {
@@ -1278,6 +1429,11 @@ export const PLACES_DATA = [
       "Casablanca Beach",
       "Relaxing Day Use",
       "Al Ahyaa"
+    ],
+    "vibes": [
+      "beachfront",
+      "quiet",
+      "budget"
     ]
   },
   {
@@ -1318,6 +1474,11 @@ export const PLACES_DATA = [
       "Touristic Villages",
       "Sandy Shore",
       "Family Friendly"
+    ],
+    "vibes": [
+      "beachfront",
+      "family",
+      "budget"
     ]
   },
   {
@@ -1358,6 +1519,11 @@ export const PLACES_DATA = [
       "Safaga Road",
       "Swimming & Snorkel",
       "Boat Tours Point"
+    ],
+    "vibes": [
+      "beachfront",
+      "budget",
+      "adventure"
     ]
   },
   {
@@ -1398,6 +1564,12 @@ export const PLACES_DATA = [
       "Lounge & Dining",
       "Sunset Sessions",
       "Near Marina"
+    ],
+    "vibes": [
+      "beachfront",
+      "party",
+      "instagrammable",
+      "budget"
     ]
   },
   {
@@ -1438,6 +1610,12 @@ export const PLACES_DATA = [
       "Pontoon Jetty",
       "Pools & Kids Area",
       "Music & Events"
+    ],
+    "vibes": [
+      "beachfront",
+      "party",
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -1478,6 +1656,12 @@ export const PLACES_DATA = [
       "Calm Waters",
       "Water Sports",
       "Family Friendly"
+    ],
+    "vibes": [
+      "beachfront",
+      "family",
+      "quiet",
+      "budget"
     ]
   },
   {
@@ -1518,6 +1702,12 @@ export const PLACES_DATA = [
       "VIP Cabanas",
       "Sheraton Road",
       "Lively Atmosphere"
+    ],
+    "vibes": [
+      "beachfront",
+      "party",
+      "luxury",
+      "instagrammable"
     ]
   },
   {
@@ -1558,6 +1748,11 @@ export const PLACES_DATA = [
       "Private Beach",
       "Boat Excursions",
       "Parasailing Jetty"
+    ],
+    "vibes": [
+      "beachfront",
+      "family",
+      "adventure"
     ]
   },
   {
@@ -1598,6 +1793,12 @@ export const PLACES_DATA = [
       "Mangroovy Beach",
       "Beach Restaurant",
       "Sunset Lounge"
+    ],
+    "vibes": [
+      "beachfront",
+      "instagrammable",
+      "party",
+      "quiet"
     ]
   },
   {
@@ -1638,6 +1839,12 @@ export const PLACES_DATA = [
       "Coral Reef",
       "Private Beach",
       "Water Sports"
+    ],
+    "vibes": [
+      "beachfront",
+      "quiet",
+      "adventure",
+      "family"
     ]
   },
   {
@@ -1678,6 +1885,12 @@ export const PLACES_DATA = [
       "Orange Bay",
       "Snorkeling",
       "Buffet Lunch Included"
+    ],
+    "vibes": [
+      "beachfront",
+      "instagrammable",
+      "adventure",
+      "family"
     ]
   },
   {
@@ -1718,6 +1931,12 @@ export const PLACES_DATA = [
       "Snorkeling",
       "National Park",
       "Beach Day"
+    ],
+    "vibes": [
+      "beachfront",
+      "adventure",
+      "family",
+      "quiet"
     ]
   },
   {
@@ -1758,6 +1977,11 @@ export const PLACES_DATA = [
       "Bedouin Village",
       "Mountain Sunset",
       "Hotel Transfer"
+    ],
+    "vibes": [
+      "adventure",
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -1798,6 +2022,10 @@ export const PLACES_DATA = [
       "ATV Dunes",
       "Adventure",
       "Bedouin Tea"
+    ],
+    "vibes": [
+      "adventure",
+      "instagrammable"
     ]
   },
   {
@@ -1838,6 +2066,10 @@ export const PLACES_DATA = [
       "PADI Instructors",
       "Coral Reefs",
       "Lunch Included"
+    ],
+    "vibes": [
+      "adventure",
+      "beachfront"
     ]
   },
   {
@@ -1878,6 +2110,11 @@ export const PLACES_DATA = [
       "Water Sports",
       "Single & Tandem",
       "Adrenaline"
+    ],
+    "vibes": [
+      "adventure",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -1918,6 +2155,12 @@ export const PLACES_DATA = [
       "Shaab El Erg",
       "Snorkeling",
       "Marine Life"
+    ],
+    "vibes": [
+      "adventure",
+      "family",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -1939,8 +2182,8 @@ export const PLACES_DATA = [
     "openingHoursAr": "09:00 – 16:00 (رحلات كل ساعة)",
     "address": "Hurghada Marina, Sakkala, Hurghada, Red Sea, Egypt",
     "addressAr": "مارينا الغردقة، السقالة، البحر الأحمر",
-    "priceEn": "\\1,020 EGP\\ (18.21 USD)",
-    "priceAr": "\\1,020 ج.م\\ (18.21 دولار)",
+    "priceEn": "1,020 EGP (18.21 USD)",
+    "priceAr": "1,020 ج.م (18.21 دولار)",
     "priceValue": 1020,
     "currency": "EGP",
     "priceUsd": "18.21 USD",
@@ -1958,6 +2201,11 @@ export const PLACES_DATA = [
       "Family Friendly",
       "Kids Loved",
       "Coral Viewing"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "quiet"
     ]
   },
   {
@@ -1979,8 +2227,8 @@ export const PLACES_DATA = [
     "openingHoursAr": "08:00 – 18:00 (يومياً)",
     "address": "Hurghada Marina, Sakkala, Hurghada, Red Sea, Egypt",
     "addressAr": "الانطلاق من مارينا الغردقة، السقالة",
-    "priceEn": "1,500 EGP\\ (26.79 USD)",
-    "priceAr": "1,500 ج.م\\ (26.79 دولار)",
+    "priceEn": "1,500 EGP (26.79 USD)",
+    "priceAr": "1,500 ج.م (26.79 دولار)",
     "priceValue": 1500,
     "currency": "EGP",
     "priceUsd": "26.79 USD",
@@ -1998,6 +2246,12 @@ export const PLACES_DATA = [
       "Gear Provided",
       "Red Sea Boat",
       "Chef Onboard"
+    ],
+    "vibes": [
+      "adventure",
+      "seafood",
+      "beachfront",
+      "quiet"
     ]
   },
   {
@@ -2019,8 +2273,8 @@ export const PLACES_DATA = [
     "openingHoursAr": "09:00 – 17:00 (يومياً)",
     "address": "Hurghada, Red Sea, Egypt (Exact Location Depends on Operator)",
     "addressAr": "مراكز الرياضات المائية المعتمدة، شاطئ الغردقة",
-    "priceEn": "1,500 EGP\\ (26.79 USD)",
-    "priceAr": "1,500 ج.م\\ (26.79 دولار)",
+    "priceEn": "1,500 EGP (26.79 USD)",
+    "priceAr": "1,500 ج.م (26.79 دولار)",
     "priceValue": 1500,
     "currency": "EGP",
     "priceUsd": "26.79 USD",
@@ -2038,6 +2292,10 @@ export const PLACES_DATA = [
       "Water Sports",
       "Lessons Available",
       "Gear Rental"
+    ],
+    "vibes": [
+      "adventure",
+      "beachfront"
     ]
   },
   {
@@ -2059,8 +2317,8 @@ export const PLACES_DATA = [
     "openingHoursAr": "09:00 – 16:00 (رحلات دورية)",
     "address": "Hurghada Marina, Sakkala, Hurghada, Red Sea, Egypt",
     "addressAr": "مارينا الغردقة، السقالة، البحر الأحمر",
-    "priceEn": "1,173 EGP\\ (20.95 USD)",
-    "priceAr": "1,173 ج.م\\ (20.95 دولار)",
+    "priceEn": "1,173 EGP (20.95 USD)",
+    "priceAr": "1,173 ج.م (20.95 دولار)",
     "priceValue": 1173,
     "currency": "EGP",
     "priceUsd": "20.95 USD",
@@ -2078,6 +2336,11 @@ export const PLACES_DATA = [
       "Underwater Tunnel",
       "Snorkel Stop",
       "Family Fun"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "adventure"
     ]
   },
   {
@@ -2099,8 +2362,8 @@ export const PLACES_DATA = [
     "openingHoursAr": "14:00 – 18:00 (عصراً)",
     "address": "Hurghada Marina, Sakkala, Hurghada, Red Sea, Egypt",
     "addressAr": "مارينا الغردقة الجديدة، السقالة",
-    "priceEn": "1,989 EGP\\ (35.52 USD)",
-    "priceAr": "1,989 ج.م\\ (35.52 دولار)",
+    "priceEn": "1,989 EGP (35.52 USD)",
+    "priceAr": "1,989 ج.م (35.52 دولار)",
     "priceValue": 1989,
     "currency": "EGP",
     "priceUsd": "35.52 USD",
@@ -2118,6 +2381,12 @@ export const PLACES_DATA = [
       "Snorkeling",
       "Romantic Yacht",
       "Scenic Views"
+    ],
+    "vibes": [
+      "romantic",
+      "beachfront",
+      "instagrammable",
+      "quiet"
     ]
   },
   {
@@ -2158,6 +2427,11 @@ export const PLACES_DATA = [
       "2 Islands",
       "Dolphins",
       "Action Packed"
+    ],
+    "vibes": [
+      "adventure",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -2198,6 +2472,13 @@ export const PLACES_DATA = [
       "VIP Service",
       "Private Chef",
       "Custom Itinerary"
+    ],
+    "vibes": [
+      "luxury",
+      "romantic",
+      "beachfront",
+      "seafood",
+      "instagrammable"
     ]
   },
   {
@@ -2238,6 +2519,11 @@ export const PLACES_DATA = [
       "Valley of the Kings",
       "Karnak Temple",
       "Private Guide"
+    ],
+    "vibes": [
+      "luxury",
+      "adventure",
+      "instagrammable"
     ]
   },
   {
@@ -2278,6 +2564,11 @@ export const PLACES_DATA = [
       "Cultural Tour",
       "Ancient Egypt",
       "All Inclusive"
+    ],
+    "vibes": [
+      "adventure",
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -2318,6 +2609,12 @@ export const PLACES_DATA = [
       "2 Days Tour",
       "Nile Felucca",
       "Hotel Overnight"
+    ],
+    "vibes": [
+      "luxury",
+      "adventure",
+      "romantic",
+      "instagrammable"
     ]
   },
   {
@@ -2358,6 +2655,11 @@ export const PLACES_DATA = [
       "Sphinx",
       "Egyptian Museum",
       "Historic Wonder"
+    ],
+    "vibes": [
+      "adventure",
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -2398,6 +2700,10 @@ export const PLACES_DATA = [
       "El Gouna",
       "Certified Instructors",
       "IKO Certified"
+    ],
+    "vibes": [
+      "adventure",
+      "beachfront"
     ]
   },
   {
@@ -2438,6 +2744,12 @@ export const PLACES_DATA = [
       "Telescope",
       "Bedouin Dinner",
       "Night Sky"
+    ],
+    "vibes": [
+      "romantic",
+      "quiet",
+      "adventure",
+      "instagrammable"
     ]
   },
   {
@@ -2478,6 +2790,12 @@ export const PLACES_DATA = [
       "Beach & Desert",
       "Sea Swimming with Horses",
       "Sunset"
+    ],
+    "vibes": [
+      "romantic",
+      "adventure",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -2518,6 +2836,11 @@ export const PLACES_DATA = [
       "Quad Bike",
       "Camel Ride",
       "BBQ & Show"
+    ],
+    "vibes": [
+      "adventure",
+      "family",
+      "party"
     ]
   },
   {
@@ -2558,6 +2881,10 @@ export const PLACES_DATA = [
       "Underwater Tunnel",
       "Sharks & Rays",
       "Family Favorite"
+    ],
+    "vibes": [
+      "family",
+      "instagrammable"
     ]
   },
   {
@@ -2598,6 +2925,11 @@ export const PLACES_DATA = [
       "Cleopatra Package",
       "Turkish Bath",
       "Full Body Massage"
+    ],
+    "vibes": [
+      "quiet",
+      "romantic",
+      "luxury"
     ]
   },
   {
@@ -2639,6 +2971,12 @@ export const PLACES_DATA = [
       "Private Beach",
       "Golf Course",
       "Gourmet Dining"
+    ],
+    "vibes": [
+      "luxury",
+      "beachfront",
+      "family",
+      "quiet"
     ]
   },
   {
@@ -2680,6 +3018,12 @@ export const PLACES_DATA = [
       "Private Lagoon",
       "Family Friendly",
       "Spa"
+    ],
+    "vibes": [
+      "luxury",
+      "beachfront",
+      "family",
+      "romantic"
     ]
   },
   {
@@ -2721,6 +3065,12 @@ export const PLACES_DATA = [
       "Kitesurf Beach",
       "Lagoon Views",
       "Luxury Spa"
+    ],
+    "vibes": [
+      "luxury",
+      "beachfront",
+      "quiet",
+      "adventure"
     ]
   },
   {
@@ -2762,6 +3112,12 @@ export const PLACES_DATA = [
       "All Inclusive",
       "Kids Club",
       "Multiple Pools"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "luxury",
+      "adventure"
     ]
   },
   {
@@ -2803,6 +3159,12 @@ export const PLACES_DATA = [
       "Sahl Hasheesh",
       "Private Pools",
       "Fine Dining"
+    ],
+    "vibes": [
+      "luxury",
+      "romantic",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -2844,6 +3206,11 @@ export const PLACES_DATA = [
       "Natural Lagoon",
       "Aqua Park",
       "All Inclusive"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "adventure"
     ]
   },
   {
@@ -2885,6 +3252,12 @@ export const PLACES_DATA = [
       "Party & Beach",
       "Dahar Beach",
       "Lifestyle"
+    ],
+    "vibes": [
+      "party",
+      "beachfront",
+      "instagrammable",
+      "romantic"
     ]
   },
   {
@@ -2926,6 +3299,12 @@ export const PLACES_DATA = [
       "Sahl Hasheesh",
       "Couples Retreat",
       "Fine Dining"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "romantic",
+      "beachfront"
     ]
   },
   {
@@ -2966,6 +3345,13 @@ export const PLACES_DATA = [
       "The Oberoi",
       "Private Villas",
       "World Class Hospitality"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "romantic",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -3006,6 +3392,11 @@ export const PLACES_DATA = [
       "Mamsha Promenade",
       "Family Friendly",
       "Private Beach"
+    ],
+    "vibes": [
+      "family",
+      "beachfront",
+      "budget"
     ]
   },
   {
@@ -3047,6 +3438,13 @@ export const PLACES_DATA = [
       "Somabay",
       "Waterfalls & Lagoons",
       "Spa"
+    ],
+    "vibes": [
+      "luxury",
+      "quiet",
+      "romantic",
+      "beachfront",
+      "instagrammable"
     ]
   },
   {
@@ -3088,6 +3486,12 @@ export const PLACES_DATA = [
       "Makadi Bay",
       "Coral Reef",
       "Water Sports"
+    ],
+    "vibes": [
+      "beachfront",
+      "quiet",
+      "family",
+      "adventure"
     ]
   }
 ];

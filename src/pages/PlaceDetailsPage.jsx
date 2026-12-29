@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Star,
@@ -8,6 +8,7 @@ import {
   Users,
   CheckCircle2,
   ArrowLeft,
+  ArrowRight,
   ShieldCheck,
   Phone,
   Clock,
@@ -15,14 +16,37 @@ import {
   HelpCircle,
   ExternalLink,
   Sparkles,
+  BrainCircuit,
+  MessageSquarePlus,
+  Send,
+  Layers,
+  AlertTriangle,
+  MinusCircle,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTripPlan } from '../context/TripPlanContext';
 import { useAuth } from '../context/AuthContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { bookingsService } from '../services/firebase/placesService';
+import { contentService } from '../services/firebase/contentService';
 import SupportModal from '../components/common/SupportModal';
-import { getTodayIsoDate, validateBookingInput } from '../utils/security';
+import VibeBadges from '../components/common/VibeBadges';
+import PriceValueBadge from '../components/common/PriceValueBadge';
+import { OFFICIAL_VIBES } from '../config/vibesConfig';
+import {
+  analyzeReview,
+  aggregateReviewsInsights,
+  estimatePlacePrice,
+  getPlaceCluster,
+  getSimilarPlaces,
+  resolvePlaceVibes,
+} from '../services/ai/mlEngine';
+import {
+  getTodayIsoDate,
+  validateBookingInput,
+  validateReviewInput,
+  reviewRateLimiter,
+} from '../utils/security';
 
 export default function PlaceDetailsPage() {
   const { id } = useParams();
@@ -42,9 +66,51 @@ export default function PlaceDetailsPage() {
   const [bookingLoading, setBookingLoading] = useState(false);
   const [supportModalOpen, setSupportModalOpen] = useState(false);
 
+  // Visitor Reviews & Live AI Analysis State
+  const [placeReviews, setPlaceReviews] = useState([]);
+  const [reviewsLoadedForId, setReviewsLoadedForId] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewAuthor, setReviewAuthor] = useState('');
+  const [reviewText, setReviewText] = useState('');
+  const [reviewVibes, setReviewVibes] = useState([]);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState('');
+  const [reviewSuccess, setReviewSuccess] = useState('');
+
+  const reviewsLoading = Boolean(place?.id && reviewsLoadedForId !== place.id);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  useEffect(() => {
+    let active = true;
+    if (!place?.id) return undefined;
+    contentService
+      .getPlaceReviews(place.id)
+      .then((list) => {
+        if (active) {
+          setPlaceReviews(list);
+          setReviewsLoadedForId(place.id);
+        }
+      })
+      .catch(() => {
+        if (active) setReviewsLoadedForId(place.id);
+      });
+    return () => {
+      active = false;
+    };
+  }, [place?.id]);
+
+  const placeVibes = useMemo(() => (place ? resolvePlaceVibes(place) : []), [place]);
+  const priceEval = useMemo(() => (place ? estimatePlacePrice({ ...place, vibes: placeVibes }) : null), [place, placeVibes]);
+  const vibeCluster = useMemo(() => (place ? getPlaceCluster({ ...place, vibes: placeVibes }) : null), [place, placeVibes]);
+  const similarPlaces = useMemo(() => (place ? getSimilarPlaces(place.id, places, 4) : []), [place, places]);
+  const reviewsInsights = useMemo(() => aggregateReviewsInsights(placeReviews), [placeReviews]);
+  const liveDraftAnalysis = useMemo(() => {
+    if (reviewText.trim().length < 6) return null;
+    return analyzeReview(reviewText);
+  }, [reviewText]);
 
   if (!place) {
     return (
@@ -119,6 +185,77 @@ export default function PlaceDetailsPage() {
   };
 
   const cleanPhone = place.phone ? place.phone.replace(/[^0-9+]/g, '') : '+20653400000';
+
+  const toggleDraftVibe = (vibeId) => {
+    setReviewVibes((prev) => {
+      if (prev.includes(vibeId)) return prev.filter((v) => v !== vibeId);
+      if (prev.length >= 3) return prev;
+      return [...prev, vibeId];
+    });
+  };
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    setReviewError('');
+    setReviewSuccess('');
+
+    const rate = reviewRateLimiter.check();
+    if (!rate.allowed) {
+      setReviewError(
+        lang === 'ar'
+          ? 'لقد أرسلت عدة تقييمات سريعاً. يرجى الانتظار دقيقة قبل المحاولة مرة أخرى.'
+          : 'Too many reviews submitted recently. Please wait a moment and try again.'
+      );
+      return;
+    }
+
+    const validation = validateReviewInput({
+      rating: reviewRating,
+      text: reviewText,
+      vibes: reviewVibes,
+      author: user?.displayName || reviewAuthor,
+    });
+
+    if (!validation.valid) {
+      if (validation.reason === 'too-short') {
+        setReviewError(lang === 'ar' ? 'يرجى كتابة تقييم لا يقل عن 10 أحرف.' : 'Please write at least 10 characters.');
+      } else if (validation.reason === 'spam-detected') {
+        setReviewError(lang === 'ar' ? 'تم رفض النص لاحتوائه على نمط غير صالح.' : 'Text rejected due to spam pattern.');
+      } else {
+        setReviewError(lang === 'ar' ? 'يرجى التحقق من التقييم والنص المدخل.' : 'Please verify your rating and text.');
+      }
+      return;
+    }
+
+    setReviewSubmitting(true);
+    try {
+      const saved = await contentService.submitPlaceReview({
+        placeId: place.id,
+        placeName: place.name,
+        placeNameAr: place.nameAr,
+        author: validation.sanitized.author,
+        origin: user?.email ? 'Verified Member' : (lang === 'ar' ? 'زائر الغردقة' : 'Hurghada Visitor'),
+        rating: validation.sanitized.rating,
+        text: validation.sanitized.text,
+        vibes: validation.sanitized.vibes,
+        userId: user?.uid || 'guest',
+      });
+
+      setPlaceReviews((prev) => [saved, ...prev.filter((r) => r.id !== saved.id)]);
+      setReviewText('');
+      setReviewVibes([]);
+      setReviewRating(5);
+      setReviewSuccess(
+        lang === 'ar'
+          ? `تم نشر تقييمك بنجاح وتحليله عبر نموذج الذكاء الاصطناعي (${saved.mlAnalysis.sentiment === 'positive' ? 'إيجابي' : saved.mlAnalysis.sentiment === 'negative' ? 'سلبي' : 'محايد'}).`
+          : `Review published and analyzed by Custom ML (${saved.mlAnalysis.sentiment}).`
+      );
+    } catch (err) {
+      setReviewError(err?.message || (lang === 'ar' ? 'تعذر إرسال التقييم حالياً.' : 'Unable to submit review right now.'));
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   return (
     <div className="w-full min-h-screen py-5 sm:py-8 px-3.5 sm:px-8 lg:px-16 max-w-7xl mx-auto space-y-6 sm:space-y-8">
@@ -226,6 +363,21 @@ export default function PlaceDetailsPage() {
               <span className="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md font-semibold text-xs">
                 {place.subCategory || place.category}
               </span>
+              {vibeCluster && (
+                <>
+                  <span className="text-slate-300">•</span>
+                  <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-0.5 rounded-full font-bold text-xs">
+                    <Layers className="w-3 h-3 text-indigo-600" />
+                    <span>{lang === 'ar' ? vibeCluster.nameAr : vibeCluster.nameEn}</span>
+                  </span>
+                </>
+              )}
+            </div>
+
+            {/* Official Vibes & Fair Price Valuation Strip */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <VibeBadges vibes={placeVibes} lang={lang} max={5} size="sm" short={false} />
+              {priceEval && <PriceValueBadge evaluation={priceEval} lang={lang} showExpected />}
             </div>
           </div>
 
@@ -321,6 +473,321 @@ export default function PlaceDetailsPage() {
               </div>
             </div>
           </div>
+
+          {/* Visitor Reviews & Live Custom ML Sentiment/Vibe Analysis */}
+          <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 space-y-6 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-[#032733] flex items-center gap-2">
+                  <BrainCircuit className="w-5 h-5 text-[#29b8b2]" />
+                  <span>{lang === 'ar' ? 'آراء الزوار وتحليل الأجواء بالذكاء الاصطناعي' : 'Visitor Reviews & Live AI Insights'}</span>
+                </h3>
+                <p className="text-xs text-[#5d737a] mt-0.5">
+                  {lang === 'ar'
+                    ? 'يتم تحليل كل تقييم تلقائياً عبر نموذجنا المدرب من الصفر لاكتشاف المشاعر والأجواء الحقيقية.'
+                    : 'Every review is analyzed in real time by our custom from-scratch Arabic/English NLP model.'}
+                </p>
+              </div>
+              <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                {reviewsInsights.total} {lang === 'ar' ? 'تقييم مُحلَّل' : 'Analyzed Reviews'}
+              </span>
+            </div>
+
+            {/* Aggregated Sentiment Meter + Top Vibes */}
+            {reviewsInsights.total > 0 && (
+              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <span className="text-emerald-700">
+                    {lang === 'ar' ? `إيجابي ${reviewsInsights.positivePct}%` : `Positive ${reviewsInsights.positivePct}%`}
+                  </span>
+                  <span className="text-amber-700">
+                    {lang === 'ar' ? `محايد ${reviewsInsights.neutralPct}%` : `Neutral ${reviewsInsights.neutralPct}%`}
+                  </span>
+                  <span className="text-rose-700">
+                    {lang === 'ar' ? `سلبي ${reviewsInsights.negativePct}%` : `Negative ${reviewsInsights.negativePct}%`}
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden flex">
+                  <div className="bg-emerald-500 h-full transition-all" style={{ width: `${reviewsInsights.positivePct}%` }} />
+                  <div className="bg-amber-400 h-full transition-all" style={{ width: `${reviewsInsights.neutralPct}%` }} />
+                  <div className="bg-rose-500 h-full transition-all" style={{ width: `${reviewsInsights.negativePct}%` }} />
+                </div>
+                {reviewsInsights.topVibes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-[11px] font-bold text-slate-500">
+                      {lang === 'ar' ? 'أبرز الأجواء من كلام الزوار:' : 'Most mentioned vibes by visitors:'}
+                    </span>
+                    <VibeBadges vibes={reviewsInsights.topVibes.map((v) => v.id)} lang={lang} max={4} size="xs" />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Write a Review Form with Live Real-Time AI Preview */}
+            <form onSubmit={handleReviewSubmit} className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-extrabold text-sm text-[#032733] flex items-center gap-2">
+                  <MessageSquarePlus className="w-4 h-4 text-[#f0644b]" />
+                  <span>{lang === 'ar' ? 'أضف تجربتك وتقييمك' : 'Write a Visitor Review'}</span>
+                </h4>
+                <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((starVal) => (
+                    <button
+                      key={starVal}
+                      type="button"
+                      onClick={() => setReviewRating(starVal)}
+                      className="p-1 cursor-pointer transition-transform hover:scale-110"
+                      title={`${starVal} / 5`}
+                    >
+                      <Star
+                        className={`w-5 h-5 ${
+                          starVal <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {!user && (
+                <input
+                  type="text"
+                  value={reviewAuthor}
+                  onChange={(e) => setReviewAuthor(e.target.value)}
+                  placeholder={lang === 'ar' ? 'اسمك (اختياري)' : 'Your name (optional)'}
+                  maxLength={80}
+                  className="w-full bg-white text-[#032733] text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#29b8b2]/30"
+                />
+              )}
+
+              <textarea
+                rows={3}
+                value={reviewText}
+                onChange={(e) => setReviewText(e.target.value)}
+                placeholder={
+                  lang === 'ar'
+                    ? 'اكتب رأيك بصراحة (مثلاً: المكان هادي ومريح، الأكل والسي فود طازة، أو السعر غالي ومش هادي)...'
+                    : 'Share your honest experience (e.g. quiet sunset vibe, fresh seafood, or too noisy/overpriced)...'
+                }
+                maxLength={1000}
+                className="w-full bg-white text-[#032733] text-xs sm:text-sm p-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#29b8b2]/30"
+              />
+
+              {/* Live Custom ML Analysis Preview (<5ms as user types!) */}
+              {liveDraftAnalysis && (
+                <div className="p-3 rounded-xl bg-white border border-teal-200 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1 font-extrabold text-[#032733]">
+                    <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                    <span>{lang === 'ar' ? 'تحليل AI لحظي:' : 'Live ML Preview:'}</span>
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full font-bold border ${
+                      liveDraftAnalysis.sentiment === 'positive'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : liveDraftAnalysis.sentiment === 'negative'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : 'bg-amber-50 text-amber-800 border-amber-200'
+                    }`}
+                  >
+                    {liveDraftAnalysis.sentiment === 'positive'
+                      ? (lang === 'ar' ? 'إيجابي' : 'Positive')
+                      : liveDraftAnalysis.sentiment === 'negative'
+                      ? (lang === 'ar' ? 'سلبي' : 'Negative')
+                      : (lang === 'ar' ? 'محايد' : 'Neutral')}{' '}
+                    ({Math.round(liveDraftAnalysis.confidence * 100)}%)
+                  </span>
+                  {liveDraftAnalysis.detectedVibes.length > 0 && (
+                    <VibeBadges vibes={liveDraftAnalysis.detectedVibes} lang={lang} max={4} size="xs" />
+                  )}
+                  <span className="text-[10px] text-slate-400 ms-auto">{liveDraftAnalysis.latencyMs}ms</span>
+                </div>
+              )}
+
+              {/* Optional Vibe Tags Selector (up to 3) */}
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold text-slate-500 block">
+                  {lang === 'ar'
+                    ? `اختر حتى 3 أجواء تناسب المكان (${reviewVibes.length}/3):`
+                    : `Tag up to 3 vibes (${reviewVibes.length}/3):`}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {OFFICIAL_VIBES.map((v) => {
+                    const selected = reviewVibes.includes(v.id);
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => toggleDraftVibe(v.id)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                          selected
+                            ? v.activeBgClass
+                            : `${v.bgClass} ${v.textClass} ${v.borderClass} opacity-75 hover:opacity-100`
+                        }`}
+                      >
+                        {lang === 'ar' ? v.shortAr : v.shortEn}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {reviewError && (
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                  {reviewError}
+                </div>
+              )}
+              {reviewSuccess && (
+                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                  {reviewSuccess}
+                </div>
+              )}
+
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={reviewSubmitting || reviewText.trim().length < 10}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#032733] hover:bg-[#f0644b] text-white text-xs font-extrabold transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  <Send className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                  <span>
+                    {reviewSubmitting
+                      ? (lang === 'ar' ? 'جاري النشر...' : 'Submitting...')
+                      : (lang === 'ar' ? 'نشر التقييم' : 'Post Review')}
+                  </span>
+                </button>
+              </div>
+            </form>
+
+            {/* Reviews List */}
+            {reviewsLoading ? (
+              <p className="text-xs text-slate-400 text-center py-4">
+                {lang === 'ar' ? 'جاري تحميل آراء الزوار...' : 'Loading visitor reviews...'}
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {placeReviews.map((rev) => {
+                  const analysis = rev.mlAnalysis || analyzeReview(rev.text || '');
+                  return (
+                    <div key={rev.id} className="p-4 rounded-2xl bg-[#FAF8F5] border border-slate-200/70 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-full bg-[#032733] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                            {(rev.author || 'H')[0].toUpperCase()}
+                          </div>
+                          <div>
+                            <p className="text-xs font-extrabold text-[#032733]">{rev.author}</p>
+                            <p className="text-[10px] text-slate-400">{rev.origin || 'Hurghada'}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-0.5">
+                            {[...Array(Math.min(5, Math.max(1, Number(rev.rating) || 5)))].map((_, idx) => (
+                              <Star key={idx} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            ))}
+                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                              analysis.sentiment === 'positive'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : analysis.sentiment === 'negative'
+                                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                            }`}
+                          >
+                            {analysis.sentiment === 'positive' ? (
+                              <CheckCircle2 className="w-2.5 h-2.5" />
+                            ) : analysis.sentiment === 'negative' ? (
+                              <AlertTriangle className="w-2.5 h-2.5" />
+                            ) : (
+                              <MinusCircle className="w-2.5 h-2.5" />
+                            )}
+                            <span>
+                              {analysis.sentiment === 'positive'
+                                ? (lang === 'ar' ? 'إيجابي' : 'Positive')
+                                : analysis.sentiment === 'negative'
+                                ? (lang === 'ar' ? 'سلبي' : 'Negative')
+                                : (lang === 'ar' ? 'محايد' : 'Neutral')}
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{rev.text}</p>
+
+                      <VibeBadges
+                        vibes={[...(rev.vibes || []), ...(analysis.detectedVibes || [])]}
+                        lang={lang}
+                        max={4}
+                        size="xs"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Similar Places by Vibe (Model 2 Cosine KNN) */}
+          {similarPlaces.length > 0 && (
+            <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 space-y-5 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#032733] flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-[#f0644b]" />
+                    <span>{lang === 'ar' ? 'أماكن مشابهة بنفس الأجواء (AI Cosine KNN)' : 'Similar Places by Vibe (AI Cosine KNN)'}</span>
+                  </h3>
+                  <p className="text-xs text-[#5d737a] mt-0.5">
+                    {lang === 'ar'
+                      ? 'تم اختيارها تلقائياً بناءً على تشابه الأجواء والتصنيف ونطاق السعر.'
+                      : 'Automatically matched by vibe vector similarity, category, and price profile.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {similarPlaces.map((sim) => (
+                  <Link
+                    key={sim.id}
+                    to={`/place/${sim.id}`}
+                    className="flex gap-3 p-3 rounded-2xl bg-[#FAF8F5] border border-slate-200/80 hover:border-[#f0644b] hover:shadow-md transition-all group"
+                  >
+                    <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-slate-200">
+                      <img
+                        src={sim.image}
+                        alt={lang === 'ar' ? sim.nameAr : sim.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                      <span className="absolute top-1 start-1 px-1.5 py-0.5 rounded-md bg-[#032733]/90 text-amber-300 text-[10px] font-black">
+                        {sim.similarityScore}%
+                      </span>
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <h4 className="font-extrabold text-sm text-[#032733] group-hover:text-[#f0644b] transition-colors truncate">
+                        {lang === 'ar' ? sim.nameAr : sim.name}
+                      </h4>
+                      <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                        <span className="flex items-center gap-0.5 font-bold text-amber-600">
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          {sim.rating}
+                        </span>
+                        <span>•</span>
+                        <span className="font-bold text-[#07384a] truncate">
+                          {lang === 'ar' ? sim.priceAr : sim.priceEn}
+                        </span>
+                      </div>
+                      <VibeBadges vibes={sim.vibes} lang={lang} max={2} size="xs" />
+                      <div className="flex items-center justify-between pt-0.5">
+                        {sim.priceEvaluation && <PriceValueBadge evaluation={sim.priceEvaluation} lang={lang} compact />}
+                        <ArrowRight className={`w-3.5 h-3.5 text-[#f0644b] ${isRtl ? 'rotate-180' : ''}`} />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
         </div>
 

@@ -1,0 +1,917 @@
+{
+  "version": "2.0.0",
+  "trainedAt": "2026-12-29T04:11:13.335Z",
+  "trainingDurationMs": 2806,
+  "datasetSummary": {
+    "placesCount": 75,
+    "reviewsCount": 2047,
+    "conversationalQueriesCount": 633,
+    "officialVibesCount": 10,
+    "intentClassesCount": 10
+  },
+  "model1_reviews": {
+    "splitSizes": {
+      "train": 1431,
+      "val": 305,
+      "test": 311
+    },
+    "vocabSize": 2200,
+    "bestLambda": 0.0001,
+    "sentimentVal": {
+      "accuracy": 0.9148,
+      "macroF1": 0.9231,
+      "weightedF1": 0.914,
+      "perClass": {
+        "negative": {
+          "precision": 0.8765,
+          "recall": 0.8161,
+          "f1": 0.8452,
+          "support": 87
+        },
+        "neutral": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 50
+        },
+        "positive": {
+          "precision": 0.908,
+          "recall": 0.9405,
+          "f1": 0.924,
+          "support": 168
+        }
+      },
+      "confusionMatrix": [
+        [
+          71,
+          0,
+          16
+        ],
+        [
+          0,
+          50,
+          0
+        ],
+        [
+          10,
+          0,
+          158
+        ]
+      ]
+    },
+    "sentimentTest": {
+      "accuracy": 0.9453,
+      "macroF1": 0.9524,
+      "weightedF1": 0.9458,
+      "perClass": {
+        "negative": {
+          "precision": 0.875,
+          "recall": 0.9438,
+          "f1": 0.9081,
+          "support": 89
+        },
+        "neutral": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 52
+        },
+        "positive": {
+          "precision": 0.9693,
+          "recall": 0.9294,
+          "f1": 0.9489,
+          "support": 170
+        }
+      },
+      "confusionMatrix": [
+        [
+          84,
+          0,
+          5
+        ],
+        [
+          0,
+          52,
+          0
+        ],
+        [
+          12,
+          0,
+          158
+        ]
+      ]
+    },
+    "vibesTest": {
+      "microPrecision": 0.8994,
+      "microRecall": 0.8287,
+      "microF1": 0.8626,
+      "macroF1": 0.8365,
+      "hammingAccuracy": 0.9698,
+      "perVibe": {
+        "quiet": {
+          "precision": 0.9394,
+          "recall": 0.8378,
+          "f1": 0.8857,
+          "threshold": 0.63,
+          "support": 37
+        },
+        "romantic": {
+          "precision": 0.6667,
+          "recall": 0.75,
+          "f1": 0.7059,
+          "threshold": 0.6,
+          "support": 16
+        },
+        "family": {
+          "precision": 1,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "threshold": 0.45,
+          "support": 48
+        },
+        "party": {
+          "precision": 0.9091,
+          "recall": 0.8,
+          "f1": 0.8511,
+          "threshold": 0.3,
+          "support": 25
+        },
+        "luxury": {
+          "precision": 0.6667,
+          "recall": 0.75,
+          "f1": 0.7059,
+          "threshold": 0.48,
+          "support": 16
+        },
+        "budget": {
+          "precision": 0.8421,
+          "recall": 0.8205,
+          "f1": 0.8312,
+          "threshold": 0.3,
+          "support": 39
+        },
+        "beachfront": {
+          "precision": 0.8788,
+          "recall": 0.8788,
+          "f1": 0.8788,
+          "threshold": 0.36,
+          "support": 66
+        },
+        "adventure": {
+          "precision": 0.9756,
+          "recall": 0.8163,
+          "f1": 0.8889,
+          "threshold": 0.33,
+          "support": 49
+        },
+        "seafood": {
+          "precision": 0.8462,
+          "recall": 0.7333,
+          "f1": 0.7857,
+          "threshold": 0.3,
+          "support": 15
+        },
+        "instagrammable": {
+          "precision": 1,
+          "recall": 0.7778,
+          "f1": 0.875,
+          "threshold": 0.45,
+          "support": 45
+        }
+      }
+    }
+  },
+  "model1c_intent_exclusions": {
+    "splitSizes": {
+      "train": 471,
+      "test": 162
+    },
+    "vocabSize": 1650,
+    "intentTest": {
+      "accuracy": 0.8272,
+      "macroF1": 0.7367,
+      "weightedF1": 0.8038,
+      "perClass": {
+        "greeting": {
+          "precision": 0.8889,
+          "recall": 0.5,
+          "f1": 0.64,
+          "support": 16
+        },
+        "adults_only": {
+          "precision": 0.9677,
+          "recall": 1,
+          "f1": 0.9836,
+          "support": 30
+        },
+        "recommend": {
+          "precision": 0.7759,
+          "recall": 1,
+          "f1": 0.8738,
+          "support": 45
+        },
+        "itinerary_plan": {
+          "precision": 0.8,
+          "recall": 0.8889,
+          "f1": 0.8421,
+          "support": 9
+        },
+        "budget_value": {
+          "precision": 1,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "support": 9
+        },
+        "non_swimmer": {
+          "precision": 0.8889,
+          "recall": 1,
+          "f1": 0.9412,
+          "support": 8
+        },
+        "place_info": {
+          "precision": 0.8,
+          "recall": 1,
+          "f1": 0.8889,
+          "support": 16
+        },
+        "booking_help": {
+          "precision": 0.6667,
+          "recall": 0.4444,
+          "f1": 0.5333,
+          "support": 9
+        },
+        "thanks_bye": {
+          "precision": 0.7692,
+          "recall": 0.8333,
+          "f1": 0.8,
+          "support": 12
+        },
+        "off_topic": {
+          "precision": 0.6667,
+          "recall": 0.25,
+          "f1": 0.3636,
+          "support": 8
+        }
+      },
+      "confusionMatrix": [
+        [
+          8,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "exclusionsTest": {
+      "microPrecision": 1,
+      "microRecall": 0.9259,
+      "microF1": 0.9615,
+      "perVibe": {
+        "family": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "trainPositives": 90,
+          "testSupport": 31
+        },
+        "party": {
+          "precision": 1,
+          "recall": 0.8889,
+          "f1": 0.9412,
+          "trainPositives": 36,
+          "testSupport": 9
+        },
+        "luxury": {
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "trainPositives": 11,
+          "testSupport": 6
+        },
+        "budget": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "trainPositives": 7,
+          "testSupport": 1
+        },
+        "beachfront": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "trainPositives": 2,
+          "testSupport": 0
+        },
+        "adventure": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "trainPositives": 14,
+          "testSupport": 1
+        },
+        "seafood": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "trainPositives": 14,
+          "testSupport": 6
+        }
+      }
+    }
+  },
+  "academic_ar_en_benchmark": {
+    "ar": {
+      "beforeCleanCount": 342,
+      "cleanBinaryCount": 342,
+      "classCounts": {
+        "negative": 151,
+        "positive": 191
+      },
+      "splitSizes": {
+        "train": 219,
+        "val": 55,
+        "test": 68
+      },
+      "disjointVerified": true,
+      "wordVocabSize": 3821,
+      "validationResults": [
+        {
+          "model": "Dummy",
+          "accuracy": 0.5636,
+          "macroF1": 0.3605
+        },
+        {
+          "model": "Naive Bayes",
+          "accuracy": 0.7091,
+          "macroF1": 0.6784
+        },
+        {
+          "model": "Logistic Regression",
+          "accuracy": 0.7636,
+          "macroF1": 0.7473
+        },
+        {
+          "model": "Linear SVM",
+          "accuracy": 0.7636,
+          "macroF1": 0.7518
+        }
+      ],
+      "selectedModel": "Linear SVM",
+      "charWbExperimentVal": {
+        "wordValAcc": 0.7636,
+        "wordValMacroF1": 0.7518,
+        "charWbValAcc": 0.7636,
+        "charWbValMacroF1": 0.7418
+      },
+      "finalTest": {
+        "accuracy": 0.7647,
+        "macroF1": 0.7595,
+        "weightedF1": 0.7637,
+        "perClass": {
+          "Negative": {
+            "precision": 0.75,
+            "recall": 0.7,
+            "f1": 0.7241,
+            "support": 30
+          },
+          "Positive": {
+            "precision": 0.775,
+            "recall": 0.8158,
+            "f1": 0.7949,
+            "support": 38
+          }
+        },
+        "confusionMatrix": [
+          [
+            21,
+            9
+          ],
+          [
+            7,
+            31
+          ]
+        ]
+      },
+      "sampleMistakes": [
+        {
+          "split": "test",
+          "text": "شاطئ خاص بطول كيلومتر تقريبا، دايما فيه شيزلونجات فاضية ومناشف نضيفة.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "أول ما وصلنا اتخضينا من بساطة المدخل، بس لما دخلنا لقينا الشاطئ جنة والناس في قمة الذوق!",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Mixed opinion / contrast clause (رأي مختلط مع استدراك)"
+        },
+        {
+          "split": "test",
+          "text": "غرف بسيطة بدون بهرجة فاضية، لكن التكييف شغال والملايات بتلمع والسعر مش موجود في حتة تانية.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Mixed opinion / contrast clause (رأي مختلط مع استدراك)"
+        },
+        {
+          "split": "test",
+          "text": "مفيش أي رقابة على الشاطئ والمراكب بتعدي قريب جدا من الناس اللي بتعوم.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Negation / reversed polarity (النفي وتغيير القطبية)"
+        },
+        {
+          "split": "test",
+          "text": "الفراخ كانت ريحتها مش طبيعية، واضح إن التخزين في المطبخ سيئ.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Negation / reversed polarity (النفي وتغيير القطبية)"
+        },
+        {
+          "split": "test",
+          "text": "البار بيستغل الزباين وأسعار المية المعدنية أربعة أضعاف الطبيعي، استغلال صريح.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "البيتش باجي كان قديم وفرامله ضعيفة جدا، كنت هعمل حادثة في الرملة!",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "المكان شيك والمزيكا حلوة، بس في الآخر إحنا جايين ناكل سي فود مش ناكل تجميد ملوش طعم.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Mixed opinion / contrast clause (رأي مختلط مع استدراك)"
+        }
+      ]
+    },
+    "en": {
+      "beforeCleanCount": 296,
+      "cleanBinaryCount": 296,
+      "classCounts": {
+        "negative": 134,
+        "positive": 162
+      },
+      "splitSizes": {
+        "train": 190,
+        "val": 47,
+        "test": 59
+      },
+      "disjointVerified": true,
+      "wordVocabSize": 3637,
+      "validationResults": [
+        {
+          "model": "Dummy",
+          "accuracy": 0.5532,
+          "macroF1": 0.3562
+        },
+        {
+          "model": "Naive Bayes",
+          "accuracy": 0.6596,
+          "macroF1": 0.5931
+        },
+        {
+          "model": "Logistic Regression",
+          "accuracy": 0.7447,
+          "macroF1": 0.7235
+        },
+        {
+          "model": "Linear SVM",
+          "accuracy": 0.7447,
+          "macroF1": 0.7235
+        }
+      ],
+      "selectedModel": "Logistic Regression",
+      "charWbExperimentVal": {
+        "wordValAcc": 0.7447,
+        "wordValMacroF1": 0.7235,
+        "charWbValAcc": 0.8511,
+        "charWbValMacroF1": 0.8466
+      },
+      "finalTest": {
+        "accuracy": 0.7627,
+        "macroF1": 0.7571,
+        "weightedF1": 0.7602,
+        "perClass": {
+          "Negative": {
+            "precision": 0.7826,
+            "recall": 0.6667,
+            "f1": 0.72,
+            "support": 27
+          },
+          "Positive": {
+            "precision": 0.75,
+            "recall": 0.8438,
+            "f1": 0.7941,
+            "support": 32
+          }
+        },
+        "confusionMatrix": [
+          [
+            18,
+            9
+          ],
+          [
+            5,
+            27
+          ]
+        ]
+      },
+      "sampleMistakes": [
+        {
+          "split": "test",
+          "text": "Freshly carved chicken shawarma and crisp falafel wraps for pocket change—clean kitchen and quick staff.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "Peaceful shaded courtyard off the promenade where you can sip iced latte without noisy street crowds.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Negation / reversed polarity (النفي وتغيير القطبية)"
+        },
+        {
+          "split": "test",
+          "text": "Scratched foggy submarine windows obscured the reef so badly we barely saw two fish.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "Short focused menu without fifty pages of fluff, and both mains we ordered were culinary perfection.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Negation / reversed polarity (النفي وتغيير القطبية)"
+        },
+        {
+          "split": "test",
+          "text": "Stylish harbor ambiance and pleasant music, shame the actual seafood tasted frozen and bland.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Mixed opinion / contrast clause (رأي مختلط مع استدراك)"
+        },
+        {
+          "split": "test",
+          "text": "Cloudy swimming pool smelled heavily of neglect; refused to let our kids jump in.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "Service took twenty minutes since they grill everything to order, and one bite of that shrimp proved why.",
+          "actual": "Positive",
+          "predicted": "Negative",
+          "likelyReason": "Colloquial dialect / rare domain vocabulary (لهجة عامية أو مفردات نادرة)"
+        },
+        {
+          "split": "test",
+          "text": "Comfy beds and clean linens, yet the thumping nightclub directly underneath meant zero sleep until 3 AM.",
+          "actual": "Negative",
+          "predicted": "Positive",
+          "likelyReason": "Mixed opinion / contrast clause (رأي مختلط مع استدراك)"
+        }
+      ]
+    }
+  },
+  "model2_recommender": {
+    "numPlacesIndexed": 75,
+    "placeVocabSize": 1500,
+    "kmeans": {
+      "k": 6,
+      "inertia": 25.0719,
+      "silhouetteScore": 0.1801,
+      "clusters": [
+        {
+          "id": 0,
+          "nameAr": "مغامرات الغوص والرحلات والسفاري",
+          "nameEn": "Red Sea Adventures & Excursions",
+          "topCategory": "activities",
+          "topVibes": [
+            "adventure",
+            "instagrammable",
+            "beachfront"
+          ],
+          "avgPrice": 2694,
+          "count": 16
+        },
+        {
+          "id": 1,
+          "nameAr": "إقامات وشاليهات عائلية شاطئية",
+          "nameEn": "Family Beach Stays & Chalets",
+          "topCategory": "chalets",
+          "topVibes": [
+            "beachfront",
+            "family",
+            "quiet"
+          ],
+          "avgPrice": 2734,
+          "count": 20
+        },
+        {
+          "id": 2,
+          "nameAr": "مطاعم وكافيهات اقتصادية وعائلية",
+          "nameEn": "Casual & Budget-Friendly Dining",
+          "topCategory": "restaurants",
+          "topVibes": [
+            "budget",
+            "family",
+            "beachfront"
+          ],
+          "avgPrice": 356,
+          "count": 8
+        },
+        {
+          "id": 3,
+          "nameAr": "مطاعم ولاونجات المارينا والسهرات",
+          "nameEn": "Marina Dining & Nightlife",
+          "topCategory": "restaurants",
+          "topVibes": [
+            "instagrammable",
+            "beachfront",
+            "party"
+          ],
+          "avgPrice": 856,
+          "count": 9
+        },
+        {
+          "id": 4,
+          "nameAr": "منتجعات وشاليهات الفخامة والهدوء",
+          "nameEn": "Luxury Coastal Retreats",
+          "topCategory": "hotels",
+          "topVibes": [
+            "luxury",
+            "romantic",
+            "quiet"
+          ],
+          "avgPrice": 4997,
+          "count": 11
+        },
+        {
+          "id": 5,
+          "nameAr": "شواطئ ونوادي البحر الأحمر",
+          "nameEn": "Red Sea Beaches & Day Clubs",
+          "topCategory": "beaches",
+          "topVibes": [
+            "beachfront",
+            "budget",
+            "family"
+          ],
+          "avgPrice": 200,
+          "count": 11
+        }
+      ]
+    },
+    "ranker": {
+      "trainQueries": 71,
+      "testQueries": 34,
+      "trainingPairs": 39520,
+      "featureWeights": {
+        "categoryMatch": 0.3038,
+        "budgetFit": 0.1758,
+        "vibeOverlap": 0.1987,
+        "textCosine": 0.0431,
+        "areaMatch": 0.0671,
+        "ratingNorm": 0.0555,
+        "valueNorm": 0.0201,
+        "exclusionCompliance": 0.1358
+      },
+      "baselineTestMetrics": {
+        "precisionAt5": 0.0529,
+        "ndcgAt5": 0.0372,
+        "mrr": 0.1381
+      },
+      "learnedTestMetrics": {
+        "precisionAt5": 0.9647,
+        "ndcgAt5": 0.9794,
+        "mrr": 1
+      }
+    }
+  },
+  "model3_price": {
+    "datasetSize": 75,
+    "cvFolds": 5,
+    "selectedModel": "ridge_gbdt_ensemble",
+    "bestRidgeAlpha": 0.25,
+    "cvComparison": {
+      "ridge": {
+        "r2Log": 0.8854,
+        "r2Egp": 0.6094,
+        "maeEgp": 720,
+        "medianAeEgp": 317,
+        "mapePct": 31.89
+      },
+      "random_forest": {
+        "r2Log": 0.7686,
+        "r2Egp": 0.4718,
+        "maeEgp": 932,
+        "medianAeEgp": 446,
+        "mapePct": 48.3
+      },
+      "gbdt": {
+        "r2Log": 0.8578,
+        "r2Egp": 0.5987,
+        "maeEgp": 770,
+        "medianAeEgp": 327,
+        "mapePct": 34.69
+      },
+      "ridge_gbdt_ensemble": {
+        "r2Log": 0.8875,
+        "r2Egp": 0.665,
+        "maeEgp": 690,
+        "medianAeEgp": 207,
+        "mapePct": 31.08
+      }
+    },
+    "labelDistribution": {
+      "great_value": 13,
+      "fair_price": 52,
+      "premium": 10
+    },
+    "topFeatureImportances": [
+      {
+        "feature": "cat:beaches",
+        "importance": 0.4007,
+        "ridgeWeight": -1.5023
+      },
+      {
+        "feature": "cat:restaurants",
+        "importance": 0.2474,
+        "ridgeWeight": -0.8999
+      },
+      {
+        "feature": "cat:hotels",
+        "importance": 0.1411,
+        "ridgeWeight": 1.0895
+      },
+      {
+        "feature": "cat:chalets",
+        "importance": 0.1076,
+        "ridgeWeight": 0.8728
+      },
+      {
+        "feature": "signal:private_charter_multiday",
+        "importance": 0.0346,
+        "ridgeWeight": 0.7692
+      },
+      {
+        "feature": "area:Luxor_Cairo",
+        "importance": 0.0204,
+        "ridgeWeight": 0.4966
+      },
+      {
+        "feature": "vibe:luxury",
+        "importance": 0.0198,
+        "ridgeWeight": 0.2382
+      },
+      {
+        "feature": "vibe:budget",
+        "importance": 0.0196,
+        "ridgeWeight": -0.3157
+      },
+      {
+        "feature": "log_reviews",
+        "importance": 0.0125,
+        "ridgeWeight": -0.4634
+      },
+      {
+        "feature": "vibe:quiet",
+        "importance": 0.0089,
+        "ridgeWeight": -0.212
+      },
+      {
+        "feature": "cat:activities",
+        "importance": 0.0062,
+        "ridgeWeight": 0.248
+      },
+      {
+        "feature": "norm_rating",
+        "importance": 0.0047,
+        "ridgeWeight": 0.1164
+      }
+    ]
+  }
+}
