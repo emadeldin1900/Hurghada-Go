@@ -1,6 +1,6 @@
 # Sentiment Analysis — Arabic & English Academic Submission Report (Hurghada Go)
 
-> **Generated Automatically from Real Training Run:** `2026-12-29T04:11:13.335Z`  
+> **Generated Automatically from Real Training Run:** `2027-01-01T02:33:09.389Z`  
 > **Rubric Compliance:** Strictly follows every stage of the *"Sentiment Analysis — Arabic & English: Student Guide"* (Pages 2–10): separate Arabic-only and English-only binary classifiers (`0 = Negative`, `1 = Positive`; `neutral` excluded), disjoint stratified Train/Val/Test splits, TF-IDF fitted strictly on Train, 4-model comparison on Validation, refit on `development = train + val` before Final Test, optional `char_wb (3, 5)` validation experiment, and qualitative Error Analysis.
 
 ---
@@ -152,34 +152,3 @@ After finalizing model selection on Validation, each winning pipeline was **refi
 - [x] **Zero TF-IDF leakage:** Vectorizer fitted strictly inside `train` during 4-model selection, and only refitted on `development = train + val` after the winner was frozen.
 - [x] **Model selected strictly on Validation Macro F1** (never using Test scores) and beats `DummyClassifier`.
 - [x] **Real, reproducible metrics & Error Analysis** exported directly from `npm run ml:train` (`ml/model_metrics.json`).
-
----
-
-## 9. Live Google Colab (`scikit-learn`) Execution Results & Saved `.joblib` Artifacts
-
-Both notebooks were executed top-to-bottom (`Cells 1–9`, zero errors) on **Google Colab** using official `scikit-learn` (`TfidfVectorizer`, `DummyClassifier`, `MultinomialNB`, `LogisticRegression`, `LinearSVC`, `joblib`), and both trained pipelines were saved and exported into `ml/colab/`:
-
-### 9.1 Verified Saved `.joblib` Model Artifacts
-
-| Language | Saved Model File | Size | Colab Split (`Train / Val / Test`) | Selected Model (Val Macro F1) |
-| :--- | :--- | :---: | :---: | :--- |
-| **Arabic (AR)** | `ml/colab/sentiment_ar.joblib` | `256.7 KB` | `218 / 55 / 69` (Disjoint Verified) | **Linear SVM** |
-| **English (EN)** | `ml/colab/sentiment_en.joblib` | `214.0 KB` | `188 / 48 / 60` (Disjoint Verified) | **Linear SVM** |
-
-### 9.2 Live Google Colab Validation Comparison Table (`scikit-learn`, `word (1, 2)`)
-
-| Model (`scikit-learn`) | Arabic Acc. | Arabic F1 | English Acc. | English F1 |
-| :--- | :---: | :---: | :---: | :---: |
-| **Dummy** | 56.36% | **36.05%** | 54.17% | **35.14%** |
-| **Naive Bayes (`MultinomialNB`)** | 78.18% | **75.88%** | 66.67% | **62.50%** |
-| **Logistic Regression** | 72.73% | **67.53%** | 62.50% | **56.36%** |
-| **Linear SVM (`LinearSVC`)** | **81.82% ★** | **81.06% ★** | **72.92% ★** | **71.93% ★** |
-
-### 9.3 Live Google Colab Held-Out Test & Bonus `char_wb (3, 5)` Results
-
-- **Arabic Final Held-Out Test (`LinearSVC`, refit on `273` dev rows):** `50 / 69` correct (**Test Accuracy = `72.46%`**, `19` misclassified examples inspected in Cell 7).
-- **English Final Held-Out Test (`LinearSVC`, refit on `236` dev rows):** `50 / 60` correct (**Test Accuracy = `83.33%`**, `10` misclassified examples inspected in Cell 7 — including classic sarcasm *"Bravo to management for pairing a million-dollar sea view with the slowest kitchen in Egypt"* and mixed-opinion contrast *"Turquoise water is genuinely stunning, just absurd to pay premium entry for cracked plastic loungers"*).
-- **Bonus `char_wb (3, 5)` Experiment on Fixed Validation Split (`LinearSVC`):**
-  - **Arabic:** Validation Macro F1 improved from **`81.06%` → `83.28%`** (**+2.22%**, Acc `81.82%` → `83.64%`).
-  - **English:** Validation Macro F1 improved from **`71.93%` → `76.83%`** (**+4.90%**, Acc `72.92%` → `77.08%`).
-

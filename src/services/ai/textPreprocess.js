@@ -149,6 +149,41 @@ const DIALECT_STEM_MAP = {
     'shokran': 'شكرا',
     'ezayak': 'ازيك',
     'ahlan': 'اهلا',
+    // Franco-Arab & Egyptian Booking Vocabulary
+    'a7gez': 'احجز',
+    'a7gezly': 'احجز',
+    '7agz': 'حجز',
+    'alghy': 'الغاء',
+    'elgha2': 'الغاء',
+    'a2agel': 'تاجيل',
+    'a3adel': 'تعديل',
+    'daf3': 'دفع',
+    'adfa3': 'دفع',
+    '3arbon': 'عربون',
+    'bokra': 'بكره',
+    'tawseel': 'توصيل',
+    'matar': 'مطار',
+    'afrad': 'افراد',
+    'ash5as': 'افراد',
+    'layaly': 'ليالي',
+    'dareeba': 'ضريبه',
+    'khosomat': 'خصم',
+    'masmoo7': 'مسموح',
+    '2asemet': 'قسيمه',
+    'gawaz': 'زواج',
+    'kelab': 'حيوانات',
+    'اكنسل': 'الغاء',
+    'كنسل': 'الغاء',
+    'تكنسل': 'الغاء',
+    'الغي': 'الغاء',
+    'لغيت': 'الغاء',
+    'اجل': 'تاجيل',
+    'ااجل': 'تاجيل',
+    'تغيير': 'تعديل',
+    'اغير': 'تعديل',
+    'اعدل': 'تعديل',
+    'احجزلي': 'احجز',
+    'احجز': 'حجز',
 };
 
 /**
@@ -238,7 +273,29 @@ export function normalizeText(rawText) {
         .replace(/(^|\s)(حساسيه|حساسية)\s+(من\s+)?(السمك|سمك|السي\s+فود|سي\s+فود|الجمبري|المأكولات\s+البحريه|الماكولات\s+البحريه)(?=\s|$)/g, '$1بدون سي فود سمك')
         .replace(/\b(seafood|fish|shellfish|shrimp)\s+allerg(y|ic)\b/g, 'without seafood fish')
         .replace(/(^|\s)(مبعرفش|مش\s+بعرف|ما\s+بعرف|مبتعرفش|مبيعرفش|لا\s+اعرف|لا\s+اجيد)\s+(اعوم|يعوم|تعوم|السباحه|سباحه)(?=\s|$)/g, '$1بدون سباحه')
-        .replace(/\b(cant\s+swim|cannot\s+swim|dont\s+know\s+how\s+to\s+swim|non\s*[- ]?\s*swimmer)\b/g, 'without swimming');
+        .replace(/\b(cant\s+swim|cannot\s+swim|dont\s+know\s+how\s+to\s+swim|non\s*[- ]?\s*swimmer)\b/g, 'without swimming')
+        // Booking, Check-in, Meal Boards, Payment & Policy Compound Idioms (AR + EN + Franco)
+        .replace(/(^|\s)(ال)?(تشيك|شيك)\s+ان(?=\s|$)/g, '$1checkin')
+        .replace(/(^|\s)(ال)?(تشيك|شيك)\s+اوت(?=\s|$)/g, '$1checkout')
+        .replace(/\bcheck\s*[- ]?\s*in\b/g, 'checkin')
+        .replace(/\bcheck\s*[- ]?\s*out\b/g, 'checkout')
+        .replace(/(^|\s)(ال)?داي\s+يوز(?=\s|$)/g, '$1dayuse')
+        .replace(/\bday\s*[- ]?\s*use\b/g, 'dayuse')
+        .replace(/(^|\s)(ال)?(اول\s+انكلوس[يف]+|اوبن\s+بوفيه|شامل\s+كل\s+حاجه|شامله\s+كل\s+شيء)(?=\s|$)/g, '$1all_inclusive')
+        .replace(/\ball\s*[- ]?\s*inclusive\b/g, 'all_inclusive')
+        .replace(/(^|\s)(ال)?(هاف\s+بورد|نصف\s+اقامه)(?=\s|$)/g, '$1half_board')
+        .replace(/\bhalf\s*[- ]?\s*board\b/g, 'half_board')
+        .replace(/(^|\s)(بال|ب|ال)?انستا\s*باي(?=\s|$)/g, '$1instapay')
+        .replace(/(^|\s)(ب|ال)?فودافون\s+كاش(?=\s|$)/g, '$1vodafone_cash')
+        .replace(/\bvodafone\s+cash\b/g, 'vodafone_cash')
+        .replace(/(^|\s)(كاش\s+عند\s+الوصول|الدفع\s+عند\s+الوصول)(?=\s|$)/g, '$1cash_on_arrival')
+        .replace(/\b(cash|pay)\s+on\s+arrival\b/g, 'cash_on_arrival')
+        .replace(/(^|\s)(ال)?(قسيمه|عقد)\s+(ال)?(جواز|زواج)(?=\s|$)/g, '$1marriage_cert')
+        .replace(/\bmarriage\s+certificate\b/g, 'marriage_cert')
+        .replace(/(^|\s)(ال)?(مايوه\s+(ال)?شرعي|بوركيني)(?=\s|$)/g, '$1burkini')
+        .replace(/\b(modest\s+swimwear|burkini)\b/g, 'burkini')
+        .replace(/(^|\s)(و)?(ال)?حيوانات\s+(ال)?اليفه(?=\s|$)/g, '$1pets')
+        .replace(/\bno\s*[- ]?\s*show\b/g, 'no_show');
 
     // Replace punctuation with clause separators so negation resets cleanly across sentences
     text = text.replace(/[.,!?;:،؛\n\r]+/g, ' __SEP__ ');

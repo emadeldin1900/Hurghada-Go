@@ -39,6 +39,11 @@ const INTENT_CLASSES = [
     'budget_value',
     'non_swimmer',
     'place_info',
+    'booking_create',
+    'booking_modify_cancel',
+    'booking_payment',
+    'booking_policies',
+    'booking_logistics',
     'booking_help',
     'thanks_bye',
     'off_topic',
@@ -1027,7 +1032,7 @@ function trainModel1Reviews(reviews) {
 // Trained 100% from scratch on Egyptian Arabic + MSA + English + Franco-Arab
 // =========================================================================
 function trainModel1CIntentAndExclusions(queryRows) {
-    console.log('\n🗣️ [Model 1C] Training 10-Class Conversational Intent & Exclusion Vibe Classifier...');
+    console.log(`\n🗣️ [Model 1C] Training ${INTENT_CLASSES.length}-Class Conversational Intent & Exclusion Vibe Classifier...`);
     const rng = createRng(919293);
 
     // Stratified 75% Train / 25% Held-Out Test split by intent class
@@ -1048,7 +1053,7 @@ function trainModel1CIntentAndExclusions(queryRows) {
     // Fit dedicated conversational TF-IDF strictly on Train queries (zero leakage!)
     const { vocab, idf, vocabSize } = fitTfidf(
         trainRows.map((r) => r.text),
-        { minDf: 1, maxVocab: 1650 }
+        { minDf: 1, maxVocab: 2400 }
     );
 
     const XTrain = trainRows.map((r) => vectorizeSparse(r.text, vocab, idf));
@@ -1063,9 +1068,9 @@ function trainModel1CIntentAndExclusions(queryRows) {
     const classWeights = counts.map((cnt) => Math.min(3.5, Math.sqrt(total / (INTENT_CLASSES.length * Math.max(1, cnt)))));
 
     const intentModel = trainSoftmaxClassifier(XTrain, yTrainIntent, INTENT_CLASSES.length, vocabSize, {
-        epochs: 42,
+        epochs: 48,
         lr: 0.78,
-        lambda: 1.5e-4,
+        lambda: 1.4e-4,
         classWeights,
         seed: 707,
     });
@@ -1079,7 +1084,7 @@ function trainModel1CIntentAndExclusions(queryRows) {
 
     const testPreds = XTest.map((v) => predictSoftmax(deployedIntent, v).pred);
     const intentEval = evaluateMulticlass(yTestIntent, testPreds, INTENT_CLASSES);
-    console.log(`   10-Class Intent Held-Out Test (${testRows.length} queries): Acc=${intentEval.accuracy}, Macro F1=${intentEval.macroF1}`);
+    console.log(`   ${INTENT_CLASSES.length}-Class Intent Held-Out Test (${testRows.length} queries): Acc=${intentEval.accuracy}, Macro F1=${intentEval.macroF1}`);
 
     // Train Multi-Label Exclusion Vibe Classifiers (for every vibe that has exclusion examples)
     const exclModelsExport = {};

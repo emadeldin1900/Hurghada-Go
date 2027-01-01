@@ -291,31 +291,71 @@ export function extractTripMeta(text = '') {
     const norm = normalizeText(text);
     let days = null;
     let guests = null;
+    let children = 0;
+    let bookingDate = null;
+    let bookingTime = null;
+    let mealBoard = null;
 
-    // Days
-    const dayDigit = norm.match(/(\d)\s*(ايام|يوم|ليالي|ليله|days?|nights?)/);
-    if (dayDigit) days = Math.min(7, Math.max(1, parseInt(dayDigit[1], 10)));
-    else if (/(يومين|ليلتين|ويك اند|weekend|two days)/.test(norm)) days = 2;
-    else if (/(ثلاثه ايام|تلات ايام|three days)/.test(norm)) days = 3;
-    else if (/(اربع ايام|اربعه ايام|four days)/.test(norm)) days = 4;
-    else if (/(خمس ايام|خمسه ايام|five days)/.test(norm)) days = 5;
+    // Days / Nights (AR + EN + Franco)
+    const dayDigit = norm.match(/(\d)\s*(ايام|يوم|ليالي|ليله|days?|nights?|layaly|leila|ayam)/);
+    if (dayDigit) days = Math.min(14, Math.max(1, parseInt(dayDigit[1], 10)));
+    else if (/(يومين|ليلتين|ويك اند|weekend|two days|two nights|yomein)/.test(norm)) days = 2;
+    else if (/(ثلاثه ايام|تلات ايام|تلات ليالي|ثلاث ليالي|three days|three nights)/.test(norm)) days = 3;
+    else if (/(اربع ايام|اربعه ايام|اربع ليالي|four days|four nights)/.test(norm)) days = 4;
+    else if (/(خمس ايام|خمسه ايام|خمس ليالي|five days|five nights)/.test(norm)) days = 5;
     else if (/(اسبوع|week)/.test(norm)) days = 7;
-    else if (/(يوم كامل|full day|one day)/.test(norm)) days = 1;
+    else if (/(يوم كامل|full day|one day|ليله واحده|one night|1 night)/.test(norm)) days = 1;
 
-    // Guests
-    const guestDigit = norm.match(/(\d{1,2})\s*(افراد|اشخاص|شخص|صحابي|اصحابي|people|guests|friends|adults)/);
+    // Children count (extracted before adult guests)
+    const childDigit = norm.match(/(\d{1,2})\s*(اطفال|طفل|kids?|children)/);
+    if (childDigit && !/(بدون|بلاش|خالي|without|no|free)\s+(\d{1,2}\s*)?(اطفال|kids?|children)/.test(norm)) {
+        children = Math.min(10, parseInt(childDigit[1], 10));
+    } else if (/(طفلين|ولدين|two kids|2 kids|two children)/.test(norm)) {
+        children = 2;
+    } else if (/(طفل واحد|one child|one kid|1 child|1 kid)/.test(norm)) {
+        children = 1;
+    }
+
+    // Guests / Adults (AR + EN + Franco)
+    const guestDigit = norm.match(/(?:ل\s*|l\s+|for\s+)?(\d{1,2})\s*(افراد|اشخاص|شخص|كبار|صحابي|اصحابي|تذاكر|تذكره|people|guests?|friends|adults?|tickets?|persons?|afrad|ash5as|forod)/);
     if (guestDigit) {
         const n = parseInt(guestDigit[1], 10);
         guests = /(صحابي|اصحابي)/.test(guestDigit[2]) && /(انا و|معايا)/.test(norm) ? n + 1 : n;
-    } else if (/(انا وعروستي|انا وخطيبتي|انا ومراتي|انا وصاحبي|شخصين|كابلز|شهر عسل|honeymoon|for two|couple|couples)/.test(norm)) {
+    } else if (/(فردين|شخصين|لشخصين|لفردين|انا وعروستي|انا وخطيبتي|انا ومراتي|انا وصاحبي|كابلز|شهر عسل|honeymoon|for two|for 2|couple|couples)/.test(norm)) {
         guests = 2;
     } else if (/(طفلين والمدام|المدام وطفلين)/.test(norm)) {
         guests = 4;
-    } else if (/(لوحدي|سولو|solo|alone|by myself)/.test(norm)) {
+    } else if (/(لوحدي|سولو|سنجل|solo|alone|by myself|single room|for 1)/.test(norm)) {
         guests = 1;
     }
 
-    return { days, guests };
+    // Booking date phrasing (check explicit weekdays BEFORE ambiguous "غدا" which means lunch in Egyptian Arabic!)
+    const explicitDate = text.match(/\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?)\b/);
+    if (explicitDate) bookingDate = explicitDate[1];
+    else if (/(بكره|bokra|bukra|tomorrow)/.test(norm) || /(^|\s)غداً(?=\s|$)/.test(text)) bookingDate = 'tomorrow';
+    else if (/(الجمعه|friday|el gom3a)/.test(norm)) bookingDate = 'friday';
+    else if (/(السبت|saturday|el sabt)/.test(norm)) bookingDate = 'saturday';
+    else if (/(الخميس|thursday|el khamees)/.test(norm)) bookingDate = 'thursday';
+    else if (/(النهارده|اليوم|الليله|today|tonight)/.test(norm)) bookingDate = 'today';
+    else if (/(الويك اند|ويك اند|weekend)/.test(norm)) bookingDate = 'weekend';
+    else if (/(الاسبوع الجاي|next week)/.test(norm)) bookingDate = 'next_week';
+    else if (/(في العيد|العيد|eid)/.test(norm)) bookingDate = 'eid';
+
+    // Booking time phrasing
+    const explicitTime = text.match(/(?:الساعه|الساعة|ساعه|sa3a|at)\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm|ص|م|صباحا|مساء|بالليل|العصر|الظهر|الضهر)?)|\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+    if (explicitTime) bookingTime = (explicitTime[1] || explicitTime[2] || '').trim();
+    else if (/(وقت الغروب|الغروب|sunset)/.test(norm)) bookingTime = 'sunset';
+    else if (/(الصبح|صباحا|morning)/.test(norm)) bookingTime = 'morning';
+    else if (/(بالليل|مساء|tonight|evening)/.test(norm)) bookingTime = 'evening';
+
+    // Meal board / Day-use
+    if (/(all_inclusive|شامل الاكل|شامل كل)/.test(norm)) mealBoard = 'all_inclusive';
+    else if (/(half_board|فطار وعشا|افطار وعشاء)/.test(norm)) mealBoard = 'half_board';
+    else if (/(فطار فقط|افطار فقط|bed and breakfast|b&b)/.test(norm)) mealBoard = 'breakfast_only';
+
+    const isDayUse = /(dayuse|داي يوز)/.test(norm);
+
+    return { days, guests, children, bookingDate, bookingTime, mealBoard, isDayUse };
 }
 
 export function findMentionedPlaces(text = '', catalog = []) {
@@ -452,21 +492,39 @@ export function analyzeQueryIntent(text = '', catalog = []) {
     const detectedCategory = detectQueryCategory(clean);
     const detectedBudget = extractQueryBudget(clean);
     const detectedArea = detectQueryArea(clean);
-    const { days, guests } = extractTripMeta(clean);
+    const { days, guests, children, bookingDate, bookingTime, mealBoard, isDayUse } = extractTripMeta(clean);
     const mentionedPlaces = findMentionedPlaces(clean, catalog);
 
     const isSoloWork = /(لابتوب|واي فاي|نت سريع|مذاكره|للشغل|عن بعد|لوحدي|سولو|wifi|laptop|remote work|co-working|coworking|solo)/.test(norm);
     const isOpenLate24h = /(24 ساعه|24\/7|فاتح متاخر|بالليل متاخر|الفجر|open 24|late night)/.test(norm);
     const isElderly = /(كبار في السن|كبار السن|والدي ووالدتي|بدون مجهود|elderly|senior)/.test(norm);
 
-    // Refine intent cleanly if explicit strong cues override low-confidence tie
-    if (days && days >= 2 && /(خطه|برنامج|جدول|نظملي|رتبلي|خططلي|itinerary|schedule|plan)/.test(norm)) {
+    // Refine intent cleanly when explicit high-precision linguistic cues resolve ties
+    const isHowToQuestion = /(ازاي احجز|كيف احجز|طريقه الحجز|خطوات.*الحجز|how do i book|how to book|how can i book)/.test(norm);
+    const isBookingInfoIntent = ['booking_modify_cancel', 'booking_payment', 'booking_policies', 'booking_logistics', 'booking_help'].includes(intent);
+    const hasCancelModifyCue = /(الغاء|الغي|اكنسل|كنسل|تاجيل|ااجل|استرداد|غرامة الغاء|غرامه الغاء|تعديل.*حجز|اغير.*تاريخ|alghy|elgha2|a2agel|a3adel|cancel|refund|reschedule|postpone|no_show|modify.*booking|change.*date)/.test(norm);
+    const hasPaymentCue = /(instapay|انستاباي|vodafone_cash|cash_on_arrival|عربون|3arbon|تقسيط|ضريبه|فاتوره ضريبيه|برومو كود|طرق الدفع|payment method|deposit|installment|vat|hidden fee|promo code|pay in usd|pay in eur|سعر المصريين)/.test(norm);
+    const hasPolicyCue = /(checkin|checkout|marriage_cert|burkini|pets|الاوراق المطلوبه|لحد سن كام|سياسه السن|سياسه الاطفال|سرير بيبي|غرف متصله|dress code|connecting room|kids policy|extra bed|baby crib|heated.*pool|wheelchair|الفرق بين.*all_inclusive|difference between.*all_inclusive)/.test(norm);
+    const hasLogisticsCue = /(توصيل.*مطار|مطار الغردقه|شامله التوصيل|اجيبها معايا|خصومات.*مجموعات|حاله الحجز|تزيين.*شهر عسل|tawseel|airport transfer|hotel pickup|what should i pack|group discount|track my booking|confirmation code)/.test(norm);
+    const hasDirectBookVerb = /(عايز حجز|محتاج حجز|عايز احجز|احجزلي|ممكن احجز|نفسي احجز|حجز فوري|a7gez|a7gezly|want to book|i need to book|would like to book|please book|reserve a |reserve an |book a |book an |book \d|charter a private yacht|make an instant reservation)/.test(norm);
+
+    if (hasCancelModifyCue) {
+        intent = 'booking_modify_cancel';
+    } else if (hasPaymentCue && !hasDirectBookVerb) {
+        intent = 'booking_payment';
+    } else if (hasPolicyCue && !hasDirectBookVerb) {
+        intent = 'booking_policies';
+    } else if (hasLogisticsCue && !hasDirectBookVerb) {
+        intent = 'booking_logistics';
+    } else if (hasDirectBookVerb && !isHowToQuestion) {
+        intent = 'booking_create';
+    } else if (days && days >= 2 && /(خطه|برنامج|جدول|نظملي|رتبلي|خططلي|itinerary|schedule|plan)/.test(norm)) {
         intent = 'itinerary_plan';
-    } else if (adultsOnly) {
+    } else if (adultsOnly && intent !== 'booking_create' && !isBookingInfoIntent) {
         intent = 'adults_only';
-    } else if (nonSwimmer) {
+    } else if (nonSwimmer && intent !== 'booking_create' && !isBookingInfoIntent) {
         intent = 'non_swimmer';
-    } else if (mentionedPlaces.length > 0 && /(تفاصيل|بكام|سعر|فين|رقم|مواعيد|رايك|يستاهل|قارن|فرق|tell me|how much|about|worth|compare|hours|phone)/.test(norm)) {
+    } else if (mentionedPlaces.length > 0 && !isBookingInfoIntent && intent !== 'booking_create' && /(تفاصيل|بكام|سعر|فين|رقم|مواعيد|رايك|يستاهل|قارن|فرق|tell me|how much|about|worth|compare|hours|phone)/.test(norm)) {
         intent = 'place_info';
     }
 
@@ -486,6 +544,11 @@ export function analyzeQueryIntent(text = '', catalog = []) {
         detectedArea,
         days,
         guests,
+        children,
+        bookingDate,
+        bookingTime,
+        mealBoard,
+        isDayUse,
         mentionedPlaces,
         sentiment: revAnalysis.sentiment,
         latencyMs: Number((nowMs() - t0).toFixed(2)),

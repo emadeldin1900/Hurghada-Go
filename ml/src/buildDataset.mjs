@@ -18,6 +18,20 @@ import { fileURLToPath } from 'node:url';
 import { PLACES_DATA } from '../../src/data/placesData.js';
 import { OFFICIAL_VIBE_IDS, sanitizeVibes } from '../../src/config/vibesConfig.js';
 import { ORGANIC_AR_REVIEWS, ORGANIC_EN_REVIEWS } from './organicTourismReviews.mjs';
+import {
+    BOOKING_CREATE_AR,
+    BOOKING_CREATE_EN,
+    BOOKING_MODIFY_CANCEL_AR,
+    BOOKING_MODIFY_CANCEL_EN,
+    BOOKING_PAYMENT_AR,
+    BOOKING_PAYMENT_EN,
+    BOOKING_POLICIES_AR,
+    BOOKING_POLICIES_EN,
+    BOOKING_LOGISTICS_AR,
+    BOOKING_LOGISTICS_EN,
+    BOOKING_HELP_GENERAL_AR,
+    BOOKING_HELP_GENERAL_EN,
+} from './bookingIntentsCorpus.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1678,46 +1692,44 @@ function buildIntentAndExclusionDataset(rng) {
     ];
     compareQueries.forEach((t) => add(/[\u0600-\u06FF]/.test(t) ? 'ar' : 'en', 'place_info', [], [], t));
 
-    // 13. BOOKING, PAYMENT, WEATHER & PRACTICAL TRAVEL HELP (expanded)
-    const bookingHelpAr = [
-        'إزاي أحجز مكان من التطبيق؟',
-        'هل فيه دفع بإنستاباي أو فيزا أو كاش؟',
-        'هل فيه إلغاء مجاني للحجز؟',
-        'إيه رقم خدمة العملاء أو إيميل الحجوزات؟',
-        'أحسن وقت أزور فيه الغردقة إمتى والجو عامل إيه في الشتاء؟',
-        'إزاي أتنقل جوه الغردقة وهل فيه أوبر ومواصلات؟',
-        'هل الأسعار في التطبيق شاملة الخدمة والضريبة ومضمونة؟',
-        'قد إيه المسافة من المطار لسهل حشيش أو الجونة؟',
-        'إزاي أتواصل مع الكونسيرج لترتيب يخت خاص أو مجموعة كبيرة؟',
-        'عايز أعرف طرق الدفع المتاحة وهل فيه رسوم خفية؟',
-        'طريقة الحجز في Hurghada Go إيه بالظبط؟',
-        'هل الدفع كاش عند الوصول ولا أونلاين بالفيزا؟',
-        'لو لغيت الحجز بيدفعوني غرامة ولا الإلغاء مجاني؟',
-        'الطقس في الغردقة في الصيف والشتاء ودرجة الحرارة إيه؟',
-        'في مواصلات من مطار الغردقة للفنادق والمنتجعات؟',
-        'إزاي أكلم الدعم الفني لو عندي مشكلة في الحجز؟',
-        'هل في توصيل من الفندق للرحلات البحرية والسفاري؟',
-        'أقدر أدفع بإنستاباي InstaPay أو فودافون كاش؟',
-        'خطوات تأكيد الحجز الفوري على الموقع إيه؟',
-        'ازاي اتواصل مع خدمة العملاء للدعم والطوارئ؟',
+    // 13. GRANULAR BOOKING INTENTS (Egyptian Arabic, MSA, English & Franco-Arab)
+    //     Trained across 6 dedicated booking classes + dynamic venue-specific direct booking queries!
+    BOOKING_CREATE_AR.forEach((t) => add('ar', 'booking_create', /(خالي من الأطفال|بدون أطفال|للكبار فقط)/.test(t) ? ['family'] : /بدون سي فود/.test(t) ? ['seafood'] : [], [], t));
+    BOOKING_CREATE_EN.forEach((t) => add('en', 'booking_create', /(adults-only|kid-free)/i.test(t) ? ['family'] : /without seafood/i.test(t) ? ['seafood'] : [], [], t));
+
+    // Dynamic venue-specific booking_create samples across real Hurghada places
+    const bookVenueAr = [
+        'عايز أحجز {nameAr} لـ 2 أفراد يوم الجمعة الجاية',
+        'احجزلي {nameAr} لـ 4 أشخاص بكرة الصبح',
+        'محتاج أحجز {nameAr} ليلتين لشخصين الويك إند ده',
+        'أقدر أحجز {nameAr} لـ 3 أفراد النهاردة؟',
     ];
-    const bookingHelpEn = [
-        'how do I book a place through Hurghada Go?',
-        'what payment methods do you accept? Visa InstaPay cash?',
-        'is free cancellation available on bookings?',
-        'how can I contact customer support or concierge?',
-        'when is the best season and weather to visit Hurghada?',
-        'how to get around Hurghada from the airport? Uber or taxi?',
-        'are prices guaranteed with no hidden fees?',
-        'can I pay cash on arrival or via credit card?',
-        'do excursions include hotel pickup and transfer?',
-        'what is your cancellation policy and support email?',
-        'how far is Sahl Hasheesh and El Gouna from Hurghada airport?',
-        'is Hurghada warm enough for swimming in winter?',
-        'how do I reach your 24/7 concierge desk?',
+    const bookVenueEn = [
+        'I want to book {name} for 2 guests this Friday',
+        'Reserve {name} for 4 people tomorrow morning',
+        'Book {name} for 2 nights for 2 adults next weekend',
     ];
-    bookingHelpAr.forEach((t) => add('ar', 'booking_help', [], [], t));
-    bookingHelpEn.forEach((t) => add('en', 'booking_help', [], [], t));
+    const sampleBookPlaces = shuffle(rng, PLACES_DATA).slice(0, 22);
+    for (const p of sampleBookPlaces) {
+        const isAdults = /(adults only|للبالغين فقط|للكبار فقط)/i.test(`${p.name} ${p.nameAr} ${p.description}`);
+        add('ar', 'booking_create', isAdults ? ['family'] : [], [], pick(rng, bookVenueAr).replace('{nameAr}', p.nameAr));
+        add('en', 'booking_create', isAdults ? ['family'] : [], [], pick(rng, bookVenueEn).replace('{name}', p.name));
+    }
+
+    BOOKING_MODIFY_CANCEL_AR.forEach((t) => add('ar', 'booking_modify_cancel', [], [], t));
+    BOOKING_MODIFY_CANCEL_EN.forEach((t) => add('en', 'booking_modify_cancel', [], [], t));
+
+    BOOKING_PAYMENT_AR.forEach((t) => add('ar', 'booking_payment', [], [], t));
+    BOOKING_PAYMENT_EN.forEach((t) => add('en', 'booking_payment', [], [], t));
+
+    BOOKING_POLICIES_AR.forEach((t) => add('ar', 'booking_policies', [], [], t));
+    BOOKING_POLICIES_EN.forEach((t) => add('en', 'booking_policies', [], [], t));
+
+    BOOKING_LOGISTICS_AR.forEach((t) => add('ar', 'booking_logistics', [], [], t));
+    BOOKING_LOGISTICS_EN.forEach((t) => add('en', 'booking_logistics', [], [], t));
+
+    BOOKING_HELP_GENERAL_AR.forEach((t) => add('ar', 'booking_help', [], [], t));
+    BOOKING_HELP_GENERAL_EN.forEach((t) => add('en', 'booking_help', [], [], t));
 
     // 14. OFF-TOPIC GUARDRAIL QUERIES (expanded)
     const offTopicAr = [

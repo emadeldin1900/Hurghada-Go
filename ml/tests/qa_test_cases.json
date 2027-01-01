@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "description": "50 unseen bilingual edge-case QA tests (Egyptian Arabic, MSA, English, negations, typos, ranking, price valuation, XSS/spam security)",
+  "version": "2.1.0",
+  "description": "95 unseen bilingual edge-case QA tests (Egyptian Arabic, MSA, English, Franco-Arab, negations, hard exclusions, 6 granular booking intents, ranking, fair price, XSS/spam security)",
   "sentimentCases": [
     { "id": "S01", "text": "تجربة ممتازة جدا والخدمة فوق الرائعة والستاف محترمين أوي", "expected": "positive", "tag": "ar_positive" },
     { "id": "S02", "text": "المكان تحفة بجد وهنرجع تاني في الإجازة الجاية إن شاء الله", "expected": "positive", "tag": "ar_positive_colloquial" },
@@ -78,9 +78,36 @@
     { "id": "E14", "query": "I cannot swim, how can I see coral reefs safely in Hurghada?", "expectNonSwimmer": true, "expectAnyTopId": ["glass-boat-trip", "semi-submarine-cruise", "hurghada-grand-aquarium", "sharm-el-naga-bay"] },
     { "id": "E15", "query": "ازيك يا هيرا عامل ايه", "expectIntent": "greeting" },
     { "id": "E16", "query": "شكراً جزيلاً يا هيرا تسلم ايدك", "expectIntent": "thanks_bye" },
-    { "id": "E17", "query": "إزاي أحجز وهل فيه دفع بإنستاباي أو فيزا؟", "expectIntent": "booking_help" },
+    { "id": "E17", "query": "إزاي أحجز وهل فيه دفع بإنستاباي أو فيزا؟", "expectIntentAny": ["booking_help", "booking_payment"] },
     { "id": "E18", "query": "قوليلي تفاصيل عن أورانج باي وبكام سعرها؟", "expectIntent": "place_info", "expectMentionedId": "orange-bay-island-trip" },
     { "id": "E19", "query": "اعملي خطة 3 أيام بدون أطفال بميزانية 10000 جنيه", "expectIntent": "itinerary_plan", "expectAdultsOnly": true, "forbidResultVibe": "family" },
     { "id": "E20", "query": "write a python script to solve differential equations", "expectIntent": "off_topic" }
+  ],
+  "bookingCases": [
+    { "id": "B01", "query": "عايز أحجز رحلة أورانج باي لـ 4 أفراد بكرة الصبح", "expectIntent": "booking_create", "expectGuests": 4, "expectDate": "tomorrow", "expectMentionedId": "orange-bay-island-trip" },
+    { "id": "B02", "query": "احجزلي فندق خالي من الأطفال ليلتين لفردين في سهل حشيش", "expectIntent": "booking_create", "expectGuests": 2, "expectDays": 2, "expectAdultsOnly": true, "forbidResultVibe": "family" },
+    { "id": "B03", "query": "عايز أحجز داي يوز بشاطئ وغدا لشخصين يوم الجمعة", "expectIntent": "booking_create", "expectGuests": 2, "expectDayUse": true, "expectDate": "friday" },
+    { "id": "B04", "query": "عايز أحجز غرفة دبل All-Inclusive لمدة 3 ليالي لـ 2 كبار وطفلين", "expectIntent": "booking_create", "expectDays": 3, "expectChildren": 2, "expectBoard": "all_inclusive" },
+    { "id": "B05", "query": "I want to book Orange Bay island trip for 4 guests tomorrow", "expectIntent": "booking_create", "expectGuests": 4, "expectDate": "tomorrow", "expectMentionedId": "orange-bay-island-trip" },
+    { "id": "B06", "query": "Reserve an adults-only kid-free hotel for 3 nights for 2 adults next weekend", "expectIntent": "booking_create", "expectDays": 3, "expectGuests": 2, "expectAdultsOnly": true, "forbidResultVibe": "family" },
+    { "id": "B07", "query": "3ayez a7gez chalet fel gouna 3 layaly l 5 afrad bokra", "expectIntent": "booking_create", "expectDays": 3, "expectGuests": 5, "expectDate": "tomorrow" },
+    { "id": "B08", "query": "عايز ألغي الحجز بتاعي والفلوس بترجع بعد كام يوم؟", "expectIntent": "booking_modify_cancel" },
+    { "id": "B09", "query": "ممكن أأجل ميعاد الرحلة ليوم السبت أو أزود فرد زيادة؟", "expectIntent": "booking_modify_cancel" },
+    { "id": "B10", "query": "لو الجو وحش والمركب اتلغى بسترد فلوسي كاملة؟", "expectIntent": "booking_modify_cancel" },
+    { "id": "B11", "query": "How do I cancel my booking and get a full refund to my card?", "expectIntent": "booking_modify_cancel" },
+    { "id": "B12", "query": "Can I reschedule my check-in date and add 1 extra guest?", "expectIntent": "booking_modify_cancel" },
+    { "id": "B13", "query": "3ayez alghy el 7agz aw a2agel el me3ad men gheir gharama", "expectIntent": "booking_modify_cancel" },
+    { "id": "B14", "query": "هل لازم أدفع عربون ولا ينفع أدفع كاش عند الوصول أو فودافون كاش؟", "expectIntent": "booking_payment" },
+    { "id": "B15", "query": "الأسعار شاملة الضريبة والخدمة وبتقبلوا دولار أو يورو؟", "expectIntent": "booking_payment" },
+    { "id": "B16", "query": "Do I need to pay a deposit upfront or can I pay cash on arrival in USD?", "expectIntent": "booking_payment" },
+    { "id": "B17", "query": "Are taxes, VAT, and marine park fees included with no hidden fees?", "expectIntent": "booking_payment" },
+    { "id": "B18", "query": "ميعاد التشيك إن والتشيك أوت الساعة كام وهل فيه إيرلي تشيك إن؟", "expectIntent": "booking_policies" },
+    { "id": "B19", "query": "إيه الأوراق المطلوبة للفندق؟ محتاجين قسيمة جواز والأطفال لحد سن كام مجاناً؟", "expectIntent": "booking_policies" },
+    { "id": "B20", "query": "المايوه الشرعي البوركيني مسموح في البسين؟ والحيوانات الأليفة مسموحة؟", "expectIntent": "booking_policies" },
+    { "id": "B21", "query": "What time is check-in and is burkini modest swimwear or pets allowed?", "expectIntent": "booking_policies" },
+    { "id": "B22", "query": "What is the difference between All-Inclusive and Half Board and kids free age?", "expectIntent": "booking_policies" },
+    { "id": "B23", "query": "الرحلة شاملة التوصيل من سهل حشيش والجونة؟ وأقدر أحجز توصيل من المطار الساعة 3 الفجر؟", "expectIntent": "booking_logistics" },
+    { "id": "B24", "query": "عندكم خصومات للمجموعات الكبيرة أو تزيين شهر عسل؟ وإيه الحاجات اللي أجيبها في السفاري؟", "expectIntent": "booking_logistics" },
+    { "id": "B25", "query": "Does the tour include hotel pickup from Makadi Bay and what should I pack?", "expectIntent": "booking_logistics" }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "runAt": "2026-12-29T14:20:59.730Z",
-  "totalCases": 70,
-  "passedCases": 70,
+  "runAt": "2027-01-01T02:33:11.160Z",
+  "totalCases": 95,
+  "passedCases": 95,
   "failedCases": 0,
   "passRatePct": 100,
-  "avgLatencyMs": 2.13,
-  "maxLatencyMs": 32.46,
+  "avgLatencyMs": 5.04,
+  "maxLatencyMs": 42.93,
   "byGroup": {
     "sentiment": {
       "passed": 16,
@@ -30,6 +30,10 @@
     "exclusions_intent": {
       "passed": 20,
       "total": 20
+    },
+    "booking_nlu": {
+      "passed": 25,
+      "total": 25
     }
   },
   "failures": []

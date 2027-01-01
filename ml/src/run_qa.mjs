@@ -21,12 +21,13 @@ import {
     recommendPlaces,
 } from '../../src/services/ai/mlEngine.js';
 import { validateReviewInput } from '../../src/utils/security.js';
+import { chatAdvisorService } from '../../src/services/ai/chatAdvisorService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 
-function main() {
+async function main() {
     const suite = JSON.parse(fs.readFileSync(path.join(ROOT, 'ml/tests/qa_test_cases.json'), 'utf8'));
     const results = [];
     const latencies = [];
@@ -143,6 +144,7 @@ function main() {
         if (tc.expectAdultsOnly && !nlu.adultsOnly) passed = false;
         if (tc.expectNonSwimmer && !nlu.nonSwimmer) passed = false;
         if (tc.expectIntent && nlu.intent !== tc.expectIntent) passed = false;
+        if (tc.expectIntentAny && !tc.expectIntentAny.includes(nlu.intent)) passed = false;
         if (tc.expectMentionedId && !nlu.mentionedPlaces.some((p) => p.id === tc.expectMentionedId)) passed = false;
         if (tc.forbidResultVibe) {
             const leak = rec.results.some((p) => (p.vibes || []).includes(tc.forbidResultVibe));
@@ -157,13 +159,50 @@ function main() {
             group: 'exclusions_intent',
             passed,
             expected: JSON.stringify({
-                intent: tc.expectIntent,
+                intent: tc.expectIntent || tc.expectIntentAny,
                 excl: tc.expectExcludedVibe,
                 adultsOnly: tc.expectAdultsOnly,
                 nonSwim: tc.expectNonSwimmer,
                 forbid: tc.forbidResultVibe,
             }),
             actual: `intent=${nlu.intent} excl=[${nlu.excludedVibes.join(',')}] adults=${nlu.adultsOnly} top1=${rec.results[0]?.id || 'none'}`,
+        });
+    }
+
+    // 7. Granular Bilingual Booking Intelligence QA (25 unseen Egyptian AR + MSA + EN + Franco cases)
+    for (const tc of suite.bookingCases || []) {
+        const nlu = analyzeQueryIntent(tc.query, PLACES_DATA);
+        const reply = await chatAdvisorService.askAdvisor({ query: tc.query, history: [], lang: 'ar', placesList: PLACES_DATA });
+        latencies.push(nlu.latencyMs);
+
+        let passed = true;
+        if (tc.expectIntent && nlu.intent !== tc.expectIntent) passed = false;
+        if (tc.expectGuests && nlu.guests !== tc.expectGuests) passed = false;
+        if (tc.expectDays && nlu.days !== tc.expectDays) passed = false;
+        if (tc.expectChildren && nlu.children !== tc.expectChildren) passed = false;
+        if (tc.expectDate && nlu.bookingDate !== tc.expectDate) passed = false;
+        if (tc.expectBoard && nlu.mealBoard !== tc.expectBoard) passed = false;
+        if (tc.expectDayUse && !nlu.isDayUse) passed = false;
+        if (tc.expectAdultsOnly && !nlu.adultsOnly) passed = false;
+        if (tc.expectMentionedId && !nlu.mentionedPlaces.some((p) => p.id === tc.expectMentionedId)) passed = false;
+        if (tc.forbidResultVibe && reply.places.some((p) => (p.vibes || []).includes(tc.forbidResultVibe))) passed = false;
+        if (!reply.message || reply.message.length < 30 || reply.source !== 'custom-ml-v2') passed = false;
+
+        results.push({
+            id: tc.id,
+            group: 'booking_nlu',
+            passed,
+            expected: JSON.stringify({
+                intent: tc.expectIntent,
+                guests: tc.expectGuests,
+                days: tc.expectDays,
+                children: tc.expectChildren,
+                date: tc.expectDate,
+                board: tc.expectBoard,
+                dayUse: tc.expectDayUse,
+                adultsOnly: tc.expectAdultsOnly,
+            }),
+            actual: `intent=${nlu.intent} guests=${nlu.guests} days=${nlu.days} kids=${nlu.children} date=${nlu.bookingDate} board=${nlu.mealBoard} dayUse=${nlu.isDayUse} places=${reply.places.length}`,
         });
     }
 

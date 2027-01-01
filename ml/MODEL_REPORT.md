@@ -1,6 +1,6 @@
 # Hurghada Go — Custom From-Scratch AI/ML Technical Report
 
-> Generated automatically by `npm run ml:train` on `2026-12-29T04:11:13.335Z`  
+> Generated automatically by `npm run ml:train` on `2027-01-01T02:33:09.389Z`  
 > **Architecture:** 100% From-Scratch Custom ML (Zero pretrained LLM/transformer weights) — Pure ESM Training + < 5ms In-Browser Inference
 
 ---
@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :---: |
 | **Model 1A** — Sentiment | Softmax Logistic Regression (L2, Negation-Aware TF-IDF) | Test Accuracy / Macro F1 | **94.5% / 95.2%** |
 | **Model 1B** — 10-Vibe NLP | 10× One-vs-Rest Logistic Regression (Val-Tuned Thresholds) | Test Micro F1 / Macro F1 | **86.3% / 83.7%** |
-| **Model 1C** — Intent & Exclusions | 10-Class Softmax Intent + Multi-Label Exclusion OvR (Egyptian/MSA/EN/Arabizi) | Test Intent Acc / Excl Micro F1 | **82.7% / 96.2%** |
+| **Model 1C** — Intent & Exclusions | 10-Class Softmax Intent + Multi-Label Exclusion OvR (Egyptian/MSA/EN/Arabizi) | Test Intent Acc / Excl Micro F1 | **80.4% / 95.2%** |
 | **Model 2A** — Vibe Clustering | K-Means++ (k=6, 30 restarts) | Silhouette Score | **0.1801** |
 | **Model 2B** — Place Ranker | Pairwise RankNet Linear SGD (39520 pairs) | Test Precision@5 / NDCG@5 / MRR | **96.5% / 97.9% / 100.0%** |
 | **Model 3** — Fair Price | 5-Fold CV Winner: `ridge_gbdt_ensemble` | 5-Fold CV $R^2_{\log}$ / MAPE | **0.8875 / 31.08%** |

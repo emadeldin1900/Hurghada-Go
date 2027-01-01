@@ -567,68 +567,353 @@ q_0565,ar,place_info,,,إيه الفرق بين المارينا والممشى 
 q_0566,en,place_info,,,compare El Gouna vs Sahl Hasheesh vs Makadi Bay
 q_0567,en,place_info,,,which is better Orange Bay or Giftun Island?
 q_0568,en,place_info,,,compare Premier Le Reve and Meraki adults only hotels
-q_0569,ar,booking_help,,,إزاي أحجز مكان من التطبيق؟
-q_0570,ar,booking_help,,,هل فيه دفع بإنستاباي أو فيزا أو كاش؟
-q_0571,ar,booking_help,,,هل فيه إلغاء مجاني للحجز؟
-q_0572,ar,booking_help,,,إيه رقم خدمة العملاء أو إيميل الحجوزات؟
-q_0573,ar,booking_help,,,أحسن وقت أزور فيه الغردقة إمتى والجو عامل إيه في الشتاء؟
-q_0574,ar,booking_help,,,إزاي أتنقل جوه الغردقة وهل فيه أوبر ومواصلات؟
-q_0575,ar,booking_help,,,هل الأسعار في التطبيق شاملة الخدمة والضريبة ومضمونة؟
-q_0576,ar,booking_help,,,قد إيه المسافة من المطار لسهل حشيش أو الجونة؟
-q_0577,ar,booking_help,,,إزاي أتواصل مع الكونسيرج لترتيب يخت خاص أو مجموعة كبيرة؟
-q_0578,ar,booking_help,,,عايز أعرف طرق الدفع المتاحة وهل فيه رسوم خفية؟
-q_0579,ar,booking_help,,,طريقة الحجز في Hurghada Go إيه بالظبط؟
-q_0580,ar,booking_help,,,هل الدفع كاش عند الوصول ولا أونلاين بالفيزا؟
-q_0581,ar,booking_help,,,لو لغيت الحجز بيدفعوني غرامة ولا الإلغاء مجاني؟
-q_0582,ar,booking_help,,,الطقس في الغردقة في الصيف والشتاء ودرجة الحرارة إيه؟
-q_0583,ar,booking_help,,,في مواصلات من مطار الغردقة للفنادق والمنتجعات؟
-q_0584,ar,booking_help,,,إزاي أكلم الدعم الفني لو عندي مشكلة في الحجز؟
-q_0585,ar,booking_help,,,هل في توصيل من الفندق للرحلات البحرية والسفاري؟
-q_0586,ar,booking_help,,,أقدر أدفع بإنستاباي InstaPay أو فودافون كاش؟
-q_0587,ar,booking_help,,,خطوات تأكيد الحجز الفوري على الموقع إيه؟
-q_0588,ar,booking_help,,,ازاي اتواصل مع خدمة العملاء للدعم والطوارئ؟
-q_0589,en,booking_help,,,how do I book a place through Hurghada Go?
-q_0590,en,booking_help,,,what payment methods do you accept? Visa InstaPay cash?
-q_0591,en,booking_help,,,is free cancellation available on bookings?
-q_0592,en,booking_help,,,how can I contact customer support or concierge?
-q_0593,en,booking_help,,,when is the best season and weather to visit Hurghada?
-q_0594,en,booking_help,,,how to get around Hurghada from the airport? Uber or taxi?
-q_0595,en,booking_help,,,are prices guaranteed with no hidden fees?
-q_0596,en,booking_help,,,can I pay cash on arrival or via credit card?
-q_0597,en,booking_help,,,do excursions include hotel pickup and transfer?
-q_0598,en,booking_help,,,what is your cancellation policy and support email?
-q_0599,en,booking_help,,,how far is Sahl Hasheesh and El Gouna from Hurghada airport?
-q_0600,en,booking_help,,,is Hurghada warm enough for swimming in winter?
-q_0601,en,booking_help,,,how do I reach your 24/7 concierge desk?
-q_0602,ar,off_topic,,,اكتبلي كود بايثون لحساب الأعداد الأولية
-q_0603,ar,off_topic,,,حللي معادلة تفاضل وتكامل رياضيات
-q_0604,ar,off_topic,,,إيه سعر الدولار النهاردة في البورصة والبيتكوين؟
-q_0605,ar,off_topic,,,مين كسب ماتش ريال مدريد وبرشلونة امبارح؟
-q_0606,ar,off_topic,,,اشرحلي نظرية النسبية لأينشتاين في الفيزياء
-q_0607,ar,off_topic,,,عايز وصفة عمل مكرونة بشاميل في البيت
-q_0608,ar,off_topic,,,ترجملي الجملة دي للألماني والفرنساوي
-q_0609,ar,off_topic,,,إيه أخبار السياسة والانتخابات العالمية؟
-q_0610,ar,off_topic,,,صلحلي خطأ في كود جافاسكريبت ورياكت
-q_0611,ar,off_topic,,,اعمللي سيرة ذاتية CV لوظيفة محاسب
-q_0612,ar,off_topic,,,حللي مسألة جبر وهندسة في الماث
-q_0613,ar,off_topic,,,اكتبلي مقال عن تاريخ الحرب العالمية الثانية
-q_0614,ar,off_topic,,,إيه أعراض مرض السكر وعلاجه الطبي؟
-q_0615,ar,off_topic,,,لخصلي كتاب الأب الغني والأب الفقير
-q_0616,ar,off_topic,,,ساعدني في كتابة كود SQL لقواعد البيانات
-q_0617,ar,off_topic,,,رشحلي فيلم أكشن حلو أتفرج عليه في البيت
-q_0618,ar,off_topic,,,عايز أعرف سعر الدهب والأسهم في البورصة اليوم
-q_0619,ar,off_topic,,,اكتبلي بوست تسويق لبيع موبايلات أيفون
-q_0620,en,off_topic,,,write a python script to scrape websites
-q_0621,en,off_topic,,,solve this calculus differential equation for me
-q_0622,en,off_topic,,,what is the price of Bitcoin and Apple stock today?
-q_0623,en,off_topic,,,who won the Champions League football match last night?
-q_0624,en,off_topic,,,explain quantum physics and relativity
-q_0625,en,off_topic,,,give me a recipe to bake chocolate cake at home
-q_0626,en,off_topic,,,help me write my software engineer resume CV
-q_0627,en,off_topic,,,fix my SQL database syntax error
-q_0628,en,off_topic,,,debug my React JavaScript code error please
-q_0629,en,off_topic,,,recommend a good sci-fi movie on Netflix
-q_0630,en,off_topic,,,translate this legal contract into German
-q_0631,en,off_topic,,,what are the symptoms of flu and medical treatment?
-q_0632,en,off_topic,,,write an essay about World War II history
-q_0633,en,off_topic,,,calculate the derivative of x squared plus 3x
+q_0569,ar,booking_create,,,عايز أحجز فندق في الغردقة ليلتين لفردين الويك إند الجاي
+q_0570,ar,booking_create,,,أحجزلي رحلة أورانج باي لـ 4 أفراد بكرة الصبح
+q_0571,ar,booking_create,,,عايز أحجز ترابيزة عشاء على البحر الساعة 8 بالليل لـ 3 أفراد
+q_0572,ar,booking_create,,,احجزلي شاليه في الجونة 3 ليالي لـ 5 أشخاص يوم الجمعة
+q_0573,ar,booking_create,,,محتاج أحجز غرفة دبل All-Inclusive في سهل حشيش لمدة 4 ليالي
+q_0574,ar,booking_create,,,عايز أحجز داي يوز في فندق بشاطئ وغدا لشخصين النهاردة
+q_0575,ar,booking_create,,,أقدر أحجز يخت خاص لـ 8 أفراد يوم السبت الجاي؟
+q_0576,ar,booking_create,,,عايز أحجز رحلة سفاري بيتش باجي لـ 6 أشخاص وقت الغروب
+q_0577,ar,booking_create,,,احجزلي غرفتين متصلتين في فندق عائلي بأكوا بارك لـ 4 كبار وطفلين
+q_0578,ar,booking_create,family,,عايز أحجز فندق خالي من الأطفال ليلتين لفردين لشهر العسل
+q_0579,ar,booking_create,,,ممكن أحجز رحلة غوص وسنوركلينج لشخصين بكرة؟
+q_0580,ar,booking_create,,,عايز أحجز ترابيزة رومانسية بالشموع في المارينا الساعة 9 مساءً
+q_0581,ar,booking_create,,,احجزلي 3 تذاكر لأكواريوم الغردقة يوم الخميس
+q_0582,ar,booking_create,,,نفسي أحجز جلسة سبا ومساج للكابلز النهاردة بالليل
+q_0583,ar,booking_create,,,عايز أحجز إقامة هاف بورد 3 أيام في مكادي باي
+q_0584,ar,booking_create,,,محتاج أحجز مركب زجاجي لـ 5 أفراد لأن معانا أطفال مش بيعرفوا يعوموا
+q_0585,ar,booking_create,,,أحجز إزاي غرفة سويت مطلة على البحر لـ 3 ليالي في العيد؟
+q_0586,ar,booking_create,,,عايز أحجز رحلة الدلافين بالسبيد بوت لـ 4 أفراد يوم التلات
+q_0587,ar,booking_create,,,احجزلي كابانا VIP على الشاطئ يوم الجمعة لـ 4 صحاب
+q_0588,ar,booking_create,,,عايز أحجز مطعم سي فود للغدا الساعة 3 العصر لـ 6 أفراد
+q_0589,ar,booking_create,,,محتاج أحجز رحلة الأقصر بالبالون الطائر لشخصين الأسبوع الجاي
+q_0590,ar,booking_create,,,عايز أحجز شاليه اقتصادي في الأحياء أسبوع كامل لفردين
+q_0591,ar,booking_create,,,احجزلي 2 تذكرة غواصة شبه مغمورة الساعة 11 الصبح
+q_0592,ar,booking_create,,,عايز أحجز فندق 5 نجوم أوبن بوفيه لـ 3 ليالي لفردين بميزانية 15000
+q_0593,ar,booking_create,,,ممكن أحجز ركوب خيل على البحر وقت الشروق لفردين؟
+q_0594,ar,booking_create,,,عايز أحجز فطار على البحر بكرة الصبح الساعة 9 لـ 4 أشخاص
+q_0595,ar,booking_create,,,احجزلي مكان في حفلة الشاطئ بالليل يوم الخميس لـ 5 أفراد
+q_0596,ar,booking_create,family,,عايز أحجز منتجع للكبار فقط بدون أطفال 3 ليالي في سوما باي
+q_0597,ar,booking_create,,,محتاج أحجز حجز فوري لغرفة سنجل ليلتين في الممشى السياحي
+q_0598,ar,booking_create,,,عايز أحجز رحلة صيد سمك في البحر الأحمر لـ 4 أشخاص بكرة
+q_0599,ar,booking_create,,,احجزلي دروس كايت سيرف في الجونة لشخصين يوم السبت
+q_0600,ar,booking_create,seafood,,عايز أحجز ترابيزة في مطعم بدون سي فود لـ 4 أفراد الساعة 7 مساءً
+q_0601,ar,booking_create,,,3ayez a7gez hotel 2 nights l 2 afrad el gom3a el gaya
+q_0602,ar,booking_create,,,a7gezly re7la orange bay l 4 afrad bokra
+q_0603,ar,booking_create,,,3ayez a7gez table 3asha fel marina sa3a 8 bel leil
+q_0604,ar,booking_create,,,3ayez a7gez chalet fel gouna 3 layaly l 4 ash5as
+q_0605,ar,booking_create,,,3ayez a7gez day use b shate2 w ghada bokra
+q_0606,en,booking_create,,,I want to book a hotel in Hurghada for 2 nights for 2 adults next weekend
+q_0607,en,booking_create,,,Book Orange Bay island trip for 4 guests tomorrow morning
+q_0608,en,booking_create,,,Reserve a sunset dinner table for 3 at 8 PM by the Marina
+q_0609,en,booking_create,,,I need to book a 3-night stay in an El Gouna chalet for 5 people
+q_0610,en,booking_create,,,Book an all-inclusive double room in Sahl Hasheesh for 4 nights
+q_0611,en,booking_create,,,Can I reserve a hotel day-use pass with beach and lunch for 2 today?
+q_0612,en,booking_create,,,I want to charter a private yacht for 8 guests this Saturday
+q_0613,en,booking_create,,,Book a desert quad bike safari for 6 friends at sunset tomorrow
+q_0614,en,booking_create,,,Reserve 2 connecting family rooms with aqua park for 4 adults and 2 kids
+q_0615,en,booking_create,family,,Book an adults-only kid-free resort for 3 nights for our honeymoon
+q_0616,en,booking_create,,,Please book a PADI scuba diving excursion for 2 people tomorrow
+q_0617,en,booking_create,,,Reserve a romantic candlelit beachfront table for 2 at 9 PM
+q_0618,en,booking_create,,,Book 3 tickets to Hurghada Grand Aquarium for Thursday
+q_0619,en,booking_create,,,I want to book a couples spa and Turkish bath session tonight
+q_0620,en,booking_create,,,Reserve a half-board resort stay for 3 days in Makadi Bay
+q_0621,en,booking_create,,,Book a glass-bottom boat tour for 5 guests including non-swimmers
+q_0622,en,booking_create,,,I would like to book a sea-view suite for 3 nights during Eid
+q_0623,en,booking_create,,,Book Dolphin House speedboat trip for 4 guests on Tuesday
+q_0624,en,booking_create,,,Reserve a VIP beach cabana for 4 friends this Friday
+q_0625,en,booking_create,,,Book a seafood lunch table for 6 people at 3 PM
+q_0626,en,booking_create,,,I want to book a 2-day Luxor hot air balloon tour for 2 next week
+q_0627,en,booking_create,,,Reserve a budget chalet in Al Ahyaa for 1 week for 2 guests
+q_0628,en,booking_create,,,Book 2 semi-submarine reef tickets for 11 AM tomorrow
+q_0629,en,booking_create,,,Book a 5-star all-inclusive resort for 3 nights under 15000 EGP
+q_0630,en,booking_create,,,Reserve sunrise horseback riding by the Red Sea for 2 guests
+q_0631,en,booking_create,seafood,,Book a restaurant table without seafood for 4 guests at 7 PM
+q_0632,en,booking_create,,,Make an instant reservation for a single room for 2 nights on El Mamsha
+q_0633,en,booking_create,,,Book deep sea fishing boat for 4 people tomorrow morning
+q_0634,ar,booking_create,,,أقدر أحجز رحلة يخت فاخر خاص مع طاقم وشيف لـ 3 أفراد النهاردة؟
+q_0635,en,booking_create,,,Reserve Private Luxury Yacht with Crew & Chef for 4 people tomorrow morning
+q_0636,ar,booking_create,,,عايز أحجز شاليه هاواي بارادايس أكوا بارك لـ 2 أفراد يوم الجمعة الجاية
+q_0637,en,booking_create,,,Reserve Hawaii Paradise Aqua Park Chalet for 4 people tomorrow morning
+q_0638,ar,booking_create,,,احجزلي رحلة الأقصر ليومين مع المنطاد والفلوكة لـ 4 أشخاص بكرة الصبح
+q_0639,en,booking_create,,,I want to book Luxor 2-Day Adventure: Hot Air Balloon & Felucca for 2 guests this Friday
+q_0640,ar,booking_create,,,أقدر أحجز باركود باربكيو ولاونج لـ 3 أفراد النهاردة؟
+q_0641,en,booking_create,,,Reserve Barcode BBQ & Lounge for 4 people tomorrow morning
+q_0642,ar,booking_create,,,أقدر أحجز مغامرة بيتش باجي وركوب جمال وعشاء مشوي لـ 3 أفراد النهاردة؟
+q_0643,en,booking_create,,,"Book Desert Combo: Quad Bike, Camel & BBQ Dinner for 2 nights for 2 adults next weekend"
+q_0644,ar,booking_create,,,احجزلي رحلة جزيرة الجفتون والسنوركلينج لـ 4 أشخاص بكرة الصبح
+q_0645,en,booking_create,,,Reserve Giftun Island Snorkeling & Beach Cruise for 4 people tomorrow morning
+q_0646,ar,booking_create,,,احجزلي شاليه منتجع قرطبة الكوثر لـ 4 أشخاص بكرة الصبح
+q_0647,en,booking_create,,,Book Cordoba Resort Poolside Chalet for 2 nights for 2 adults next weekend
+q_0648,ar,booking_create,,,أقدر أحجز سبيد بوت سريع: دلافين وجزيرتين لـ 3 أفراد النهاردة؟
+q_0649,en,booking_create,,,Book Speedboat Adventure: Dolphins & 2 Islands for 2 nights for 2 adults next weekend
+q_0650,ar,booking_create,,,أقدر أحجز رحلة مشاهدة الدلافين والسباحة (الدولفين هاوس) لـ 3 أفراد النهاردة؟
+q_0651,en,booking_create,,,Book Dolphin House Snorkel Cruise for 2 nights for 2 adults next weekend
+q_0652,ar,booking_create,,,احجزلي منتجع وسبا موفنبيك الجونة 5 نجوم لـ 4 أشخاص بكرة الصبح
+q_0653,en,booking_create,,,Book Mövenpick Resort & Spa El Gouna for 2 nights for 2 adults next weekend
+q_0654,ar,booking_create,,,احجزلي مطعم ومقهى سي شل لـ 4 أشخاص بكرة الصبح
+q_0655,en,booking_create,,,Reserve Sea Shell Restaurant & Lounge for 4 people tomorrow morning
+q_0656,ar,booking_create,,,أقدر أحجز مطعم بيج براذر الممشى لـ 3 أفراد النهاردة؟
+q_0657,en,booking_create,,,Reserve Big Brother Mamsha for 4 people tomorrow morning
+q_0658,ar,booking_create,,,أقدر أحجز فريندز بار مارينا لـ 3 أفراد النهاردة؟
+q_0659,en,booking_create,,,Book Friends Bar Marina for 2 nights for 2 adults next weekend
+q_0660,ar,booking_create,,,محتاج أحجز منتجع ديزرت روز الشاطئي 5 نجوم ليلتين لشخصين الويك إند ده
+q_0661,en,booking_create,,,Book Desert Rose Resort Hurghada for 2 nights for 2 adults next weekend
+q_0662,ar,booking_create,,,احجزلي شاطئ منتجع فورت أرابيسك مكادي لـ 4 أشخاص بكرة الصبح
+q_0663,en,booking_create,,,Reserve Fort Arabesque Private Beach Makadi for 4 people tomorrow morning
+q_0664,ar,booking_create,,,احجزلي شاليه بيراميزا سهل حشيش لـ 4 أشخاص بكرة الصبح
+q_0665,en,booking_create,,,Reserve Sahl Hasheesh Pyramisa Chalet for 4 people tomorrow morning
+q_0666,ar,booking_create,,,عايز أحجز شاليه مكادي هايتس ماونتن لـ 2 أفراد يوم الجمعة الجاية
+q_0667,en,booking_create,,,I want to book Makadi Heights Mountain View Chalet for 2 guests this Friday
+q_0668,ar,booking_create,,,احجزلي ماما ميا بيتش كلوب ولاونج لـ 4 أشخاص بكرة الصبح
+q_0669,en,booking_create,,,Reserve Mamma Mia Beach Club & Lounge for 4 people tomorrow morning
+q_0670,ar,booking_create,,,محتاج أحجز لا كانتينا مطعم ولاونج ليلتين لشخصين الويك إند ده
+q_0671,en,booking_create,,,I want to book La Cantina Marina for 2 guests this Friday
+q_0672,ar,booking_create,,,محتاج أحجز شاطئ سكانديك ريزورت الخاص ليلتين لشخصين الويك إند ده
+q_0673,en,booking_create,,,I want to book Scandic Private Beach Club for 2 guests this Friday
+q_0674,ar,booking_create,,,عايز أحجز باقة كليوباترا VIP للمساج والسبا الاسترخائي لـ 2 أفراد يوم الجمعة الجاية
+q_0675,en,booking_create,,,Book Cleopatra VIP Spa & Turkish Bath for 2 nights for 2 adults next weekend
+q_0676,ar,booking_create,,,محتاج أحجز رحلة الأقصر اليومية بالحافلة المكيفة ليلتين لشخصين الويك إند ده
+q_0677,en,booking_create,,,I want to book Luxor Highlights Day Excursion by Coach for 2 guests this Friday
+q_0678,ar,booking_modify_cancel,,,عايز ألغي الحجز بتاعي، الفلوس بترجعلي كاملة؟
+q_0679,ar,booking_modify_cancel,,,هل فيه إلغاء مجاني للحجز ولا فيه غرامة إلغاء؟
+q_0680,ar,booking_modify_cancel,,,ممكن أأجل ميعاد الرحلة ليوم تاني عشان حصلتلي ظروف؟
+q_0681,ar,booking_modify_cancel,,,عايز أغير تاريخ الحجز من الجمعة للسبت الجاي
+q_0682,ar,booking_modify_cancel,,,حجزت غلط وعايز أعدل عدد الأفراد في الحجز وأزود شخص زيادة
+q_0683,ar,booking_modify_cancel,,,لو لغيت الحجز قبلها بيوم بيدفعوني رسوم إلغاء؟
+q_0684,ar,booking_modify_cancel,,,الفلوس بتترجع بعد كام يوم على الفيزا أو إنستاباي بعد الإلغاء؟
+q_0685,ar,booking_modify_cancel,,,إزاي أعدل وقت الحجز أو أغير اسم النزيل في الحجز؟
+q_0686,ar,booking_modify_cancel,,,لو الجو كان وحش والمركب اتلغى، بسترد فلوسي كاملة؟
+q_0687,ar,booking_modify_cancel,,,عايز أكنسل حجز الفندق وأسترد العربون
+q_0688,ar,booking_modify_cancel,,,ممكن أقلل عدد الليالي في الحجز من 3 ليالي لليلتين؟
+q_0689,ar,booking_modify_cancel,,,إيه سياسة الإلغاء والاسترداد في حجوزات Hurghada Go؟
+q_0690,ar,booking_modify_cancel,,,لو اتأخرت عن ميعاد الرحلة أو محضرتش (No-Show) بيحصل إيه؟
+q_0691,ar,booking_modify_cancel,,,عايز أنقل الحجز بتاعي من مكان لمكان تاني في التطبيق
+q_0692,ar,booking_modify_cancel,,,قدمت طلب إلغاء حجز وإمتى المبلغ هيرجع لحسابي البنكي؟
+q_0693,ar,booking_modify_cancel,,,هل أقدر أغير ميعاد التشيك إن ليوم تاني بدون رسوم إضافية؟
+q_0694,ar,booking_modify_cancel,,,محتاج ألغي حجز الترابيزة في المطعم النهاردة
+q_0695,ar,booking_modify_cancel,,,ممكن أضيف طفل زيادة على حجز الفندق اللي عملته؟
+q_0696,ar,booking_modify_cancel,,,لو لغيت قبل الميعاد بـ 48 ساعة الإلغاء مجاني؟
+q_0697,ar,booking_modify_cancel,,,عايز أعمل reschedule لرحلة الغوص للأسبوع الجاي
+q_0698,ar,booking_modify_cancel,,,إزاي أعمل إلغاء للحجز من صفحة حجوزاتي؟
+q_0699,ar,booking_modify_cancel,,,لو حد فينا تعب ومعرفناش نروح السفاري الفلوس بتروح علينا؟
+q_0700,ar,booking_modify_cancel,,,محتاج أعدل تاريخ الوصول والمغادرة في حجز الشاليه
+q_0701,ar,booking_modify_cancel,,,هل التعديل على الحجز مجاني ولا عليه مصاريف؟
+q_0702,ar,booking_modify_cancel,,,3ayez alghy el 7agz w arga3 el feloos
+q_0703,ar,booking_modify_cancel,,,momken a2agel me3ad el re7la l youm tany?
+q_0704,ar,booking_modify_cancel,,,fe elgha2 magany wala fe gharama law lagheit el 7agz?
+q_0705,ar,booking_modify_cancel,,,3ayez a3adel 3adad el afrad aw el tareekh fel 7agz
+q_0706,en,booking_modify_cancel,,,How do I cancel my booking and get a full refund?
+q_0707,en,booking_modify_cancel,,,Is free cancellation available or is there a cancellation fee?
+q_0708,en,booking_modify_cancel,,,Can I reschedule my boat trip to another day?
+q_0709,en,booking_modify_cancel,,,I need to change my check-in date from Friday to Saturday
+q_0710,en,booking_modify_cancel,,,I booked by mistake and want to add 1 extra guest to my reservation
+q_0711,en,booking_modify_cancel,,,What is the penalty if I cancel 24 hours before the trip?
+q_0712,en,booking_modify_cancel,,,How many business days does a refund take to Visa or InstaPay?
+q_0713,en,booking_modify_cancel,,,How can I modify the time or guest name on my booking?
+q_0714,en,booking_modify_cancel,,,"If the sea trip is cancelled due to bad weather, do I get 100% refund?"
+q_0715,en,booking_modify_cancel,,,I want to cancel my hotel reservation and refund my deposit
+q_0716,en,booking_modify_cancel,,,Can I shorten my stay from 3 nights to 2 nights without extra charges?
+q_0717,en,booking_modify_cancel,,,What is your cancellation and refund policy on Hurghada Go?
+q_0718,en,booking_modify_cancel,,,What happens if I miss the pickup time or no-show?
+q_0719,en,booking_modify_cancel,,,Can I switch my reservation to a different venue or resort?
+q_0720,en,booking_modify_cancel,,,When will my refunded amount show up in my bank account?
+q_0721,en,booking_modify_cancel,,,Can I postpone my diving excursion to next week for free?
+q_0722,en,booking_modify_cancel,,,Please help me cancel tonight restaurant table booking
+q_0723,en,booking_modify_cancel,,,Can I remove one person from my group booking and adjust the total?
+q_0724,en,booking_modify_cancel,,,Is modifying dates or guest count free of charge?
+q_0725,en,booking_modify_cancel,,,What is the deadline for free cancellation on hotels and tours?
+q_0726,ar,booking_payment,,,هل فيه دفع بإنستاباي أو فودافون كاش ولا فيزا بس؟
+q_0727,ar,booking_payment,,,لازم أدفع عربون الأول ولا الدفع كاش عند الوصول؟
+q_0728,ar,booking_payment,,,الأسعار في التطبيق شاملة الضريبة والخدمة ولا فيه مصاريف تانية عند الوصول؟
+q_0729,ar,booking_payment,,,بتقبلوا دفع بالدولار أو اليورو ولا بالمصري بس؟
+q_0730,ar,booking_payment,,,هل فيه تقسيط بالفيزا أو فاليو على حجوزات الفنادق؟
+q_0731,ar,booking_payment,,,محتاج فاتورة ضريبية أو إيصال حجز رسمي للشركة
+q_0732,ar,booking_payment,,,هل سعر المصريين مختلف عن سعر الأجانب في الفنادق والرحلات؟
+q_0733,ar,booking_payment,,,هل رحلات الجزر والغوص شاملة رسوم المحمية الطبيعية؟
+q_0734,ar,booking_payment,,,أقدر أدفع أونلاين بكارت ميزة أو ماستركارد أو آبل باي؟
+q_0735,ar,booking_payment,,,في رسوم خفية أو إكراميات إجبارية زيادة على السعر المعروض؟
+q_0736,ar,booking_payment,,,كام نسبة العربون المطلوبة لتأكيد حجز اليخت أو الشاليه؟
+q_0737,ar,booking_payment,,,أقدر أدفع نص المبلغ دلوقتي والباقي كاش يوم الوصول؟
+q_0738,ar,booking_payment,,,هل الأسعار المعلنة للشخص الواحد ولا للغرفة كاملة؟
+q_0739,ar,booking_payment,,,إيه طرق الدفع المتاحة عندكم في Hurghada Go؟
+q_0740,ar,booking_payment,,,عندي كود خصم أو برومو كود أستخدمه إزاي في الدفع؟
+q_0741,ar,booking_payment,,,هل فيه خصم لو حجزت أكتر من رحلة أو ليلتين مع بعض؟
+q_0742,ar,booking_payment,,,بتقبلوا تحويل بنكي مباشر لحجز المجموعات والشركات؟
+q_0743,ar,booking_payment,,,الضريبة المضافة ورسوم الخدمة متضمنة في الفاتورة النهائية؟
+q_0744,ar,booking_payment,,,ممكن أدفع كاش للمندوب أو في الفندق وقت التشيك إن؟
+q_0745,ar,booking_payment,,,إزاي أستلم إيصال الدفع وتأكيد الحجز على الإيميل؟
+q_0746,ar,booking_payment,,,هل فيه فرق سعر لو دفعت بالفيزا عن الدفع كاش؟
+q_0747,ar,booking_payment,,,الدفع على الموقع آمن ولا أقدر أحجز وأدفع هناك؟
+q_0748,ar,booking_payment,,,سعر الرحلة بيشمل الغداء والمشروبات ولا بندفعهم زيادة؟
+q_0749,ar,booking_payment,,,fe daf3 bel instapay wala vodafone cash?
+q_0750,ar,booking_payment,,,lazem adfa3 3arbon wala el daf3 cash 3and el wosool?
+q_0751,ar,booking_payment,,,el as3ar shamla el dareeba wel khedma wala fe masareef tanya?
+q_0752,ar,booking_payment,,,bet2balo dollar aw euro wala masry bas?
+q_0753,en,booking_payment,,,"What payment methods do you accept? InstaPay, Visa, Vodafone Cash, or cash?"
+q_0754,en,booking_payment,,,Do I have to pay a deposit upfront or can I pay cash on arrival?
+q_0755,en,booking_payment,,,"Are taxes, service charges, and VAT included in the listed price?"
+q_0756,en,booking_payment,,,"Can I pay in USD, EUR, or GBP instead of Egyptian Pounds?"
+q_0757,en,booking_payment,,,Do you support credit card installments for luxury hotel bookings?
+q_0758,en,booking_payment,,,Can I get an official tax invoice or booking receipt for my company?
+q_0759,en,booking_payment,,,Are prices different for Egyptian residents vs international tourists?
+q_0760,en,booking_payment,,,Are Red Sea marine park and island conservation fees included?
+q_0761,en,booking_payment,,,"Do you accept Apple Pay, MasterCard, Visa, or bank transfer?"
+q_0762,en,booking_payment,,,Are there any hidden fees or mandatory extra charges at checkout?
+q_0763,en,booking_payment,,,What percentage deposit is required to confirm a private yacht or chalet?
+q_0764,en,booking_payment,,,Can I split the payment: deposit now and remaining balance on arrival?
+q_0765,en,booking_payment,,,Is the hotel price per room per night or per person?
+q_0766,en,booking_payment,,,How do I apply a promo code or discount voucher at checkout?
+q_0767,en,booking_payment,,,Is there a bundle discount if I book both hotel and island excursions?
+q_0768,en,booking_payment,,,Is there any extra surcharge for paying by credit card instead of cash?
+q_0769,en,booking_payment,,,"Does the excursion ticket include lunch, soft drinks, and snorkeling gear?"
+q_0770,en,booking_payment,,,Is online payment secure or can I reserve now and pay at the venue?
+q_0771,en,booking_payment,,,How do I receive my payment receipt and booking voucher?
+q_0772,en,booking_payment,,,Are prices guaranteed once my booking is confirmed?
+q_0773,ar,booking_policies,,,ميعاد التشيك إن والتشيك أوت في الفنادق الساعة كام؟
+q_0774,ar,booking_policies,,,هل أقدر أطلب إيرلي تشيك إن (Early Check-in) أو ليت تشيك أوت (Late Check-out)؟
+q_0775,ar,booking_policies,,,إيه الأوراق المطلوبة في الفندق للمصريين؟ محتاجين قسيمة جواز ولا بطاقة بس؟
+q_0776,ar,booking_policies,,,الأطفال لحد سن كام مجاناً في الفنادق والرحلات البحرية؟
+q_0777,ar,booking_policies,,,إيه الفرق بين All-Inclusive و Soft All-Inclusive و Half Board؟
+q_0778,ar,booking_policies,,,هل مسموح بدخول الحيوانات الأليفة الكلاب أو القطط في الشاليهات والفنادق؟
+q_0779,ar,booking_policies,,,المايوه الشرعي أو البوركيني مسموح في حمامات السباحة والشواطئ؟
+q_0780,ar,booking_policies,,,هل فيه داي يوز (Day Use) في الفنادق بشاطئ وحمام سباحة وغدا؟
+q_0781,ar,booking_policies,,,هل فيه سرير إضافي أو سرير بيبي (Baby Crib) في الغرفة؟
+q_0782,ar,booking_policies,,,إيه سياسة السن في فنادق البالغين فقط (16+ ولا 18+)؟
+q_0783,ar,booking_policies,,,هل الفنادق بتسمح بدخول شباب (أصدقاء) في نفس الغرفة ولا عائلات بس؟
+q_0784,ar,booking_policies,,,هل فيه غرف للمدخنين أو غرف لغير المدخنين؟
+q_0785,ar,booking_policies,,,هل الأماكن مجهزة لكراسي متحركة (Wheelchair Accessible)؟
+q_0786,ar,booking_policies,,,إيه الـ Dress Code أو اللبس المطلوب في المطاعم الفخمة بالليل؟
+q_0787,ar,booking_policies,,,هل حمامات السباحة مدفأة في الشتاء؟
+q_0788,ar,booking_policies,,,مطلوب جواز سفر ساري للرحلات البحرية وشرطة السياحة؟
+q_0789,ar,booking_policies,,,هل الواي فاي والباركينج والتكييف مجاناً في الشاليهات والفنادق؟
+q_0790,ar,booking_policies,,,مسموح أجيب أكل أو مشروبات من بره للشاطئ أو الشاليه؟
+q_0791,ar,booking_policies,,,الطفل اللي عنده 5 سنين بيدفع تذكرة في رحلة الجفتون وأورانج باي؟
+q_0792,ar,booking_policies,,,إيه شروط الإقامة للخطيبين أو الكابلز المصريين في الفنادق؟
+q_0793,ar,booking_policies,,,هل فيه غرف متصلة (Connecting Rooms) للعائلات الكبيرة؟
+q_0794,ar,booking_policies,,,الأكل في الفندق والمطاعم حلال؟ وهل فيه خيارات نباتية (Vegetarian)؟
+q_0795,ar,booking_policies,,,هل الشواطئ فيها غرف تغيير ملابس ولوكرز للأمانات؟
+q_0796,ar,booking_policies,,,ممكن أسيب الشنط في الفندق بعد التشيك أوت لحد ميعاد الطيارة؟
+q_0797,ar,booking_policies,,,me3ad el check in wel check out el sa3a kam?
+q_0798,ar,booking_policies,,,el atfal le7ad sen kam maganan fel fanade2?
+q_0799,ar,booking_policies,,,el burkini masmoo7 fel pools wel shwate2?
+q_0800,ar,booking_policies,,,el pets aw el kelab masmoo7a fel shalihat?
+q_0801,ar,booking_policies,,,me7tageen 2asemet gawaz fel fando2?
+q_0802,ar,booking_policies,,,eh el far2 bein all inclusive w half board?
+q_0803,en,booking_policies,,,What time is hotel check-in and check-out in Hurghada?
+q_0804,en,booking_policies,,,Can I request early check-in or late check-out for an evening flight?
+q_0805,en,booking_policies,,,What ID documents or marriage certificate are required for Egyptian couples?
+q_0806,en,booking_policies,,,What is the kids policy and free age limit for children in hotels and tours?
+q_0807,en,booking_policies,,,"What is the difference between All-Inclusive, Soft All-Inclusive, and Half Board?"
+q_0808,en,booking_policies,,,Are pets like dogs or cats allowed in Hurghada hotels and chalets?
+q_0809,en,booking_policies,,,Is burkini or modest swimwear allowed in resort pools and beaches?
+q_0810,en,booking_policies,,,"Do hotels offer day-use passes with beach, pool, and lunch access?"
+q_0811,en,booking_policies,,,Can I request an extra bed or baby crib in our room?
+q_0812,en,booking_policies,,,What is the minimum age requirement for adults-only resorts (16+ or 18+)?
+q_0813,en,booking_policies,,,Are connecting rooms available for large families?
+q_0814,en,booking_policies,,,Are resort swimming pools heated during winter months?
+q_0815,en,booking_policies,,,Do I need to bring my passport for Red Sea boat trips and diving?
+q_0816,en,booking_policies,,,"Are free Wi-Fi, parking, and luggage storage after check-out included?"
+q_0817,en,booking_policies,,,Is there a smart casual dress code for fine dining restaurants?
+q_0818,en,booking_policies,,,"Are halal food, vegetarian, or gluten-free meal options available?"
+q_0819,en,booking_policies,,,Are venues wheelchair accessible for guests with reduced mobility?
+q_0820,en,booking_policies,,,Can I bring outside food or drinks to public beaches and chalets?
+q_0821,en,booking_policies,,,"Are lockers, showers, and changing cabins available at beaches?"
+q_0822,en,booking_policies,,,Are non-smoking rooms guaranteed on request?
+q_0823,ar,booking_logistics,,,الرحلة شاملة التوصيل من وإلى الفندق في سهل حشيش أو الجونة ولا بتكلفة إضافية؟
+q_0824,ar,booking_logistics,,,أقدر أحجز توصيل خاص من مطار الغردقة للفندق الساعة 3 الفجر؟
+q_0825,ar,booking_logistics,,,إيه الحاجات اللي لازم أجيبها معايا في رحلة البحر أو السفاري؟
+q_0826,ar,booking_logistics,,,عندكم خصومات للمجموعات الكبيرة أو رحلات الشركات؟
+q_0827,ar,booking_logistics,,,أقدر أرتب مفاجأة عيد ميلاد أو تزيين شهر عسل وتورتة في الحجز؟
+q_0828,ar,booking_logistics,,,إزاي أتابع حالة الحجز بتاعي وأتأكد إنه اتأكد فعلاً؟
+q_0829,ar,booking_logistics,,,قد إيه المسافة بالتاكسي أو أوبر من مطار الغردقة للجونة وسهل حشيش؟
+q_0830,ar,booking_logistics,,,أحسن وقت في السنة أزور فيه الغردقة إمتى؟ والبحر دافي للسباحة في الشتاء؟
+q_0831,ar,booking_logistics,,,هل فيه أوبر وإندرايف شغالين بسهولة جوه الغردقة؟
+q_0832,ar,booking_logistics,,,عربية التوصيل للرحلة بتيجي الفندق الساعة كام الصبح؟
+q_0833,ar,booking_logistics,,,ممكن أرتب رحلة خاصة أو يخت لحفلة خطوبة أو مجموعة 15 فرد؟
+q_0834,ar,booking_logistics,,,المركب فيه إسعافات أولية وسترات نجاة (Life Jackets) للأطفال؟
+q_0835,ar,booking_logistics,,,حجزت من شوية وعايز أعرف فين ألاقي تفاصيل حجزي ورقم التأكيد
+q_0836,ar,booking_logistics,,,محتاج توصيل من مكادي باي أو سوما باي للمارينا والعودة
+q_0837,ar,booking_logistics,,,إيه اللبس المناسب لسفاري الصحراء والبيتش باجي؟
+q_0838,ar,booking_logistics,,,الجو في الغردقة في يناير وفبراير عامل إيه؟ ينفع نزول البحر؟
+q_0839,ar,booking_logistics,,,لو معايا شنط كتير من المطار أقدر أطلب عربية عائلية فان؟
+q_0840,ar,booking_logistics,,,هل فيه مرشد بيتكلم عربي وإنجليزي في رحلات الأقصر والبحر؟
+q_0841,ar,booking_logistics,,,في شحن موبايلات وتصوير تحت المية في رحلات السنوركلينج؟
+q_0842,ar,booking_logistics,,,عايز أرتب باقة شهر عسل كاملة بتوصيل مطار وتزيين غرفة
+q_0843,ar,booking_logistics,,,el re7la shamla el tawseel men el fando2 fel gouna aw sahl hasheesh?
+q_0844,ar,booking_logistics,,,3ayez tawseel men el matar lel fando2 bel leil
+q_0845,ar,booking_logistics,,,eh el 7agat elly agebha ma3aya fel safari aw re7let el bahr?
+q_0846,ar,booking_logistics,,,3andoko khosomat lel groups aw sherakat?
+q_0847,en,booking_logistics,,,"Does the excursion include free hotel pickup from El Gouna, Makadi, or Sahl Hasheesh?"
+q_0848,en,booking_logistics,,,Can I book a private airport transfer from Hurghada airport at 3 AM?
+q_0849,en,booking_logistics,,,What should I pack and bring for island boat trips and desert safari?
+q_0850,en,booking_logistics,,,Do you offer group discounts or corporate retreat booking packages?
+q_0851,en,booking_logistics,,,"Can you arrange birthday decorations, cake, or honeymoon room setup?"
+q_0852,en,booking_logistics,,,How do I track my booking status and confirm my reservation?
+q_0853,en,booking_logistics,,,How far is Hurghada International Airport from El Gouna and Sahl Hasheesh?
+q_0854,en,booking_logistics,,,When is the best season to visit Hurghada and is the sea warm in winter?
+q_0855,en,booking_logistics,,,Do Uber and InDrive work reliably around Hurghada resorts?
+q_0856,en,booking_logistics,,,What time does the morning hotel pickup bus arrive for sea tours?
+q_0857,en,booking_logistics,,,Can I organize a private group tour or yacht party for 15 people?
+q_0858,en,booking_logistics,,,"Are life jackets, safety briefings, and first aid provided on boats?"
+q_0859,en,booking_logistics,,,Where can I view my booking confirmation code and itinerary details?
+q_0860,en,booking_logistics,,,Is round-trip transfer available from Somabay and Makadi Bay?
+q_0861,en,booking_logistics,,,What should I wear for quad biking in the Eastern Desert?
+q_0862,en,booking_logistics,,,Are bilingual Arabic and English tour guides available for Luxor trips?
+q_0863,en,booking_logistics,,,Can I book a large family van transfer from HRG airport for extra luggage?
+q_0864,en,booking_logistics,,,Is underwater photography included or optional on diving trips?
+q_0865,ar,booking_help,,,إزاي أحجز مكان من التطبيق خطوة بخطوة؟
+q_0866,ar,booking_help,,,طريقة الحجز في Hurghada Go إيه بالظبط؟
+q_0867,ar,booking_help,,,خطوات تأكيد الحجز الفوري على الموقع إيه؟
+q_0868,ar,booking_help,,,إيه رقم خدمة العملاء أو إيميل الدعم الفني للحجوزات؟
+q_0869,ar,booking_help,,,إزاي أتواصل مع الكونسيرج 24/7 لو عندي مشكلة في الحجز؟
+q_0870,ar,booking_help,,,هل لازم أعمل حساب وأسجل دخول عشان أقدر أحجز؟
+q_0871,ar,booking_help,,,محتاج مساعدة في عمل أول حجز ليا على الموقع
+q_0872,ar,booking_help,,,فين ألاقي زر الحجز في صفحة المكان؟
+q_0873,ar,booking_help,,,إزاي أتواصل مع الدعم الفني فوراً؟
+q_0874,ar,booking_help,,,هل الحجز بيتأكد فوري ولا بياخد وقت؟
+q_0875,ar,booking_help,,,عندي مشكلة في الحجز أكلم مين يساعدني؟
+q_0876,ar,booking_help,,,ازاي استعمل التطبيق عشان أحجز فندق أو رحلة؟
+q_0877,en,booking_help,,,How do I book a place step by step on Hurghada Go?
+q_0878,en,booking_help,,,What are the steps to confirm an instant reservation?
+q_0879,en,booking_help,,,How can I contact customer support or the 24/7 concierge desk?
+q_0880,en,booking_help,,,Do I need to create an account and sign in to make a booking?
+q_0881,en,booking_help,,,I need help making my first reservation on the platform
+q_0882,en,booking_help,,,Where is the booking button and how fast is confirmation?
+q_0883,en,booking_help,,,What is the booking support email and emergency contact?
+q_0884,en,booking_help,,,How does the reservation process work on this website?
+q_0885,en,booking_help,,,"I have an issue with my booking, who can help me?"
+q_0886,en,booking_help,,,Is booking confirmation instant after submitting the form?
+q_0887,ar,off_topic,,,اكتبلي كود بايثون لحساب الأعداد الأولية
+q_0888,ar,off_topic,,,حللي معادلة تفاضل وتكامل رياضيات
+q_0889,ar,off_topic,,,إيه سعر الدولار النهاردة في البورصة والبيتكوين؟
+q_0890,ar,off_topic,,,مين كسب ماتش ريال مدريد وبرشلونة امبارح؟
+q_0891,ar,off_topic,,,اشرحلي نظرية النسبية لأينشتاين في الفيزياء
+q_0892,ar,off_topic,,,عايز وصفة عمل مكرونة بشاميل في البيت
+q_0893,ar,off_topic,,,ترجملي الجملة دي للألماني والفرنساوي
+q_0894,ar,off_topic,,,إيه أخبار السياسة والانتخابات العالمية؟
+q_0895,ar,off_topic,,,صلحلي خطأ في كود جافاسكريبت ورياكت
+q_0896,ar,off_topic,,,اعمللي سيرة ذاتية CV لوظيفة محاسب
+q_0897,ar,off_topic,,,حللي مسألة جبر وهندسة في الماث
+q_0898,ar,off_topic,,,اكتبلي مقال عن تاريخ الحرب العالمية الثانية
+q_0899,ar,off_topic,,,إيه أعراض مرض السكر وعلاجه الطبي؟
+q_0900,ar,off_topic,,,لخصلي كتاب الأب الغني والأب الفقير
+q_0901,ar,off_topic,,,ساعدني في كتابة كود SQL لقواعد البيانات
+q_0902,ar,off_topic,,,رشحلي فيلم أكشن حلو أتفرج عليه في البيت
+q_0903,ar,off_topic,,,عايز أعرف سعر الدهب والأسهم في البورصة اليوم
+q_0904,ar,off_topic,,,اكتبلي بوست تسويق لبيع موبايلات أيفون
+q_0905,en,off_topic,,,write a python script to scrape websites
+q_0906,en,off_topic,,,solve this calculus differential equation for me
+q_0907,en,off_topic,,,what is the price of Bitcoin and Apple stock today?
+q_0908,en,off_topic,,,who won the Champions League football match last night?
+q_0909,en,off_topic,,,explain quantum physics and relativity
+q_0910,en,off_topic,,,give me a recipe to bake chocolate cake at home
+q_0911,en,off_topic,,,help me write my software engineer resume CV
+q_0912,en,off_topic,,,fix my SQL database syntax error
+q_0913,en,off_topic,,,debug my React JavaScript code error please
+q_0914,en,off_topic,,,recommend a good sci-fi movie on Netflix
+q_0915,en,off_topic,,,translate this legal contract into German
+q_0916,en,off_topic,,,what are the symptoms of flu and medical treatment?
+q_0917,en,off_topic,,,write an essay about World War II history
+q_0918,en,off_topic,,,calculate the derivative of x squared plus 3x
