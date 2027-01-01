@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
-  "trainedAt": "2027-01-01T02:33:09.389Z",
-  "trainingDurationMs": 2885,
+  "trainedAt": "2027-01-01T02:44:38.152Z",
+  "trainingDurationMs": 6788,
   "datasetSummary": {
     "placesCount": 75,
     "reviewsCount": 2047,

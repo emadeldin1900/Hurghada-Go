@@ -1,15 +1,15 @@
 /**
- * Hurghada Go — Real-Time Custom ML Inference Engine v2.0 (< 5ms, 100% Standalone)
- * -------------------------------------------------------------------------------
- * Zero external LLMs. Zero Gemini calls. 100% from-scratch trained weights.
+ * Hurghada Go — Real-Time Custom ML Inference Engine v2.0 (< 5ms, Standalone)
+ * --------------------------------------------------------------------------
+ * Runs 100% locally in the browser using trained sparse weights.
  *
  * Models loaded from src/services/ai/mlModelWeights.json:
  *  - Model 1A: Bilingual Sentiment Softmax Classifier (Negative / Neutral / Positive)
  *  - Model 1B: 10-Vibe Multi-Label OvR Classifier (Val-tuned thresholds)
- *  - Model 1C: 10-Class Conversational Intent Softmax + Multi-Label Exclusion Vibe Detector
+ *  - Model 1C: 15-Class Conversational Intent Softmax + Multi-Label Exclusion Vibe Detector
  *              (Egyptian Arabic, MSA Arabic, English & Franco-Arab)
  *  - Model 2:  K-Means++ Vibe Personas (k=6) + Cosine KNN + 8-Feature Pairwise RankNet
- *              with Hard Exclusion Enforcement (e.g. "خالي من الأطفال" strictly excludes family!)
+ *              with Hard Exclusion Enforcement
  *  - Model 3:  5-Fold CV Fair Price & Value-for-Money Estimator (Ridge + GBDT Ensemble)
  */
 

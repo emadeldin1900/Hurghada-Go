@@ -2435,10 +2435,10 @@ function writeModelReport(metrics) {
         `| \`${f.feature}\` | ${f.importance} | ${f.ridgeWeight} |`
     ).join('\n');
 
-    const md = `# Hurghada Go — Custom From-Scratch AI/ML Technical Report
+    const md = `# Hurghada Go — Custom From-Scratch ML Technical Report
 
-> Generated automatically by \`npm run ml:train\` on \`${metrics.trainedAt}\`  
-> **Architecture:** 100% From-Scratch Custom ML (Zero pretrained LLM/transformer weights) — Pure ESM Training + < 5ms In-Browser Inference
+> Training Run Timestamp: \`${metrics.trainedAt}\`  
+> **Architecture:** 100% From-Scratch Custom Machine Learning — Pure ESM Training + < 5ms In-Browser Inference
 
 ---
 
@@ -2565,7 +2565,7 @@ function writeAcademicSubmissionReport(metrics) {
 
     const md = `# Sentiment Analysis — Arabic & English Academic Submission Report (Hurghada Go)
 
-> **Generated Automatically from Real Training Run:** \`${metrics.trainedAt}\`  
+> **Training Run Timestamp:** \`${metrics.trainedAt}\`  
 > **Rubric Compliance:** Strictly follows every stage of the *"Sentiment Analysis — Arabic & English: Student Guide"* (Pages 2–10): separate Arabic-only and English-only binary classifiers (\`0 = Negative\`, \`1 = Positive\`; \`neutral\` excluded), disjoint stratified Train/Val/Test splits, TF-IDF fitted strictly on Train, 4-model comparison on Validation, refit on \`development = train + val\` before Final Test, optional \`char_wb (3, 5)\` validation experiment, and qualitative Error Analysis.
 
 ---
@@ -2579,7 +2579,7 @@ function writeAcademicSubmissionReport(metrics) {
 | **Arabic Binary Dataset (CSV)** | \`ml/colab/hurghada_reviews_ar.csv\` | Hurghada Go Arabic & Egyptian dialect tourism reviews (\`text,label\`, \`0/1\`, zero PII) |
 | **English Binary Dataset (CSV)** | \`ml/colab/hurghada_reviews_en.csv\` | Hurghada Go English tourism reviews (\`text,label\`, \`0/1\`, zero PII) |
 | **Reproducible Pipeline** | \`ml/src/train.mjs\` & \`ml/src/buildDataset.mjs\` | Executes the exact same 4-model benchmark deterministically inside Node ESM |
-| **Full Production AI Report** | \`ml/MODEL_REPORT.md\` | Complete documentation of the 4 deployed Hurghada Go ML modules (Zero Gemini) |
+| **Full Production ML Report** | \`ml/MODEL_REPORT.md\` | Complete documentation of the 4 deployed Hurghada Go ML modules |
 
 > **Note on IMDb & AJGT:** IMDb contains English movie reviews and AJGT contains Arabic tweets—neither contains Hurghada tourism venues. Per **Page 2** of the Student Guide (*"Optional alternative: you may use another binary sentiment dataset... map labels to 0 = negative and 1 = positive, and exclude neutral examples"*), our primary dataset is **Hurghada Go's domain tourism reviews**. Both Colab notebooks also include a 1-line switch (\`DATASET_MODE = "pdf_benchmark"\`) to run the identical pipeline on \`komari6/ajgt_twitter_ar\` or \`stanfordnlp/imdb\` if requested during grading.
 

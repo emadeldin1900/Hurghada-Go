@@ -1,5 +1,5 @@
 /**
- * Hara AI — Homepage Itinerary Engine (100% Pure Custom ML v2.0, ZERO Gemini!)
+ * Hara — Homepage Itinerary Engine (Standalone Custom ML v2.0)
  * Generates custom multi-day Hurghada itineraries directly from our trained
  * from-scratch models (Intent + Exclusion NLP + Pairwise RankNet + Fair Price).
  */

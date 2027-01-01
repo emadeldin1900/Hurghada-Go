@@ -1,7 +1,7 @@
-# Hurghada Go — Custom From-Scratch AI/ML Technical Report
+# Hurghada Go — Custom From-Scratch ML Technical Report
 
-> Generated automatically by `npm run ml:train` on `2027-01-01T02:33:09.389Z`  
-> **Architecture:** 100% From-Scratch Custom ML (Zero pretrained LLM/transformer weights) — Pure ESM Training + < 5ms In-Browser Inference
+> Training Run Timestamp: `2027-01-01T02:44:38.152Z`  
+> **Architecture:** 100% From-Scratch Custom Machine Learning — Pure ESM Training + < 5ms In-Browser Inference
 
 ---
 

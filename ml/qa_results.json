@@ -1,11 +1,11 @@
 {
-  "runAt": "2027-01-01T02:33:11.160Z",
+  "runAt": "2027-01-01T02:44:43.057Z",
   "totalCases": 95,
   "passedCases": 95,
   "failedCases": 0,
   "passRatePct": 100,
-  "avgLatencyMs": 5.04,
-  "maxLatencyMs": 42.93,
+  "avgLatencyMs": 16.34,
+  "maxLatencyMs": 144.41,
   "byGroup": {
     "sentiment": {
       "passed": 16,

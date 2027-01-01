@@ -1,14 +1,14 @@
 /**
- * Hara AI Conversational Advisor Service — 100% Pure Custom ML v2.0 (ZERO Gemini!)
- * --------------------------------------------------------------------------------
- * Powered EXCLUSIVELY by Hurghada Go's from-scratch trained models:
+ * Hara Conversational Advisor Service — Standalone Custom ML Engine v2.0
+ * ----------------------------------------------------------------------
+ * Powered by Hurghada Go's from-scratch trained models:
  *   - Model 1A/1B: Bilingual Sentiment & 10-Vibe Multi-Label NLP
- *   - Model 1C:    10-Class Conversational Intent & Exclusion Vibe Detector
+ *   - Model 1C:    15-Class Conversational Intent & Exclusion Vibe Detector
  *                  (Egyptian Arabic, MSA Arabic, English & Franco-Arab)
  *   - Model 2:     8-Feature Pairwise RankNet (with Hard Exclusions) + K-Means++ + KNN
  *   - Model 3:     5-Fold CV Fair Price & Value-for-Money Estimator (Ridge + GBDT)
  *
- * Zero external API calls. Zero hallucinations. < 5ms instant response in-browser.
+ * Local in-browser inference (< 5ms) grounded strictly in the verified catalog.
  */
 
 import { PLACES_DATA } from '../../data/placesData.js';
